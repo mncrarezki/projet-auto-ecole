@@ -1,0 +1,7 @@
+| Méthode | URL                              | Description                   |
+| ------- | -------------------------------- | ----------------------------- |
+| GET     |`/eleves/non-effectes`            |Afficher les élèves non afféctés à un examen
+| POST    | `/examens/affecter-eleve`        | Affecter un élève à un examen 
+| GET     | `/examens/affectes`              | Afficher les élèves affectés à un exam 
+| DELETE  | `/examens/supprimer-affectation` | Supprimer une affectation examen
+| GET     | `/eleves/liste-eleve`             |Afficher la liste de tous les élèves
