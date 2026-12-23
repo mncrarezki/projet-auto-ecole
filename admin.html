@@ -1,0 +1,3277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Espace Administrateur — Permis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="global.css" />
+<link rel="stylesheet" href="admin.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+<!--  SIDEBAR  -->
+<aside class="sidebar sidebar-admin">
+<div class="sidebar-logo">
+<div class="logo-text">Permis</div>
+<div class="logo-sub">Espace Administrateur</div>
+</div>
+
+<nav class="sidebar-nav">
+<div class="nav-section-title">Vue d'ensemble</div>
+<a class="nav-item active" href="#" onclick="showSection('dashboard',this)">
+<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span> Tableau de bord
+</a>
+<a class="nav-item" href="#" onclick="showSection('planning',this)">
+<span class="nav-icon"><i class="fa-regular fa-calendar-days"></i></span> Planning global
+</a>
+
+<div class="nav-section-title">Gestion élèves</div>
+<a class="nav-item" href="#" onclick="showSection('demandes',this)">
+<span class="nav-icon"><i class="fa-solid fa-inbox"></i></span> Demandes d'inscription
+<span class="badge badge-warning" style="margin-left:auto;font-size:0.65rem;padding:2px 8px;">4</span>
+</a>
+<a class="nav-item" href="#" onclick="showSection('eleves',this)">
+<span class="nav-icon"><i class="fa-solid fa-users"></i></span> Tous les élèves
+</a>
+<a class="nav-item" href="#" onclick="showSection('paiements',this)">
+<span class="nav-icon"><i class="fa-regular fa-credit-card"></i></span> Paiements
+</a>
+<a class="nav-item" href="#" onclick="showSection('resultats',this)">
+<span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Gestion examens
+</a>
+
+<div class="nav-section-title">Gestion moniteurs</div>
+<a class="nav-item" href="#" onclick="showSection('moniteurs',this)">
+<span class="nav-icon"><i class="fa-solid fa-chalkboard-user"></i></span> Moniteurs
+</a>
+<a class="nav-item" href="#" onclick="showSection('vehicules',this)">
+<span class="nav-icon"><i class="fa-solid fa-car"></i></span> Véhicules
+</a>
+
+<div class="nav-section-title">Planification</div>
+<a class="nav-item" href="#" onclick="showSection('sessions',this)">
+<span class="nav-icon"><i class="fa-solid fa-flag-checkered"></i></span> Sessions d'examen
+</a>
+
+<div class="nav-section-title">Communication</div>
+<a class="nav-item" href="#" onclick="showSection('notifications',this)">
+<span class="nav-icon"><i class="fa-solid fa-paper-plane"></i></span> Envoyer des notifications
+</a>
+</nav>
+
+<div class="sidebar-footer">
+<div class="sidebar-user">
+<div class="avatar" style="background:var(--pewter-blue);" id="sidebar-avatar">—</div>
+<div class="user-info">
+<div class="name" id="sidebar-nom">Chargement...</div>
+<div class="role" style="color:var(--pewter-blue);" id="sidebar-role">Administrateur</div>
+</div>
+</div>
+<a href="login.html" class="logout-btn"><i class="fa-solid fa-arrow-left-from-bracket"></i> Se déconnecter</a>
+</div>
+</aside>
+
+<!--  MAIN CONTENT  -->
+<main class="main-content">
+
+<!--  DASHBOARD  -->
+<section id="section-dashboard">
+<div class="page-header">
+<h1>Tableau de bord</h1>
+<p>Vue d'ensemble de l'auto-école — Mai 2026</p>
+</div>
+
+<div class="stats-row cols-4">
+<div class="stat-card">
+<div class="stat-icon" style="background:rgba(144,183,191,0.2);"><i class="fa-solid fa-users"></i></div>
+<div class="stat-label">Élèves actifs</div>
+<div class="stat-value" id="stat-eleves">—</div>
+<div class="stat-sub" id="stat-eleves-sub"></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:rgba(156,201,127,0.2);"><i class="fa-solid fa-chalkboard-user"></i></div>
+<div class="stat-label">Moniteurs</div>
+<div class="stat-value" id="stat-moniteurs">—</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:rgba(255,195,90,0.2);"><i class="fa-solid fa-inbox"></i></div>
+<div class="stat-label">Demandes en attente</div>
+<div class="stat-value" id="stat-demandes">—</div>
+<div class="stat-sub">À traiter</div>
+</div>
+</div>
+
+<div class="content-grid cols-2">
+<!-- Activité récente -->
+<div class="table-container">
+<div class="table-header">
+<h3>Activité récente</h3>
+<button class="export-btn" onclick="exporterActivitePDF()">Exporter PDF ↓</button>
+</div>
+<table id="table-activite">
+<thead>
+<tr>
+<th>Élève</th>
+<th>Action</th>
+<th>Date</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody id="tbody-activite">
+<tr><td colspan="4" style="text-align:center;color:var(--text-light);padding:20px;">Chargement...</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- Répartition -->
+<div class="card stats-overview">
+<h3>Répartition des élèves</h3>
+<div style="display:flex;align-items:center;gap:28px;">
+<div style="position:relative;">
+<div class="donut-chart" id="donut-chart">
+<div class="donut-center">
+<span class="d-value" id="donut-total">—</span>
+<span class="d-label">élèves</span>
+</div>
+</div>
+</div>
+<div class="chart-legend">
+<div class="legend-item">
+<div class="legend-dot" style="background:var(--pistachio);"></div>
+<span id="legend-code">Code — —%</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background:var(--hooker-green);"></div>
+<span id="legend-creneau">Créneau — —%</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background:var(--pewter-blue);"></div>
+<span id="legend-conduite">Conduite — —%</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background:rgba(200,200,200,0.5);"></div>
+<span id="legend-attente">En attente — —%</span>
+</div>
+</div>
+</div>
+
+<div style="margin-top:24px;">
+<p style="font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:12px;">Revenus mensuels (DA)</p>
+<div class="chart-placeholder">
+<div class="chart-bar-group"><div class="chart-bar primary" style="height:60%;"></div><span class="chart-bar-label">Jan</span></div>
+<div class="chart-bar-group"><div class="chart-bar primary" style="height:75%;"></div><span class="chart-bar-label">Fév</span></div>
+<div class="chart-bar-group"><div class="chart-bar primary" style="height:55%;"></div><span class="chart-bar-label">Mar</span></div>
+<div class="chart-bar-group"><div class="chart-bar primary" style="height:90%;"></div><span class="chart-bar-label">Avr</span></div>
+<div class="chart-bar-group"><div class="chart-bar secondary" style="height:80%;"></div><span class="chart-bar-label">Mai</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!--  PLANNING GLOBAL  -->
+<section id="section-planning" style="display:none;">
+<div class="page-header flex-between">
+  <div>
+    <h1>Planning Global</h1>
+    <p>Vue d'ensemble de toutes les réservations</p>
+  </div>
+  <button class="btn btn-primary" onclick="ouvrirModalCreneau()">+ Ajouter un créneau</button>
+</div>
+
+<!-- MODAL AJOUT CRÉNEAU -->
+<div id="modal-creneau" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:480px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <!-- Header -->
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;">Planning</div>
+        <div style="font-size:1.05rem;font-weight:600;color:#fff;">Ajouter un créneau</div>
+      </div>
+      <button onclick="fermerModalCreneau()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <!-- Body -->
+    <div style="padding:24px;display:flex;flex-direction:column;gap:16px;">
+      <div id="creneau-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <div id="creneau-success" style="display:none;background:rgba(83,126,114,0.1);border:1px solid rgba(83,126,114,0.3);color:#3d5a47;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Date</label>
+          <input type="date" id="cr-date" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Heure</label>
+          <input type="time" id="cr-heure" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;" />
+        </div>
+      </div>
+
+      <div>
+        <label style="font-size:0.78rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Type de créneau</label>
+        <div style="display:flex;gap:10px;">
+          <label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid #3d5a47;border-radius:8px;cursor:pointer;background:rgba(61,90,71,0.05);">
+            <input type="radio" name="cr-type" value="code" checked style="accent-color:#3d5a47;" /> Code
+          </label>
+          <label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+            <input type="radio" name="cr-type" value="creneau" style="accent-color:#3d5a47;" /> Créneau
+          </label>
+          <label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;">
+            <input type="radio" name="cr-type" value="conduite" style="accent-color:#3d5a47;" /> Conduite
+          </label>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Capacité (nb élèves)</label>
+          <input type="number" id="cr-capacite" min="1" max="20" value="1" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Disponible</label>
+          <select id="cr-dispo" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;background:#fff;">
+            <option value="true">Oui</option>
+            <option value="false">Non</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button onclick="ajouterCreneau()" style="flex:1;background:#3d5a47;color:#fff;border:none;padding:12px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;">
+          ✅ Ajouter le créneau
+        </button>
+        <button onclick="fermerModalCreneau()" style="padding:12px 20px;background:#f5f5f5;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;">
+          Annuler
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter buttons + compteurs -->
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center;">
+
+  <button class="cal-filter-btn active" data-filter="all" onclick="filterCalendar('all',this)"
+    style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.12);color:var(--text-main);cursor:pointer;font-size:0.85rem;font-weight:600;">
+    <span>Toutes</span><span id="count-all" style="background:rgba(255,255,255,0.2);border-radius:10px;padding:1px 8px;font-size:0.75rem;">0</span>
+  </button>
+
+  <button class="cal-filter-btn" data-filter="code" onclick="filterCalendar('code',this)"
+    style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;border:2px solid rgba(156,201,127,0.4);background:rgba(156,201,127,0.08);color:var(--text-main);cursor:pointer;font-size:0.85rem;font-weight:600;">
+    <span style="width:10px;height:10px;background:var(--pistachio);border-radius:50%;display:inline-block;"></span>
+    Code<span id="count-code" style="background:rgba(156,201,127,0.3);border-radius:10px;padding:1px 8px;font-size:0.75rem;">0</span>
+  </button>
+
+  <button class="cal-filter-btn" data-filter="creneau" onclick="filterCalendar('creneau',this)"
+    style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;border:2px solid rgba(83,126,114,0.4);background:rgba(83,126,114,0.08);color:var(--text-main);cursor:pointer;font-size:0.85rem;font-weight:600;">
+    <span style="width:10px;height:10px;background:var(--hooker-green);border-radius:50%;display:inline-block;"></span>
+    Créneau<span id="count-creneau" style="background:rgba(83,126,114,0.3);border-radius:10px;padding:1px 8px;font-size:0.75rem;">0</span>
+  </button>
+
+  <button class="cal-filter-btn" data-filter="conduite" onclick="filterCalendar('conduite',this)"
+    style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;border:2px solid rgba(144,183,191,0.4);background:rgba(144,183,191,0.08);color:var(--text-main);cursor:pointer;font-size:0.85rem;font-weight:600;">
+    <span style="width:10px;height:10px;background:var(--pewter-blue);border-radius:50%;display:inline-block;"></span>
+    Conduite<span id="count-conduite" style="background:rgba(144,183,191,0.3);border-radius:10px;padding:1px 8px;font-size:0.75rem;">0</span>
+  </button>
+
+  <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+    <button onclick="prevMonth()" style="background:none;border:1px solid rgba(255,255,255,0.15);color:var(--text-main);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:1rem;">‹</button>
+    <span id="cal-month-label" style="font-family:var(--font-display);font-size:1.05rem;min-width:160px;text-align:center;"></span>
+    <button onclick="nextMonth()" style="background:none;border:1px solid rgba(255,255,255,0.15);color:var(--text-main);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:1rem;">›</button>
+  </div>
+</div>
+
+<!-- Legend -->
+<div style="display:flex;gap:18px;margin-bottom:16px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-light);">
+    <span style="width:12px;height:12px;border-radius:3px;background:var(--hooker-green);display:inline-block;"></span> Créneau
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-light);">
+    <span style="width:12px;height:12px;border-radius:3px;background:var(--pewter-blue);display:inline-block;"></span> Conduite
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-light);">
+    <span style="width:12px;height:12px;border-radius:3px;background:var(--pistachio);display:inline-block;"></span> Code
+  </div>
+</div>
+
+<!-- Calendar grid -->
+<div class="card" style="padding:0;overflow:hidden;">
+  <!-- Day headers -->
+  <div id="cal-header" style="display:grid;grid-template-columns:repeat(7,1fr);background:rgba(0,0,0,0.15);border-bottom:1px solid rgba(255,255,255,0.07);">
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Lun</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Mar</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Mer</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Jeu</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Ven</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Sam</div>
+    <div style="padding:10px;text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);">Dim</div>
+  </div>
+  <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);"></div>
+</div>
+
+<!-- Event detail modal -->
+<div id="cal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#ffffff;border-radius:12px;padding:0;min-width:340px;max-width:440px;box-shadow:0 24px 60px rgba(0,0,0,0.35);overflow:hidden;">
+    <!-- Header coloré -->
+    <div id="modal-header" style="padding:20px 24px 16px;display:flex;justify-content:space-between;align-items:start;">
+      <div>
+        <div id="modal-badge" style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#fff;margin-bottom:10px;"></div>
+        <h3 id="modal-title" style="font-size:1.15rem;font-weight:600;margin:0;color:#fff;"></h3>
+      </div>
+      <button onclick="closeModal()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;font-size:1.2rem;cursor:pointer;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;">×</button>
+    </div>
+    <!-- Corps blanc -->
+    <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px;">
+      <button id="btn-suppr-creneau" onclick="supprimerCreneauModal()"
+        style="background:rgba(192,57,43,0.08);color:#c0392b;border:1.5px solid rgba(192,57,43,0.3);padding:9px 18px;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;width:100%;margin-bottom:4px;">
+        🗑 Supprimer ce créneau
+      </button>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+        <span style="font-size:1.1rem;"></span>
+        <div>
+          <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Date</div>
+          <div id="modal-date" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+        <span style="font-size:1.1rem;"></span>
+        <div>
+          <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Heure</div>
+          <div id="modal-heure" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+        <span style="font-size:1.1rem;"></span>
+        <div>
+          <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Moniteur</div>
+          <div id="modal-moniteur" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+        <span style="font-size:1.1rem;"></span>
+        <div>
+          <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Élève</div>
+          <div id="modal-eleve" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+        <span style="font-size:1.1rem;"></span>
+        <div>
+          <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Lieu</div>
+          <div id="modal-lieu" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+          <div>
+            <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Capacité</div>
+            <div id="modal-capacite" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f5f5f5;border-radius:8px;">
+          <div>
+            <div style="font-size:0.7rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1px;">Disponible</div>
+            <div id="modal-dispo" style="font-size:0.92rem;font-weight:600;color:#1a1a1a;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data (rempli depuis l'API) ─────────────────────────────────────────────
+let SEANCES = [];
+
+async function chargerPlanning() {
+  try {
+    const resp = await fetch(`${API}/admin/planning`, { headers: authH });
+    if (!resp.ok) { renderCalendar(); return; }
+    const data = await resp.json();
+
+    // Regrouper les créneaux (un créneau peut avoir plusieurs élèves)
+    const map = {};
+    (data || []).forEach(s => {
+      const dt    = new Date(s.date_heure);
+      const date  = dt.toISOString().slice(0, 10);
+      const heure = dt.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+      const type  = s.statut === 'conduite' ? 'conduite'
+                  : s.statut === 'creneau'  ? 'creneau'
+                  : 'code';
+      const key   = s.id_creneau;
+
+      if (!map[key]) {
+        map[key] = {
+          id_creneau : s.id_creneau,
+          type,
+          date,
+          heure,
+          moniteur   : `${s.nom_moniteur || ''} ${s.prenom_moniteur || ''}`.trim() || '—',
+          eleve      : `${s.nom_eleve    || ''} ${s.prenom_eleve    || ''}`.trim() || 'Aucun élève',
+          lieu       : '—',
+          capacite   : s.capacite,
+          disponible : s.disponible
+        };
+      } else if (s.nom_eleve) {
+        map[key].eleve += `, ${s.nom_eleve} ${s.prenom_eleve || ''}`.trim();
+      }
+    });
+
+    SEANCES = Object.values(map);
+
+    renderCalendar();
+  } catch (err) {
+    console.error('Erreur planning:', err);
+    renderCalendar();
+  }
+}
+
+const TYPE_COLORS = {
+  conduite: 'var(--pewter-blue)',
+  creneau:  'var(--hooker-green)',
+  code:     'var(--pistachio)',
+};
+const TYPE_LABELS = {
+  conduite: ' Conduite',
+  creneau:  ' Créneau',
+  code:     ' Code',
+};
+const MONTH_NAMES = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+let currentFilter = 'all';
+const now        = new Date();
+let currentYear  = now.getFullYear();
+let currentMonth = now.getMonth(); // mois actuel réel
+
+function filterCalendar(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.cal-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCalendar();
+}
+
+function mettreAJourCompteurs() {
+  const moisSeances = SEANCES.filter(s => {
+    const [y, m] = s.date.split('-').map(Number);
+    return y === currentYear && m === currentMonth + 1;
+  });
+  document.getElementById('count-all').textContent      = moisSeances.length;
+  document.getElementById('count-code').textContent     = moisSeances.filter(s => s.type === 'code').length;
+  document.getElementById('count-creneau').textContent  = moisSeances.filter(s => s.type === 'creneau').length;
+  document.getElementById('count-conduite').textContent = moisSeances.filter(s => s.type === 'conduite').length;
+}
+
+function prevMonth() {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+function nextMonth() {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent =
+    MONTH_NAMES[currentMonth] + ' ' + currentYear;
+
+  mettreAJourCompteurs();
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  // First day of month (0=Sun, shift to Mon-based)
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  // Build date→events map filtered
+  const eventsMap = {};
+  SEANCES.forEach(s => {
+    if (currentFilter !== 'all' && s.type !== currentFilter) return;
+    const [y, m, d] = s.date.split('-').map(Number);
+    if (y === currentYear && m === currentMonth + 1) {
+      if (!eventsMap[d]) eventsMap[d] = [];
+      eventsMap[d].push(s);
+    }
+  });
+
+  // Empty cells before first day
+  for (let i = 0; i < startOffset; i++) {
+    grid.insertAdjacentHTML('beforeend', `<div style="min-height:100px;border-right:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.05);"></div>`);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const isToday = (today.getFullYear()===currentYear && today.getMonth()===currentMonth && today.getDate()===day);
+    const events = eventsMap[day] || [];
+
+    let eventsHtml = '';
+    const maxShow = 3;
+    events.slice(0, maxShow).forEach(ev => {
+      eventsHtml += `
+        <div class="cal-event" data-type="${ev.type}" 
+          onclick='openEventModal(${JSON.stringify(ev)},${day})'
+          style="background:${TYPE_COLORS[ev.type]};color:#fff;border-radius:4px;padding:2px 6px;font-size:0.7rem;margin-bottom:2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity 0.15s;"
+          onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+          ${TYPE_LABELS[ev.type].split(' ')[0]} ${ev.heure} · ${ev.eleve.split(' ')[0]}
+        </div>`;
+    });
+    if (events.length > maxShow) {
+      eventsHtml += `<div style="font-size:0.68rem;color:var(--text-light);padding:1px 4px;">+${events.length - maxShow} autres</div>`;
+    }
+
+    grid.insertAdjacentHTML('beforeend', `
+      <div style="min-height:100px;border-right:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:6px;position:relative;${isToday?'background:rgba(144,183,191,0.08);':''}"
+           class="cal-day">
+        <div style="font-size:0.78rem;font-weight:${isToday?'700':'400'};color:${isToday?'var(--pewter-blue)':'var(--text-main)'};margin-bottom:4px;${isToday?'background:var(--pewter-blue);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;':''}">${day}</div>
+        ${eventsHtml}
+      </div>`);
+  }
+
+  // Fill remaining cells to complete the grid
+  const total = startOffset + daysInMonth;
+  const remainder = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (let i = 0; i < remainder; i++) {
+    grid.insertAdjacentHTML('beforeend', `<div style="min-height:100px;border-right:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.05);"></div>`);
+  }
+}
+
+let currentCreneauId = null;
+
+function openEventModal(ev, day) {
+  const colorMap = { conduite:'#6fa8b8', creneau:'#5a8a6a', code:'#8ab870' };
+  const color = colorMap[ev.type] || '#888';
+  document.getElementById('modal-header').style.background  = color;
+  document.getElementById('modal-badge').textContent        = TYPE_LABELS[ev.type];
+  document.getElementById('modal-badge').style.background   = 'rgba(255,255,255,0.25)';
+  document.getElementById('modal-title').textContent        = ev.eleve;
+  document.getElementById('modal-date').textContent         = day + ' ' + MONTH_NAMES[currentMonth] + ' ' + currentYear;
+  document.getElementById('modal-heure').textContent        = ev.heure;
+  document.getElementById('modal-moniteur').textContent     = ev.moniteur  || '—';
+  document.getElementById('modal-eleve').textContent        = ev.eleve     || '—';
+  document.getElementById('modal-lieu').textContent         = ev.lieu      || '—';
+  document.getElementById('modal-capacite').textContent     = ev.capacite  ? ev.capacite + ' élève(s)' : '—';
+  document.getElementById('modal-dispo').textContent        = ev.disponible ? '✅ Oui' : '❌ Non';
+
+  // Stocker l'id du créneau pour la suppression
+  currentCreneauId = ev.id_creneau || null;
+
+  const modal = document.getElementById('cal-modal');
+  modal.style.cssText = 'display:flex !important;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;';
+  document.body.style.overflow = 'hidden';
+}
+
+async function supprimerCreneauModal() {
+  if (!currentCreneauId) { alert('Créneau introuvable.'); return; }
+  if (!confirm('Supprimer ce créneau ? Les réservations liées seront aussi supprimées.')) return;
+
+  try {
+    const resp = await fetch(`${API}/admin/creneau/${currentCreneauId}`, {
+      method  : 'DELETE',
+      headers : authH
+    });
+    const data = await resp.json();
+    if (resp.ok) {
+      closeModal();
+      chargerPlanning(); // Rafraîchir le calendrier
+    } else {
+      alert('Erreur : ' + data.message);
+    }
+  } catch (err) {
+    alert('Impossible de joindre le serveur.');
+  }
+}
+function closeModal() {
+  document.getElementById('cal-modal').style.cssText = 'display:none;';
+  document.body.style.overflow = '';
+}
+document.getElementById('cal-modal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+// Init — sera appelé après chargement API
+renderCalendar();
+</script>
+</section>
+<!--  DEMANDES  -->
+<section id="section-demandes" style="display:none;">
+<div class="page-header">
+  <h1>Demandes d'inscription</h1>
+  <p>Vérifiez les dossiers et validez ou refusez les demandes</p>
+</div>
+
+<div class="demandes-list">
+
+<!-- Demande 1 -->
+<div class="demande-card">
+  <div class="demande-card-header">
+    <div class="demande-avatar">YT</div>
+    <div class="demande-info">
+      <div class="d-name">Yebdri Thiziri</div>
+      <div class="d-meta">yebdri.thiziri@email.com &middot; 0553 XX XX XX &middot; Déposée le 03 Mai 2026</div>
+    </div>
+    <span class="badge badge-warning">En attente</span>
+  </div>
+  <div class="demande-card-body">
+    <div class="demande-docs">
+      <div class="doc-chip">Pièce d'identité</div>
+      <div class="doc-chip">Photo d'identité</div>
+      <div class="doc-chip">Fiche de résidence</div>
+      <div class="doc-chip">Certificat médical</div>
+      <div class="doc-chip">Acte de naissance</div>
+      <div class="doc-chip">Signature</div>
+    </div>
+    <div class="demande-actions">
+      <button class="btn btn-secondary" style="font-size:0.82rem;padding:7px 14px;" onclick="openDossier('Yebedri Thiziri','yebedri.thiziri@email.com','0553 XX XX XX','03 Mai 2026','18 8X XXXXXXXXXXXX','B - Voiture')">Voir le dossier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Demande 2 -->
+<div class="demande-card">
+  <div class="demande-card-header">
+    <div class="demande-avatar">YF</div>
+    <div class="demande-info">
+      <div class="d-name">Yebdri Farah</div>
+      <div class="d-meta">yebdri.farah@email.com &middot; 0661 XX XX XX &middot; Déposée le 02 Mai 2026</div>
+    </div>
+    <span class="badge badge-warning">En attente</span>
+  </div>
+  <div class="demande-card-body">
+    <div class="demande-docs">
+      <div class="doc-chip">Pièce d'identité</div>
+      <div class="doc-chip">Photo d'identité</div>
+      <div class="doc-chip">Fiche de résidence</div>
+      <div class="doc-chip">Certificat médical</div>
+      <div class="doc-chip">Acte de naissance</div>
+      <div class="doc-chip">Signature</div>
+    </div>
+    <div class="demande-actions">
+      <button class="btn btn-secondary" style="font-size:0.82rem;padding:7px 14px;" onclick="openDossier('Yebedri Farah','yebedri.farah@email.com','0661 XX XX XX','02 Mai 2026','16 9X XXXXXXXXXXXX','B - Voiture')">Voir le dossier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Demande 3 -->
+<div class="demande-card">
+  <div class="demande-card-header">
+    <div class="demande-avatar">AM</div>
+    <div class="demande-info">
+      <div class="d-name">Aguini Mehdi</div>
+      <div class="d-meta">aguini.mehdi@email.com &middot; 0770 XX XX XX &middot; Déposée le 01 Mai 2026</div>
+    </div>
+    <span class="badge badge-warning">En attente</span>
+  </div>
+  <div class="demande-card-body">
+    <div class="demande-docs">
+      <div class="doc-chip">Pièce d'identité</div>
+      <div class="doc-chip">Photo d'identité</div>
+      <div class="doc-chip">Fiche de résidence</div>
+      <div class="doc-chip">Certificat médical</div>
+      <div class="doc-chip">Acte de naissance</div>
+      <div class="doc-chip">Signature</div>
+    </div>
+    <div class="demande-actions">
+      <button class="btn btn-secondary" style="font-size:0.82rem;padding:7px 14px;" onclick="openDossier('Aguini Mehdi','aguini.mehdi@email.com','0770 XX XX XX','01 Mai 2026','19 7X XXXXXXXXXXXX','B - Voiture')">Voir le dossier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Demande 4 - Validée -->
+<div class="demande-card" style="opacity:0.65;">
+  <div class="demande-card-header">
+    <div class="demande-avatar">BL</div>
+    <div class="demande-info">
+      <div class="d-name">Battou Lyna</div>
+      <div class="d-meta">battou.lyna@email.com &middot; Déposée le 28 Avr 2026</div>
+    </div>
+    <span class="badge badge-success">Validée</span>
+  </div>
+  <div class="demande-card-body">
+    <div class="demande-docs">
+      <div class="doc-chip">Pièce d'identité</div>
+      <div class="doc-chip">Photo d'identité</div>
+      <div class="doc-chip">Fiche de résidence</div>
+      <div class="doc-chip">Certificat médical</div>
+      <div class="doc-chip">Acte de naissance</div>
+      <div class="doc-chip">Signature</div>
+    </div>
+    <div class="demande-actions">
+      <button class="btn btn-secondary" style="font-size:0.82rem;padding:7px 14px;" onclick="openDossier('Battou Lyna','battou.lyna@email.com','0550 XX XX XX','28 Avr 2026','19 5X XXXXXXXXXXXX','B - Voiture')">Voir le dossier</button>
+      <span style="font-size:0.82rem;color:var(--text-light);margin-left:auto;align-self:center;">Moniteur : Rabehi Lynda</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- end demandes-list -->
+
+<!--     MODAL : Dossier complet de l'élève -->
+<div id="dossier-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9998;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;border-radius:16px;width:680px;max-width:95vw;box-shadow:0 32px 80px rgba(0,0,0,0.35);margin:auto;">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#122b1d,#3d5a47);padding:22px 26px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;">
+      <div>
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(205,222,203,0.6);margin-bottom:4px;">Dossier d'inscription</div>
+        <div id="dos-nom" style="font-size:1.15rem;font-weight:600;color:#fff;"></div>
+        <div id="dos-id" style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:2px;font-family:monospace;"></div>
+      </div>
+      <button onclick="closeDossier()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+
+    <!-- Body -->
+    <div style="padding:26px;display:flex;flex-direction:column;gap:22px;">
+
+      <!-- Informations personnelles -->
+      <div>
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#3d5a47;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e8ede9;">Informations personnelles</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="dos-infos"></div>
+      </div>
+
+      <!-- Déclarations médicales -->
+      <div>
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#3d5a47;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e8ede9;">Déclarations</div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="dos-declarations"></div>
+      </div>
+
+      <!-- Documents PDF -->
+      <div>
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#3d5a47;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e8ede9;">
+          Documents déposés <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.75rem;color:#888;">(cliquer pour ouvrir)</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="dos-documents"></div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:10px;padding-top:8px;border-top:2px solid #e8ede9;">
+        <button class="btn-validate" style="flex:1;justify-content:center;" id="dos-btn-valider" onclick="validerDepuisDossier()">
+          <i class="fa-solid fa-check"></i> Valider & Affecter
+        </button>
+        <button class="btn-refuse" style="flex:1;justify-content:center;" id="dos-btn-refuser" onclick="refuserDepuisDossier()">
+          <i class="fa-solid fa-xmark"></i> Refuser la demande
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</section>
+
+<!--  ÉLÈVES  -->
+<section id="section-eleves" style="display:none;">
+<div class="page-header flex-between">
+<div>
+<h1>Tous les élèves</h1>
+<p id="eleves-count">Chargement...</p>
+</div>
+<div style="display:flex;gap:10px;">
+<input type="text" id="search-eleve" class="form-control" placeholder="🔍 Rechercher..." style="width:220px;" oninput="rechercherEleve(this.value)" />
+<button class="export-btn" onclick="exporterElevesPDF()">Exporter PDF ↓</button>
+</div>
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Élève</th>
+<th>Identifiant</th>
+<th>Moniteur</th>
+<th>Étape</th>
+<th>Statut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="tbody-eleves">
+<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-light);">Chargement...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!--  PAIEMENTS  -->
+<section id="section-paiements" style="display:none;">
+<div class="page-header">
+<h1>Gestion des Paiements</h1>
+<p>Enregistrez et suivez les paiements des élèves</p>
+</div>
+
+<div class="content-grid cols-2">
+
+<!-- Formulaire enregistrement -->
+<div class="payment-entry-form">
+<h3>Enregistrer un paiement</h3>
+
+<!-- Sélection élève -->
+<div class="form-group" style="margin-bottom:20px;">
+  <label>Élève</label>
+  <select class="form-control" id="pay-eleve-select" onchange="onEleveChange(this.value)">
+    <option value="">Sélectionner un élève...</option>
+  </select>
+</div>
+
+<!-- Zone paiement (masquée tant qu'aucun élève sélectionné) -->
+<div id="pay-zone" style="display:none;">
+
+  <!-- Mode de règlement -->
+  <p style="font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Mode de règlement</p>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+
+    <label onclick="adminSelectReglement(this,'integral')" id="adm-reg-integral" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--hooker-green);border-radius:var(--radius-md);cursor:pointer;background:rgba(83,126,114,0.05);">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <input type="radio" name="adm-reglement" value="integral" checked style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+        <div>
+          <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Solde intégral</div>
+          <div style="font-size:0.75rem;color:var(--text-light);" id="adm-integral-desc">Régler tout le reste en une seule fois</div>
+        </div>
+      </div>
+      <span style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--hooker-green);" id="adm-integral-montant">— DA</span>
+    </label>
+
+    <label onclick="adminSelectReglement(this,'tranche')" id="adm-reg-tranche" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--light-gray);border-radius:var(--radius-md);cursor:pointer;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <input type="radio" name="adm-reglement" value="tranche" style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+        <div>
+          <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Paiement par tranche</div>
+          <div style="font-size:0.75rem;color:var(--text-light);">Code · Créneau · Conduite</div>
+        </div>
+      </div>
+      <span style="font-size:0.78rem;color:var(--text-light);">3 tranches</span>
+    </label>
+
+  </div>
+
+  <!-- Détail des tranches -->
+  <div id="adm-tranches-detail" style="display:none;margin-bottom:20px;">
+    <p style="font-size:0.78rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Tranche à encaisser</p>
+    <div style="display:flex;flex-direction:column;gap:8px;" id="adm-tranches-list">
+      <!-- rempli dynamiquement -->
+    </div>
+  </div>
+
+  <!-- Date + remarque -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+    <div class="form-group">
+      <label>Date du paiement</label>
+      <input type="date" class="form-control" id="adm-pay-date" />
+    </div>
+    <div class="form-group">
+      <label>Remarque (optionnel)</label>
+      <input type="text" class="form-control" id="adm-pay-note" placeholder="ex: Paiement partiel" />
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:4px;">
+    <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="adminEnregistrerPaiement()">Enregistrer le paiement</button>
+    <button class="btn btn-secondary" style="padding:12px 16px;" onclick="adminGenererRecu()"> Reçu</button>
+  </div>
+
+</div><!-- /pay-zone -->
+
+<!-- Placeholder quand aucun élève -->
+<div id="pay-placeholder" style="text-align:center;padding:40px 20px;color:var(--text-light);">
+  <i class="fa-regular fa-credit-card" style="font-size:2rem;margin-bottom:12px;display:block;opacity:0.3;"></i>
+  <p style="font-size:0.88rem;">Sélectionnez un élève pour afficher ses options de paiement</p>
+</div>
+
+</div>
+
+<!-- Reçu + historique -->
+<div style="display:flex;flex-direction:column;gap:20px;">
+
+<div class="receipt-preview">
+  <div class="r-title"> Permis — Reçu de paiement</div>
+  <div class="receipt-row"><span>Élève</span><span id="r-eleve">—</span></div>
+  <div class="receipt-row"><span>Date</span><span id="r-date">—</span></div>
+  <div class="receipt-row"><span>Règlement</span><span id="r-mode">—</span></div>
+  <div class="receipt-row"><span>Tranche</span><span id="r-tranche">—</span></div>
+  <div class="receipt-row total"><span>Montant</span><span id="r-montant">— DA</span></div>
+</div>
+
+<!-- Solde élève -->
+<div id="adm-solde-card" style="display:none;" class="card">
+  <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:400;margin-bottom:14px;">Solde de l'élève</h3>
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+    <span style="font-size:0.82rem;color:var(--text-light);">Total payé</span>
+    <span style="font-size:0.88rem;font-weight:600;color:var(--hooker-green);" id="adm-deja-paye">—</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+    <span style="font-size:0.82rem;color:var(--text-light);">Reste à payer</span>
+    <span style="font-size:0.88rem;font-weight:600;color:#c0392b;" id="adm-reste">—</span>
+  </div>
+  <div style="background:var(--light-gray);border-radius:99px;height:6px;overflow:hidden;">
+    <div id="adm-progress-bar" style="height:100%;background:var(--hooker-green);border-radius:99px;transition:width 0.4s;width:0%;"></div>
+  </div>
+  <div style="text-align:right;font-size:0.72rem;color:var(--text-light);margin-top:4px;" id="adm-progress-pct">0%</div>
+</div>
+
+<div class="table-container">
+  <div class="table-header">
+    <h3>Derniers paiements</h3>
+    <button class="export-btn" onclick="exporterPaiementsPDF()">Exporter PDF ↓</button>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Élève</th><th>Tranche</th><th>Montant</th><th>Date</th><th>Statut</th></tr>
+    </thead>
+    <tbody id="adm-hist-body">
+      <tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:16px;">Chargement...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+</div>
+</section>
+<!--  RÉSULTATS EXAMENS  -->
+<section id="section-resultats" style="display:none;">
+<div class="page-header">
+<h1>Gestion des Examens</h1>
+<p>Gérez les affectations aux examens et saisissez les résultats officiels</p>
+</div>
+
+<!-- ── PROPOSITIONS DES MONITEURS ──────────────────────────────────── -->
+<div class="table-container" style="margin-bottom:32px;">
+  <div class="table-header" style="align-items:center;">
+    <div>
+      <h3 style="margin-bottom:2px;">Élèves proposés par les moniteurs</h3>
+      <p style="font-size:0.8rem;color:var(--text-light);margin:0;">Les moniteurs ont proposé ces élèves pour passer un examen. Affectez-les selon les places disponibles.</p>
+    </div>
+    <button class="export-btn" onclick="chargerPropositionsExamen()" style="margin-left:auto;">↻ Actualiser</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Élève</th>
+        <th>Moniteur</th>
+        <th>Type d'examen</th>
+        <th>Date proposition</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tbody-propositions">
+      <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:24px;">Chargement...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── MODAL : Affecter à une session d'examen ─────────────────────── -->
+<div id="modal-affecter-examen" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:500px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;">Affectation examen</div>
+        <div id="modal-aff-titre" style="font-size:1.05rem;font-weight:600;color:#fff;">Sélectionner une session</div>
+      </div>
+      <button onclick="fermerModalAffecterExamen()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div id="modal-aff-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <p style="font-size:0.87rem;color:#555;margin:0;">Choisissez la session d'examen à laquelle affecter cet élève :</p>
+      <div id="modal-aff-sessions" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;">
+        <div style="text-align:center;color:#aaa;padding:14px;font-size:0.85rem;">Chargement des sessions disponibles...</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button onclick="confirmerAffectationExamen()" style="flex:1;background:#3d5a47;color:#fff;border:none;padding:12px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;">✅ Affecter</button>
+        <button onclick="fermerModalAffecterExamen()" style="padding:12px 20px;background:#f5f5f5;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RÉSULTATS EXISTANTS ──────────────────────────────────────────── -->
+<div style="margin-bottom:12px;">
+  <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--text-main);">Candidats affectés aux examens</h3>
+  <p style="font-size:0.8rem;color:var(--text-light);">Saisissez les résultats officiels après les épreuves.</p>
+</div>
+
+<div id="exam-results-grid" class="exam-results-grid">
+  <div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-light);">Chargement...</div>
+</div>
+
+<div style="margin-top:20px;text-align:right;">
+<button class="btn btn-primary">Enregistrer tous les résultats</button>
+</div>
+</section>
+
+<!--  MONITEURS  -->
+<section id="section-moniteurs" style="display:none;">
+<div class="page-header flex-between">
+<div>
+<h1>Gestion des Moniteurs</h1>
+<p>Créez et gérez les comptes moniteurs</p>
+</div>
+<button class="btn btn-primary" onclick="document.getElementById('new-moniteur-form').style.display='block'">+ Nouveau moniteur</button>
+</div>
+
+<!-- Formulaire nouveau moniteur -->
+<div id="new-moniteur-form" class="card" style="display:none;margin-bottom:24px;">
+<h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:400;margin-bottom:20px;">Créer un compte moniteur</h3>
+<div id="moniteur-form-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div id="moniteur-form-success" style="display:none;background:rgba(83,126,114,0.1);border:1px solid rgba(83,126,114,0.3);color:#3d5a47;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+<div class="form-group"><label>Nom</label><input id="mon-nom" class="form-control" placeholder="Nom" /></div>
+<div class="form-group"><label>Prénom</label><input id="mon-prenom" class="form-control" placeholder="Prénom" /></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+<div class="form-group"><label>N° permis moniteur</label><input id="mon-permis" class="form-control" placeholder="Ex: 12345" /></div>
+<div class="form-group"><label>Téléphone</label><input id="mon-tel" class="form-control" placeholder="05XXXXXXXX" /></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+<div class="form-group"><label>Email</label><input id="mon-email" type="email" class="form-control" placeholder="email@exemple.com" /></div>
+<div class="form-group"><label>Mot de passe</label><input id="mon-mdp" type="password" class="form-control" placeholder="Min 8 car. + majuscule + chiffre" /></div>
+</div>
+<div style="display:flex;gap:10px;">
+<button class="btn btn-primary" onclick="creerMoniteur()">Créer le compte moniteur</button>
+<button class="btn btn-secondary" onclick="document.getElementById('new-moniteur-form').style.display='none'">Annuler</button>
+</div>
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Moniteur</th><th>Identifiant</th><th>Véhicule</th><th>Élèves</th><th>Statut</th><th>Actions</th></tr>
+</thead>
+<tbody id="tbody-moniteurs">
+<tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:20px;">Chargement...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!--  VÉHICULES  -->
+<section id="section-vehicules" style="display:none;">
+<div class="page-header flex-between">
+  <div><h1>Gestion des Véhicules</h1><p>Affectez les véhicules aux moniteurs</p></div>
+  <button class="btn btn-primary" onclick="ouvrirModalVehicule()">+ Ajouter un véhicule</button>
+</div>
+
+<!-- MODAL AJOUT VÉHICULE -->
+<div id="modal-vehicule" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:440px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:1.05rem;font-weight:600;color:#fff;">Ajouter un véhicule</div>
+      <button onclick="fermerModalVehicule()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div id="vehicule-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <div class="form-group">
+        <label style="color:#555;font-size:0.82rem;font-weight:600;">Modèle</label>
+        <input id="veh-modele" class="form-control" placeholder="ex: Renault Symbol 2022" style="background:#fff;color:#333;border:1.5px solid #e0e0e0;" />
+      </div>
+      <div class="form-group">
+        <label style="color:#555;font-size:0.82rem;font-weight:600;">Immatriculation</label>
+        <input id="veh-immat" class="form-control" placeholder="ex: 15 | 23401-119" style="background:#fff;color:#333;border:1.5px solid #e0e0e0;font-family:monospace;" />
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button onclick="ajouterVehicule()" style="flex:1;background:#3d5a47;color:#fff;border:none;padding:12px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;">✅ Ajouter</button>
+        <button onclick="fermerModalVehicule()" style="padding:12px 20px;background:#f5f5f5;border:none;border-radius:8px;cursor:pointer;">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AFFECTER MONITEUR -->
+<div id="modal-affecter-veh" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:440px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:1.05rem;font-weight:600;color:#fff;">Affecter un moniteur</div>
+      <button onclick="fermerModalAffecterVeh()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div id="affecter-veh-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <p style="color:#555;font-size:0.88rem;margin:0;">Véhicule : <b id="affecter-veh-nom"></b></p>
+      <div class="form-group">
+        <label style="color:#555;font-size:0.82rem;font-weight:600;">Sélectionner un moniteur</label>
+        <select id="affecter-veh-moniteur" class="form-control" style="background:#fff;color:#333;border:1.5px solid #e0e0e0;">
+          <option value="">-- Choisir un moniteur --</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="confirmerAffectationVeh()" style="flex:1;background:#3d5a47;color:#fff;border:none;padding:12px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;">✅ Affecter</button>
+        <button onclick="fermerModalAffecterVeh()" style="padding:12px 20px;background:#f5f5f5;border:none;border-radius:8px;cursor:pointer;">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-container">
+<table>
+<thead><tr><th>Véhicule</th><th>Immatriculation</th><th>Moniteur affecté</th><th>Statut</th><th>Actions</th></tr></thead>
+<tbody id="tbody-vehicules">
+  <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:20px;">Chargement...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!--  SESSIONS D'EXAMEN  -->
+<section id="section-sessions" style="display:none;">
+<div class="page-header">
+<h1>Sessions d'Examen</h1>
+<p>Créez et gérez les sessions d'examens officiels</p>
+</div>
+
+<div class="content-grid cols-2">
+
+<!-- Formulaire création -->
+<div class="session-creator">
+<h3>Créer une nouvelle session</h3>
+<div id="session-error" style="display:none;background:rgba(192,57,43,0.15);border:1px solid rgba(192,57,43,0.4);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div id="session-success" style="display:none;background:rgba(61,153,112,0.12);border:1px solid rgba(61,153,112,0.3);color:#2e7d5e;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div style="display:grid;gap:14px;">
+  <div class="form-group">
+    <label style="color:rgba(205,222,203,0.6);">Type d'examen</label>
+    <div class="session-type-grid" id="session-type-grid">
+      <div class="session-type-btn active" data-type="code" onclick="selectSessionType(this)">📄 Code</div>
+      <div class="session-type-btn" data-type="creneau" onclick="selectSessionType(this)">🅿️ Créneau</div>
+      <div class="session-type-btn" data-type="conduite" onclick="selectSessionType(this)">🚗 Conduite</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="form-group">
+      <label style="color:rgba(205,222,203,0.6);">Date</label>
+      <input type="text" id="sess-date" class="form-control" placeholder="JJ/MM/AAAA" readonly style="cursor:pointer;" />
+      <input type="hidden" id="sess-date-iso" />
+    </div>
+    <div class="form-group">
+      <label style="color:rgba(205,222,203,0.6);">Heure</label>
+      <input type="time" id="sess-heure" class="form-control" value="08:00" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label style="color:rgba(205,222,203,0.6);">Lieu</label>
+    <input id="sess-lieu" class="form-control" placeholder="ex: Centre d'examen Medouha" />
+  </div>
+</div>
+<button class="btn btn-accent" style="width:100%;justify-content:center;margin-top:20px;" onclick="creerSessionExamen()">
+  Créer la session →
+</button>
+</div>
+
+<!-- Liste sessions -->
+<div>
+<div class="table-container">
+  <div class="table-header">
+    <h3>Sessions à venir</h3>
+    <button class="export-btn" onclick="exporterSessionsPDF()">Exporter PDF ↓</button>
+  </div>
+  <table>
+    <thead><tr><th>Type</th><th>Date</th><th>Heure</th><th>Lieu</th><th>Action</th></tr></thead>
+    <tbody id="tbody-sessions">
+      <tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:20px;">Chargement...</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+</div>
+</section>
+
+<!--  NOTIFICATIONS  -->
+<section id="section-notifications" style="display:none;">
+<div class="page-header">
+<h1>Envoyer une Notification</h1>
+<p>Communiquez avec vos élèves et vos moniteurs</p>
+</div>
+
+<div class="content-grid cols-2">
+
+<!-- Composeur -->
+<div class="notif-composer">
+<h3>Composer un message</h3>
+
+<div id="notif-error"   style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div id="notif-success" style="display:none;background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);color:#2e7d5e;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+
+<!-- Type de destinataire -->
+<p style="font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Destinataire</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+
+  <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--hooker-green);border-radius:10px;cursor:pointer;background:rgba(83,126,114,0.05);">
+    <input type="radio" name="notif-dest" value="tous-eleves" checked onchange="onDestChange(this.value)" style="accent-color:var(--hooker-green);" />
+    <div><div style="font-weight:600;font-size:0.88rem;">Tous les élèves</div><div style="font-size:0.75rem;color:var(--text-light);">Envoyer à tous les élèves validés</div></div>
+  </label>
+
+  <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--light-gray);border-radius:10px;cursor:pointer;">
+    <input type="radio" name="notif-dest" value="tous-moniteurs" onchange="onDestChange(this.value)" style="accent-color:var(--hooker-green);" />
+    <div><div style="font-weight:600;font-size:0.88rem;">Tous les moniteurs</div><div style="font-size:0.75rem;color:var(--text-light);">Envoyer à tous les moniteurs</div></div>
+  </label>
+
+  <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--light-gray);border-radius:10px;cursor:pointer;">
+    <input type="radio" name="notif-dest" value="eleve-specifique" onchange="onDestChange(this.value)" style="accent-color:var(--hooker-green);" />
+    <div><div style="font-weight:600;font-size:0.88rem;">Élève spécifique</div><div style="font-size:0.75rem;color:var(--text-light);">Sélectionner un seul élève</div></div>
+  </label>
+
+  <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--light-gray);border-radius:10px;cursor:pointer;">
+    <input type="radio" name="notif-dest" value="moniteur-specifique" onchange="onDestChange(this.value)" style="accent-color:var(--hooker-green);" />
+    <div><div style="font-weight:600;font-size:0.88rem;">Moniteur spécifique</div><div style="font-size:0.75rem;color:var(--text-light);">Sélectionner un seul moniteur</div></div>
+  </label>
+
+</div>
+
+<!-- Select destinataire spécifique -->
+<div id="notif-select-zone" style="display:none;margin-bottom:16px;">
+  <label style="font-size:0.82rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">Sélectionner</label>
+  <select id="notif-select" class="form-control">
+    <option value="">-- Choisir --</option>
+  </select>
+</div>
+
+<!-- Message -->
+<div class="form-group" style="margin-bottom:20px;">
+  <label>Message</label>
+  <textarea id="notif-message" class="notif-textarea" placeholder="Rédigez votre message ici..." style="min-height:120px;resize:vertical;"></textarea>
+</div>
+
+<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="envoyerNotification()">
+  <i class="fa-solid fa-paper-plane"></i> Envoyer la notification
+</button>
+</div>
+
+<!-- Historique -->
+<div class="card">
+<h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:400;margin-bottom:16px;">Notifications récentes</h3>
+<div id="notif-historique" style="display:flex;flex-direction:column;gap:10px;">
+  <div style="text-align:center;color:var(--text-light);padding:20px;font-size:0.85rem;">Chargement...</div>
+</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- MODAL AFFECTATION MONITEUR — accessible depuis toutes les sections -->
+<div id="affectation-panel" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:520px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;">Affectation moniteur</div>
+        <div style="font-size:1.05rem;font-weight:600;color:#fff;">Élève : <span id="aff-eleve-name"></span></div>
+      </div>
+      <button onclick="closeAffectation()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.2rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+    <div style="padding:24px;">
+      <p style="font-size:0.85rem;color:#666;margin:0 0 16px;">Sélectionnez le moniteur à associer à cet élève :</p>
+      <div id="aff-moniteurs-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;">
+        <div style="grid-column:1/-1;text-align:center;color:#aaa;padding:14px;">Chargement...</div>
+      </div>
+      <div id="aff-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="confirmAffectation()" style="flex:1;">✅ Confirmer l'affectation</button>
+        <button class="btn btn-secondary" onclick="closeAffectation()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ── PAIEMENTS ───────────────────────────────────────────────────────────────
+const TRANCHES_INFO = [
+  { id:'t1', label:'Tranche 1 — Code',     desc:'Formation au code de la route', montant:10000, num:1 },
+  { id:'t2', label:'Tranche 2 — Créneau',  desc:'Épreuve de créneau',            montant:8000,  num:2 },
+  { id:'t3', label:'Tranche 3 — Conduite', desc:'Examen de conduite',            montant:8000,  num:3 },
+];
+const TOTAL_FORMATION = 26000;
+let currentEleveNom   = '';
+let currentElevePaye  = 0;
+let currentEleveReste = TOTAL_FORMATION;
+
+// Charger les derniers paiements globaux
+async function chargerDerniersPaiements() {
+  try {
+    const resp = await fetch(`${API}/admin/derniers-paiements`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+    const tbody = document.getElementById('adm-hist-body');
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:16px;">Aucun paiement enregistré</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(p => {
+      const label  = p.num_tranche ? `Tranche ${p.num_tranche}` : 'Solde intégral';
+      const date   = p.date_p ? formatDate(p.date_p) : '—';
+      const statut = p.statut === 'valide'     ? '<span class="badge badge-success">Validé</span>'
+                   : p.statut === 'en_attente' ? '<span class="badge badge-warning">En attente</span>'
+                   : `<span class="badge badge-neutral">${p.statut}</span>`;
+      return `<tr>
+        <td>${p.nom} ${p.prenom || ''}</td>
+        <td>${label}</td>
+        <td>${Number(p.montant).toLocaleString('fr-DZ')} DA</td>
+        <td>${date}</td>
+        <td>${statut}</td>
+      </tr>`;
+    }).join('');
+
+  } catch (err) { console.error('Erreur derniers paiements:', err); }
+}
+
+function exporterPaiementsPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFillColor(61, 90, 71);
+  doc.rect(0, 0, 210, 30, 'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(18);
+  doc.text('Auto-École Permis', 14, 15);
+  doc.setFontSize(10);
+  doc.text('Rapport des paiements', 14, 23);
+  doc.text(formatDate(new Date()), 160, 23);
+
+  const rows = [];
+  document.querySelectorAll('#adm-hist-body tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 4) {
+      rows.push([
+        cells[0].textContent.trim(),
+        cells[1].textContent.trim(),
+        cells[2].textContent.trim(),
+        cells[3].textContent.trim(),
+        cells[4]?.textContent.trim() || '—'
+      ]);
+    }
+  });
+
+  doc.autoTable({
+    startY     : 38,
+    head       : [['Élève', 'Tranche', 'Montant', 'Date', 'Statut']],
+    body       : rows,
+    headStyles : { fillColor: [61,90,71], textColor: 255 },
+    alternateRowStyles: { fillColor: [240,245,242] },
+    styles     : { fontSize: 9, cellPadding: 4 }
+  });
+
+  doc.save(`paiements-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// Charger les élèves validés dans le select
+async function chargerElevesSelect() {
+  try {
+    const resp  = await fetch(`${API}/admin/eleves`, { headers: authH });
+    const data  = await resp.json();
+    const select = document.getElementById('pay-eleve-select');
+    select.innerHTML = '<option value="">Sélectionner un élève...</option>';
+    (Array.isArray(data) ? data : [])
+      .filter(e => e.statut === 'valide')
+      .forEach(e => {
+        const opt = document.createElement('option');
+        opt.value       = e.id_eleve;
+        opt.textContent = `${e.nom} ${e.prenom || ''} (${e.id_eleve})`;
+        select.appendChild(opt);
+      });
+  } catch (err) { console.error(err); }
+}
+
+async function onEleveChange(id_eleve) {
+  const zone  = document.getElementById('pay-zone');
+  const ph    = document.getElementById('pay-placeholder');
+  const solde = document.getElementById('adm-solde-card');
+
+  if (!id_eleve) {
+    zone.style.display='none'; ph.style.display='block'; solde.style.display='none'; return;
+  }
+
+  // Récupérer l'historique de paiement réel
+  try {
+    const resp = await fetch(`${API}/eleves/historique-paiement/${id_eleve}`, { headers: authH });
+    const data = resp.ok ? await resp.json() : { resume: { total_paye:0, reste_a_payer: TOTAL_FORMATION }, paiements: [] };
+
+    const resume   = data.resume || { total_paye:0, reste_a_payer: TOTAL_FORMATION };
+    const paiements= data.paiements || [];
+
+    currentElevePaye  = Number(resume.total_paye)    || 0;
+    currentEleveReste = Number(resume.reste_a_payer) || TOTAL_FORMATION;
+
+    // Nom élève
+    const opt = document.querySelector(`#pay-eleve-select option[value="${id_eleve}"]`);
+    currentEleveNom = opt ? opt.textContent.split('(')[0].trim() : id_eleve;
+
+    zone.style.display='block'; ph.style.display='none'; solde.style.display='block';
+
+    const pct = Math.round(currentElevePaye / TOTAL_FORMATION * 100);
+    document.getElementById('adm-deja-paye').textContent    = currentElevePaye.toLocaleString('fr-DZ') + ' DA';
+    document.getElementById('adm-reste').textContent        = currentEleveReste.toLocaleString('fr-DZ') + ' DA';
+    document.getElementById('adm-progress-bar').style.width = pct + '%';
+    document.getElementById('adm-progress-pct').textContent = pct + '%';
+    document.getElementById('adm-integral-montant').innerHTML = currentEleveReste.toLocaleString('fr-DZ') + ' <span style="font-size:0.7rem;">DA</span>';
+    document.getElementById('adm-integral-desc').textContent  = currentElevePaye > 0
+      ? currentElevePaye.toLocaleString('fr-DZ') + ' DA déjà réglés'
+      : 'Régler la totalité en une seule fois';
+
+    // Date par défaut = aujourd'hui
+    document.getElementById('adm-pay-date').value = new Date().toISOString().slice(0,10);
+
+    // Déterminer tranches payées
+    const t1Paye = paiements.some(p => p.num_tranche == 1);
+    const t2Paye = paiements.some(p => p.num_tranche == 2);
+    const t3Paye = paiements.some(p => p.num_tranche == 3);
+    buildTranches([t1Paye, t2Paye, t3Paye]);
+
+    // Historique
+    const tbody = document.getElementById('adm-hist-body');
+    tbody.innerHTML = paiements.length === 0
+      ? '<tr><td colspan="4" style="text-align:center;color:#aaa;padding:14px;">Aucun paiement</td></tr>'
+      : paiements.map(p => {
+          const d = p.date_p ? formatDate(p.date_p) : '—';
+          const label = p.num_tranche ? `Tranche ${p.num_tranche}` : 'Solde intégral';
+          return `<tr>
+            <td>${currentEleveNom}</td>
+            <td>${label}</td>
+            <td>${Number(p.montant).toLocaleString('fr-DZ')} DA</td>
+            <td>${d}</td>
+          </tr>`;
+        }).join('');
+
+    adminSelectReglement(document.getElementById('adm-reg-integral'), 'integral');
+    updateAdminRecu();
+
+  } catch (err) { console.error(err); }
+}
+
+function buildTranches(etats) {
+  const list = document.getElementById('adm-tranches-list');
+  list.innerHTML = '';
+  TRANCHES_INFO.forEach((t, i) => {
+    const paye   = etats[i];
+    const active = !paye && etats.slice(0,i).every(Boolean);
+    const locked = !paye && !active;
+    const opacity= locked ? 'opacity:0.4;pointer-events:none;' : '';
+    const border = active ? 'border:2px solid var(--hooker-green);background:rgba(83,126,114,0.05);' : 'border:2px solid var(--light-gray);';
+    const badge  = paye   ? '<span style="font-size:0.68rem;font-weight:700;color:#3d9970;background:rgba(61,153,112,0.1);padding:2px 8px;border-radius:10px;">Payée ✓</span>'
+                 : locked ? '<span style="font-size:0.68rem;font-weight:700;color:#aaa;background:#f0f0f0;padding:2px 8px;border-radius:10px;">Verrouillée 🔒</span>'
+                 :          '<span style="font-size:0.68rem;font-weight:700;color:#f5a623;background:rgba(245,166,35,0.1);padding:2px 8px;border-radius:10px;">En attente</span>';
+    const checked  = active ? 'checked' : '';
+    const disabled = (paye || locked) ? 'disabled' : '';
+    const ptr      = (paye || locked) ? 'pointer-events:none;' : '';
+    list.innerHTML += `
+      <label onclick="adminSelectTranche(this,'${t.id}')" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:var(--radius-md);cursor:pointer;${border}${opacity}${ptr}">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <input type="radio" name="adm-tranche" value="${t.id}" ${checked} ${disabled} style="accent-color:var(--hooker-green);width:16px;height:16px;" onchange="updateAdminRecu()" />
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">${t.label}</div>
+            <div style="font-size:0.75rem;color:var(--text-light);">${t.desc}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--hooker-green);">${t.montant.toLocaleString('fr-DZ')} <span style="font-size:0.7rem;">DA</span></div>
+          ${badge}
+        </div>
+      </label>`;
+  });
+}
+
+function adminSelectTranche(label, id) {
+  const radio = label.querySelector('input[type=radio]');
+  if (radio) radio.checked = true;
+  updateAdminRecu();
+}
+
+function adminSelectReglement(label, type) {
+  ['adm-reg-integral','adm-reg-tranche'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.borderColor='var(--light-gray)'; el.style.background=''; }
+  });
+  label.style.borderColor = 'var(--hooker-green)';
+  label.style.background  = 'rgba(83,126,114,0.05)';
+  const radio = label.querySelector('input[type=radio]');
+  if (radio) radio.checked = true;
+  const detail = document.getElementById('adm-tranches-detail');
+  if (detail) detail.style.display = (type === 'tranche') ? 'block' : 'none';
+  updateAdminRecu();
+}
+
+function updateAdminRecu() {
+  const date  = document.getElementById('adm-pay-date')?.value;
+  const reg   = document.querySelector('input[name="adm-reglement"]:checked')?.value;
+  document.getElementById('r-eleve').textContent = currentEleveNom || '—';
+  document.getElementById('r-date').textContent  = date ? formatDate(date) : '—';
+  if (reg === 'integral') {
+    document.getElementById('r-mode').textContent    = 'Solde intégral';
+    document.getElementById('r-tranche').textContent = '—';
+    document.getElementById('r-montant').textContent = currentEleveReste.toLocaleString('fr-DZ') + ' DA';
+  } else if (reg === 'tranche') {
+    const tEl = document.querySelector('input[name="adm-tranche"]:checked');
+    const t   = tEl ? TRANCHES_INFO.find(x => x.id === tEl.value) : null;
+    document.getElementById('r-mode').textContent    = 'Par tranche';
+    document.getElementById('r-tranche').textContent = t ? t.label : '—';
+    document.getElementById('r-montant').textContent = t ? t.montant.toLocaleString('fr-DZ') + ' DA' : '— DA';
+  } else {
+    document.getElementById('r-mode').textContent    = '—';
+    document.getElementById('r-tranche').textContent = '—';
+    document.getElementById('r-montant').textContent = '— DA';
+  }
+}
+
+async function adminEnregistrerPaiement() {
+  const id_eleve = document.getElementById('pay-eleve-select')?.value;
+  const date     = document.getElementById('adm-pay-date')?.value;
+  const reg      = document.querySelector('input[name="adm-reglement"]:checked')?.value;
+
+  if (!id_eleve) { alert('Veuillez sélectionner un élève.'); return; }
+  if (!date)     { alert('Veuillez saisir la date.'); return; }
+  if (!reg)      { alert('Veuillez choisir un mode de règlement.'); return; }
+
+  let montant, type_p, num_tranche = null;
+
+  if (reg === 'integral') {
+    montant     = currentEleveReste;
+    type_p      = 'complet';
+  } else {
+    const tEl = document.querySelector('input[name="adm-tranche"]:checked');
+    if (!tEl) { alert('Veuillez sélectionner une tranche.'); return; }
+    const t     = TRANCHES_INFO.find(x => x.id === tEl.value);
+    montant     = t.montant;
+    type_p      = 'tranche';
+    num_tranche = t.num;
+  }
+
+  try {
+    const resp = await fetch(`${API}/admin/paiement-espece`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({
+        montant, mode_p: 'en_espece', type_p, num_tranche, id_eleve
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { alert('Erreur : ' + data.message); return; }
+
+    alert(`✅ Paiement enregistré !\n${currentEleveNom} · ${montant.toLocaleString('fr-DZ')} DA`);
+    onEleveChange(id_eleve);      // Rafraîchir solde élève
+    chargerDerniersPaiements();   // Rafraîchir tableau global
+    chargerDashboard();
+
+  } catch (err) { alert('Impossible de joindre le serveur.'); }
+}
+
+function adminGenererRecu() {
+  const nom     = document.getElementById('r-eleve').textContent;
+  const montant = document.getElementById('r-montant').textContent;
+  const date    = document.getElementById('r-date').textContent;
+  const mode    = document.getElementById('r-mode').textContent;
+  const tranche = document.getElementById('r-tranche').textContent;
+
+  if (nom === '—' || montant === '— DA') {
+    alert('Veuillez d\'abord sélectionner un élève et un mode de paiement.'); return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ format: [148, 210] }); // A5
+
+  doc.setFillColor(61, 90, 71);
+  doc.rect(0, 0, 148, 28, 'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(16);
+  doc.text('Auto-École Permis', 74, 12, { align:'center' });
+  doc.setFontSize(9);
+  doc.text('REÇU DE PAIEMENT', 74, 21, { align:'center' });
+
+  doc.setTextColor(50,50,50);
+  doc.setFontSize(10);
+  let y = 38;
+  const ligne = (label, val) => {
+    doc.setFont(undefined,'bold');   doc.text(label, 14, y);
+    doc.setFont(undefined,'normal'); doc.text(val || '—', 80, y);
+    y += 10;
+  };
+  ligne('Élève :', nom);
+  ligne('Date :', date);
+  ligne('Mode :', mode);
+  ligne('Tranche :', tranche);
+
+  doc.setFillColor(240,245,242);
+  doc.rect(10, y, 128, 14, 'F');
+  doc.setFontSize(13);
+  doc.setTextColor(61,90,71);
+  doc.setFont(undefined,'bold');
+  doc.text('Montant : ' + montant, 74, y+9, { align:'center' });
+
+  doc.setFontSize(8);
+  doc.setTextColor(150,150,150);
+  doc.setFont(undefined,'normal');
+  doc.text('Merci pour votre confiance — Auto-École Permis, Tizi-Ouzou', 74, 195, { align:'center' });
+
+  doc.save(`recu-${nom.replace(/ /g,'-')}-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+
+function supprimerEleve(btn) {
+  const row = btn.closest('tr');
+  const nom = row.querySelector('td:first-child').textContent.trim();
+  if (confirm('Supprimer l\'élève « ' + nom + ' » ? Cette action est irréversible.')) {
+    row.style.transition = 'opacity 0.3s';
+    row.style.opacity = '0';
+    setTimeout(() => row.remove(), 300);
+  }
+}
+
+// ── Formatage dates ─────────────────────────────────────────────────────────
+function formatDate(val) {
+  if (!val) return '—';
+  const str = String(val);
+  // Extraire directement depuis la chaîne ISO (AAAA-MM-JJ) sans conversion timezone
+  const match = str.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (match) return `${match[3]}/${match[2]}/${match[1]}`;
+  // Fallback pour d'autres formats
+  const d = new Date(val);
+  if (isNaN(d)) return '—';
+  const j = String(d.getDate()).padStart(2, '0');
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  return `${j}/${m}/${d.getFullYear()}`;
+}
+
+function formatHeure(val) {
+  if (!val) return '—';
+  const str = String(val);
+  // Extraire l'heure directement depuis la chaîne ISO
+  const match = str.match(/T(\d{2}):(\d{2})/);
+  if (match) return `${match[1]}h${match[2]}`;
+  const d = new Date(val);
+  if (isNaN(d)) return '—';
+  return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ── API Config ──────────────────────────────────────────────────────────────
+const API   = 'http://localhost:5000';
+const token = localStorage.getItem('token');
+const authH = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+// Vérifier si connecté, sinon rediriger vers login
+async function verifierAuth() {
+  if (!token) { window.location.href = 'login.html'; return false; }
+  try {
+    const r = await fetch(`${API}/admin/eleves`, { headers: authH });
+    if (r.status === 401) {
+      localStorage.clear();
+      window.location.href = 'login.html';
+      return false;
+    }
+    return true;
+  } catch { return true; }
+}
+
+function showSection(name, el) {
+  event.preventDefault();
+  document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
+  document.getElementById('section-' + name).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  // Charger les données réelles selon la section
+  if (name === 'demandes')  chargerDemandes();
+  if (name === 'eleves')    chargerEleves();
+  if (name === 'moniteurs') chargerMoniteurs();
+  if (name === 'dashboard') chargerDashboard();
+  if (name === 'planning')  chargerPlanning();
+  if (name === 'paiements')      { chargerElevesSelect(); chargerDerniersPaiements(); }
+  if (name === 'notifications')  chargerNotifications();
+  if (name === 'resultats') chargerResultatsExamens();
+  if (name === 'vehicules') chargerVehicules();
+  if (name === 'sessions')  {
+    chargerSessionsExamen();
+    // Initialiser Flatpickr si pas encore fait
+    if (!window._sessDatePicker) {
+      window._sessDatePicker = flatpickr('#sess-date', {
+        locale      : 'fr',
+        dateFormat  : 'd/m/Y',
+        minDate     : 'today',
+        allowInput  : false,
+        disableMobile: true,
+        onChange    : (selectedDates, dateStr, instance) => {
+          if (selectedDates.length > 0) {
+            const d = selectedDates[0];
+            const j = String(d.getDate()).padStart(2,'0');
+            const m = String(d.getMonth()+1).padStart(2,'0');
+            const a = d.getFullYear();
+            document.getElementById('sess-date-iso').value = `${a}-${m}-${j}`;
+          }
+        }
+      });
+    }
+  }
+}
+
+// ── DEMANDES D'INSCRIPTION ───────────────────────────────────────────────────
+async function chargerDemandes() {
+  try {
+    const resp = await fetch(`${API}/admin/demandes`, { headers: authH });
+    const data = await resp.json();
+    const liste = document.querySelector('.demandes-list');
+    if (!resp.ok || !data.demandes || data.demandes.length === 0) {
+      liste.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-light);">
+        <i class="fa-solid fa-inbox" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>
+        Aucune demande en attente</div>`;
+      // Mettre le badge à 0
+      const badge = document.querySelector('.nav-item[onclick*="demandes"] .badge');
+      if (badge) badge.textContent = '0';
+      return;
+    }
+    // Mettre à jour le badge
+    const badge = document.querySelector('.nav-item[onclick*="demandes"] .badge');
+    if (badge) badge.textContent = data.demandes.length;
+
+    liste.innerHTML = data.demandes.map(e => {
+      const initiales = (e.nom[0] + (e.prenom?.[0] || '')).toUpperCase();
+      const date = e.date_inscription ? formatDate(e.date_inscription) : '—';
+      return `
+      <div class="demande-card" id="card-${e.id_eleve}">
+        <div class="demande-card-header">
+          <div class="demande-avatar">${initiales}</div>
+          <div class="demande-info">
+            <div class="d-name">${e.nom} ${e.prenom || ''}</div>
+            <div class="d-meta">${e.email} · Déposée le ${date}</div>
+          </div>
+          <span class="badge badge-warning">En attente</span>
+        </div>
+        <div class="demande-card-body">
+          <div class="demande-docs">
+            ${e.carte_identite     ? '<div class="doc-chip">Pièce d\'identité ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Pièce d\'identité</div>'}
+            ${e.photo              ? '<div class="doc-chip">Photo d\'identité ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Photo d\'identité</div>'}
+            ${e.fiche_residence    ? '<div class="doc-chip">Fiche de résidence ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Fiche de résidence</div>'}
+            ${e.certificat_medical ? '<div class="doc-chip">Certificat médical ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Certificat médical</div>'}
+            ${e.acte_naissance     ? '<div class="doc-chip">Acte de naissance ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Acte de naissance</div>'}
+            ${e.signature          ? '<div class="doc-chip">Signature ✓</div>' : '<div class="doc-chip" style="opacity:0.4">Signature</div>'}
+          </div>
+          <div class="demande-actions">
+            <button class="btn btn-secondary" style="font-size:0.82rem;padding:8px 16px;" onclick='ouvrirDossier(${JSON.stringify(e)})'><i class="fa-solid fa-folder-open"></i> Voir le dossier</button>
+            <button class="btn-validate" onclick="validerEleveAvecAffectation('${e.id_eleve}','${e.nom} ${e.prenom||''}')"><i class="fa-solid fa-check"></i> Valider & Affecter</button>
+            <button class="btn-refuse"   onclick="refuserEleve('${e.id_eleve}')"><i class="fa-solid fa-xmark"></i> Refuser</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    console.error('Erreur chargement demandes:', err);
+  }
+}
+
+async function validerEleveAvecAffectation(id_eleve, nom) {
+  // Valider d'abord puis ouvrir le modal d'affectation
+  await validerEleve(id_eleve);
+  openAffectation(nom, id_eleve);
+}
+
+async function validerEleve(id_eleve) {
+  if (!confirm('Valider l\'inscription de cet élève ?')) return;
+  try {
+    const resp = await fetch(`${API}/admin/valider-inscription`, {
+      method: 'PUT', headers: authH,
+      body: JSON.stringify({ id_eleve })
+    });
+    const data = await resp.json();
+    if (resp.ok) {
+      const card = document.getElementById('card-' + id_eleve);
+      card.style.opacity = '0.5';
+      card.querySelector('.badge').className = 'badge badge-success';
+      card.querySelector('.badge').textContent = 'Validée';
+      card.querySelector('.demande-actions').innerHTML =
+        '<span style="color:var(--hooker-green);font-size:0.85rem;">✓ Inscription validée</span>';
+    } else {
+      alert('Erreur : ' + data.message);
+    }
+  } catch (err) { alert('Erreur serveur'); }
+}
+
+async function refuserEleve(id_eleve) {
+  if (!confirm('Refuser cette demande d\'inscription ?')) return;
+  try {
+    const resp = await fetch(`${API}/admin/refuser-inscription`, {
+      method: 'PUT', headers: authH,
+      body: JSON.stringify({ id_eleve })
+    });
+    const data = await resp.json();
+    if (resp.ok) {
+      const card = document.getElementById('card-' + id_eleve);
+      card.style.opacity = '0.5';
+      card.querySelector('.badge').className = 'badge badge-danger';
+      card.querySelector('.badge').textContent = 'Refusée';
+      card.querySelector('.demande-actions').innerHTML =
+        '<span style="color:#c0392b;font-size:0.85rem;">✗ Inscription refusée</span>';
+    } else {
+      alert('Erreur : ' + data.message);
+    }
+  } catch (err) { alert('Erreur serveur'); }
+}
+
+// ── LISTE ÉLÈVES ─────────────────────────────────────────────────────────────
+let elevesData = [];
+
+async function chargerEleves() {
+  try {
+    const resp = await fetch(`${API}/admin/eleves`, { headers: authH });
+    const data = await resp.json();
+    elevesData  = Array.isArray(data) ? data : [];
+    document.getElementById('eleves-count').textContent =
+      elevesData.length + ' élève(s) au total';
+    afficherEleves(elevesData);
+  } catch (err) {
+    console.error('Erreur chargement élèves:', err);
+  }
+}
+
+function afficherEleves(liste) {
+  const tbody = document.getElementById('tbody-eleves');
+  if (!liste || liste.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-light);">Aucun élève trouvé</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = liste.map(e => {
+    const initiales = ((e.nom?.[0] || '') + (e.prenom?.[0] || '')).toUpperCase();
+    const etape = e.acces_conduite ? '<span class="badge badge-success">Conduite</span>'
+                : e.acces_creneau  ? '<span class="badge badge-info">Créneau</span>'
+                : e.acces_cours    ? '<span class="badge badge-neutral">Code</span>'
+                : '<span class="badge badge-warning">En attente</span>';
+    const statut = e.statut === 'valide'  ? '<span class="badge badge-success">Actif</span>'
+                 : e.statut === 'refuse'  ? '<span class="badge badge-danger">Refusé</span>'
+                 : '<span class="badge badge-warning">En attente</span>';
+    const moniteur = e.id_moniteur
+      ? `<span style="font-family:monospace;font-size:0.8rem;">${e.id_moniteur}</span>`
+      : `<span style="color:var(--text-light);font-size:0.82rem;">Non affecté</span>`;
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="demande-avatar" style="width:32px;height:32px;font-size:0.72rem;">${initiales}</div>
+          <div>
+            <div style="font-weight:600;">${e.nom} ${e.prenom || ''}</div>
+          </div>
+        </div>
+      </td>
+      <td style="font-family:monospace;font-size:0.82rem;">${e.id_eleve}</td>
+      <td>${moniteur}</td>
+      <td>${etape}</td>
+      <td>${statut}</td>
+      <td style="display:flex;gap:6px;align-items:center;">
+        <button onclick="openAffectation('${e.nom} ${e.prenom||''}', '${e.id_eleve}')"
+          title="${e.id_moniteur ? 'Changer le moniteur' : 'Affecter un moniteur'}"
+          style="background:none;border:1.5px solid #3d5a47;cursor:pointer;color:#3d5a47;font-size:0.78rem;font-weight:600;padding:4px 10px;border-radius:6px;transition:background 0.15s;white-space:nowrap;"
+          onmouseover="this.style.background='rgba(61,90,71,0.08)'"
+          onmouseout="this.style.background='none'">
+          ${e.id_moniteur ? '↔ Changer' : '+ Affecter'}
+        </button>
+        <button onclick="supprimerEleveAPI('${e.id_eleve}', this)"
+          title="Supprimer l'élève"
+          style="background:none;border:none;cursor:pointer;color:#c0392b;font-size:1.1rem;padding:2px 6px;border-radius:6px;transition:background 0.15s;"
+          onmouseover="this.style.background='rgba(192,57,43,0.1)'"
+          onmouseout="this.style.background='none'">✕</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function rechercherEleve(terme) {
+  const t = terme.toLowerCase().trim();
+  if (!t) { afficherEleves(elevesData); return; }
+  const filtres = elevesData.filter(e =>
+    (e.nom     || '').toLowerCase().includes(t) ||
+    (e.prenom  || '').toLowerCase().includes(t) ||
+    (e.id_eleve|| '').toLowerCase().includes(t)
+  );
+  afficherEleves(filtres);
+}
+
+async function supprimerEleveAPI(id_eleve, btn) {
+  const nom = btn.closest('tr').querySelector('td:first-child').textContent.trim();
+  if (!confirm(`Supprimer l'élève « ${nom} » ? Cette action est irréversible.`)) return;
+  try {
+    // Pour l'instant on retire juste du tableau local (pas d'endpoint DELETE élève)
+    elevesData = elevesData.filter(e => e.id_eleve !== id_eleve);
+    afficherEleves(elevesData);
+    document.getElementById('eleves-count').textContent = elevesData.length + ' élève(s) au total';
+  } catch (err) { alert('Erreur'); }
+}
+
+function exporterElevesPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFillColor(61, 90, 71);
+  doc.rect(0, 0, 210, 30, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(18);
+  doc.text('Auto-École Permis', 14, 15);
+  doc.setFontSize(10);
+  doc.text('Liste des élèves', 14, 23);
+  doc.text(formatDate(new Date()), 160, 23);
+
+  const rows = elevesData.map(e => [
+    `${e.nom} ${e.prenom || ''}`,
+    e.id_eleve,
+    e.id_moniteur || 'Non affecté',
+    e.acces_conduite ? 'Conduite' : e.acces_creneau ? 'Créneau' : e.acces_cours ? 'Code' : 'En attente',
+    e.statut || '—'
+  ]);
+
+  doc.autoTable({
+    startY     : 38,
+    head       : [['Élève', 'Identifiant', 'Moniteur', 'Étape', 'Statut']],
+    body       : rows,
+    headStyles : { fillColor: [61, 90, 71], textColor: 255 },
+    alternateRowStyles: { fillColor: [240, 245, 242] },
+    styles     : { fontSize: 9, cellPadding: 4 }
+  });
+
+  doc.save(`liste-eleves-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────────────────────
+async function chargerDashboard() {
+  try {
+    const [rEleves, rMoniteurs, rDemandes] = await Promise.all([
+      fetch(`${API}/admin/eleves`,         { headers: authH }),
+      fetch(`${API}/admin/liste-moniteur`, { headers: authH }),
+      fetch(`${API}/admin/demandes`,       { headers: authH })
+    ]);
+
+    // Élèves actifs (200 = données, 404 = aucun → 0)
+    const elevesData  = rEleves.status  !== 401 ? await rEleves.json()   : [];
+    const moniteursData = rMoniteurs.status !== 401 ? await rMoniteurs.json() : [];
+    const demandesData  = rDemandes.status  !== 401 ? await rDemandes.json()  : {};
+
+    // Élèves validés
+    const eleves = Array.isArray(elevesData) ? elevesData : [];
+    const actifs = eleves.filter(e => e.statut === 'valide').length;
+    document.getElementById('stat-eleves').textContent     = actifs;
+    document.getElementById('stat-eleves-sub').textContent = eleves.length + ' élève(s) au total';
+
+    // Répartition des élèves par étape
+    const total     = eleves.length;
+    const nCode     = eleves.filter(e => e.acces_cours     && !e.acces_creneau).length;
+    const nCreneau  = eleves.filter(e => e.acces_creneau   && !e.acces_conduite).length;
+    const nConduite = eleves.filter(e => e.acces_conduite).length;
+    const nAttente  = eleves.filter(e => !e.acces_cours).length;
+
+    const pct = (n) => total > 0 ? Math.round(n / total * 100) : 0;
+
+    document.getElementById('donut-total').textContent     = total;
+    document.getElementById('legend-code').textContent     = `Code — ${pct(nCode)}% (${nCode})`;
+    document.getElementById('legend-creneau').textContent  = `Créneau — ${pct(nCreneau)}% (${nCreneau})`;
+    document.getElementById('legend-conduite').textContent = `Conduite — ${pct(nConduite)}% (${nConduite})`;
+    document.getElementById('legend-attente').textContent  = `En attente — ${pct(nAttente)}% (${nAttente})`;
+
+    // Mettre à jour le donut chart CSS
+    const donut = document.getElementById('donut-chart');
+    if (total > 0) {
+      const p1 = pct(nCode);
+      const p2 = pct(nCreneau);
+      const p3 = pct(nConduite);
+      const p4 = 100 - p1 - p2 - p3;
+      donut.style.background = `conic-gradient(
+        var(--pistachio)   0% ${p1}%,
+        var(--hooker-green) ${p1}% ${p1+p2}%,
+        var(--pewter-blue) ${p1+p2}% ${p1+p2+p3}%,
+        rgba(200,200,200,0.3) ${p1+p2+p3}% 100%
+      )`;
+    }
+
+    // Moniteurs
+    const moniteurs = Array.isArray(moniteursData) ? moniteursData : [];
+    document.getElementById('stat-moniteurs').textContent = moniteurs.length;
+
+    // Demandes en attente
+    const demandes = demandesData.demandes || [];
+    const nb = demandes.length;
+    document.getElementById('stat-demandes').textContent = nb;
+    const badge = document.querySelector('.nav-item[onclick*="demandes"] .badge');
+    if (badge) badge.textContent = nb > 0 ? nb : '';
+
+  } catch (err) {
+    console.error('Erreur dashboard:', err);
+    // Afficher 0 en cas d'erreur
+    ['stat-eleves','stat-moniteurs','stat-demandes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '0';
+    });
+  }
+}
+
+// ── MONITEURS ────────────────────────────────────────────────────────────────
+async function creerMoniteur() {
+  const nom    = document.getElementById('mon-nom').value.trim();
+  const prenom = document.getElementById('mon-prenom').value.trim();
+  const permis = document.getElementById('mon-permis').value.trim();
+  const tel    = document.getElementById('mon-tel').value.trim();
+  const email  = document.getElementById('mon-email').value.trim();
+  const mdp    = document.getElementById('mon-mdp').value;
+  const errEl  = document.getElementById('moniteur-form-error');
+  const okEl   = document.getElementById('moniteur-form-success');
+
+  errEl.style.display = 'none';
+  okEl.style.display  = 'none';
+
+  if (!nom || !prenom || !permis || !email || !mdp) {
+    errEl.textContent   = 'Tous les champs sont obligatoires.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^[\w.-]+@[\w.-]+\.\w{2,}$/.test(email)) {
+    errEl.textContent   = 'Format email invalide.';
+    errEl.style.display = 'block'; return;
+  }
+  if (mdp.length < 8 || !/[A-Z]/.test(mdp) || !/[0-9]/.test(mdp) || !/[!@#$%^&*()\-_+=]/.test(mdp)) {
+    errEl.textContent   = 'Mot de passe : min 8 caractères, une majuscule, un chiffre, un caractère spécial (!@#$%...).';
+    errEl.style.display = 'block'; return;
+  }
+
+  // Générer un ID moniteur côté frontend (MON + 4 chars)
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let id_moniteur = 'MON';
+  for (let i = 0; i < 4; i++) id_moniteur += chars[Math.floor(Math.random() * chars.length)];
+
+  const id_admin = localStorage.getItem('id_admin');
+
+  try {
+    const resp = await fetch(`${API}/admin/inscription-moniteur`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({
+        id_moniteur, nom, prenom, num_permis: permis,
+        email, mot_de_passe: mdp, num_tel: tel, id_admin
+      })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      errEl.textContent   = data.message || 'Erreur lors de la création.';
+      errEl.style.display = 'block'; return;
+    }
+
+    okEl.innerHTML      = `✅ Compte créé ! <b>Identifiant : ${id_moniteur}</b> — Mot de passe : ${mdp}`;
+    okEl.style.display  = 'block';
+
+    // Vider le formulaire
+    ['mon-nom','mon-prenom','mon-permis','mon-tel','mon-email','mon-mdp']
+      .forEach(id => document.getElementById(id).value = '');
+
+    // Recharger la liste
+    chargerMoniteurs();
+    chargerDashboard();
+
+  } catch (err) {
+    errEl.textContent   = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+async function chargerMoniteurs() {
+  try {
+    const resp = await fetch(`${API}/admin/liste-moniteur`, { headers: authH });
+    if (!resp.ok) return;
+    const moniteurs = await resp.json();
+    const tbody = document.getElementById('tbody-moniteurs');
+    if (!moniteurs || moniteurs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light);">Aucun moniteur</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = moniteurs.map(m => {
+      const initiales = (m.nom[0] + (m.prenom?.[0] || '')).toUpperCase();
+      return `<tr>
+        <td><div style="display:flex;align-items:center;gap:10px;">
+          <div class="demande-avatar" style="width:32px;height:32px;font-size:0.72rem;">${initiales}</div>
+          ${m.nom} ${m.prenom || ''}
+        </div></td>
+        <td style="font-family:monospace;font-size:0.82rem;">${m.id_moniteur}</td>
+        <td>${m.modele ? m.modele + ' · ' + m.immatriculation : '<span style="color:var(--text-light)">Non affecté</span>'}</td>
+        <td>${(() => {
+          const eleves = Array.isArray(m.eleves) ? m.eleves : [];
+          if (eleves.length === 0) return '<span style="color:var(--text-light);font-style:italic;">Aucun élève</span>';
+          return `<div style="display:flex;flex-direction:column;gap:3px;">
+            ${eleves.map(e => `<span style="font-size:0.82rem;">${e.nom} ${e.prenom || ''} <span style="color:var(--text-light);font-size:0.75rem;">(${e.id_eleve})</span></span>`).join('')}
+          </div>`;
+        })()}</td>
+        <td><span class="badge badge-success">Actif</span></td>
+        <td style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="supprimerMoniteurAdmin('${m.id_moniteur}')"
+            style="padding:5px 12px;background:rgba(220,80,80,0.08);color:#9E2020;border-radius:var(--radius-full);">
+            Supprimer
+          </button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (err) { console.error('Erreur chargement moniteurs:', err); }
+}
+
+async function supprimerMoniteurAdmin(id_moniteur) {
+  if (!confirm('Supprimer ce moniteur ?')) return;
+  const resp = await fetch(`${API}/admin/moniteur/${id_moniteur}`, {
+    method: 'DELETE', headers: authH
+  });
+  if (resp.ok) chargerMoniteurs();
+  else alert('Erreur suppression');
+}
+
+// ── AJOUT CRÉNEAU ────────────────────────────────────────────────────────────
+function ouvrirModalCreneau() {
+  document.getElementById('creneau-error').style.display   = 'none';
+  document.getElementById('creneau-success').style.display = 'none';
+  // Date par défaut = aujourd'hui
+  document.getElementById('cr-date').value     = new Date().toISOString().slice(0,10);
+  document.getElementById('cr-heure').value    = '08:00';
+  document.getElementById('cr-capacite').value = '1';
+  const m = document.getElementById('modal-creneau');
+  m.style.cssText = 'display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;';
+  document.body.style.overflow = 'hidden';
+}
+
+function fermerModalCreneau() {
+  document.getElementById('modal-creneau').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+async function ajouterCreneau() {
+  const date     = document.getElementById('cr-date').value;
+  const heure    = document.getElementById('cr-heure').value;
+  const type     = document.querySelector('input[name="cr-type"]:checked')?.value;
+  const capacite = document.getElementById('cr-capacite').value;
+  const dispo    = document.getElementById('cr-dispo').value === 'true';
+  const errEl    = document.getElementById('creneau-error');
+  const okEl     = document.getElementById('creneau-success');
+
+  errEl.style.display = 'none';
+  okEl.style.display  = 'none';
+
+  if (!date || !heure || !type || !capacite) {
+    errEl.textContent   = 'Veuillez remplir tous les champs.';
+    errEl.style.display = 'block'; return;
+  }
+
+  const date_heure = `${date}T${heure}:00`;
+
+  try {
+    const resp = await fetch(`${API}/admin/creneau`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({
+        date_heure,
+        dispo        : dispo,
+        type_creneau : type,
+        capacite     : parseInt(capacite)
+      })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      errEl.textContent   = data.message || 'Erreur lors de l\'ajout.';
+      errEl.style.display = 'block'; return;
+    }
+
+    okEl.textContent   = `✅ Créneau ajouté — ${type} le ${formatDate(date_heure)} à ${heure}`;
+    okEl.style.display = 'block';
+
+    // Recharger le planning
+    setTimeout(() => { fermerModalCreneau(); chargerPlanning(); }, 1500);
+
+  } catch (err) {
+    errEl.textContent   = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+// ── NOTIFICATIONS ────────────────────────────────────────────────────────────
+async function chargerNotifications() {
+  // Charger l'historique
+  try {
+    const resp  = await fetch(`${API}/admin/notifications`, { headers: authH });
+    const notifs = resp.ok ? await resp.json() : [];
+    const hist  = document.getElementById('notif-historique');
+
+    if (!notifs || notifs.length === 0) {
+      hist.innerHTML = `<div style="text-align:center;color:var(--text-light);padding:20px;font-size:0.85rem;">Aucune notification envoyée</div>`;
+    } else {
+      const couleurs = ['var(--hooker-green)','var(--pewter-blue)','var(--pistachio)'];
+      hist.innerHTML = notifs.map((n, i) => {
+        const dest = n.nom_eleve
+          ? `→ ${n.nom_eleve} ${n.prenom_eleve || ''}`
+          : n.nom_moniteur
+          ? `→ ${n.nom_moniteur} ${n.prenom_moniteur || ''}`
+          : '→ Groupe';
+        return `<div style="padding:12px;background:var(--off-white);border-radius:var(--radius-sm);border-left:3px solid ${couleurs[i%3]};">
+          <div style="font-size:0.85rem;font-weight:500;color:var(--dark-jungle);">${n.le_message}</div>
+          <div style="font-size:0.78rem;color:var(--text-light);margin-top:4px;">${dest} · ${formatDate(n.date_envoi)}</div>
+        </div>`;
+      }).join('');
+    }
+  } catch (err) { console.error(err); }
+
+  // Charger les sélects
+  onDestChange(document.querySelector('input[name="notif-dest"]:checked')?.value || 'tous-eleves');
+}
+
+async function onDestChange(val) {
+  // Mettre à jour le style des labels
+  document.querySelectorAll('input[name="notif-dest"]').forEach(r => {
+    const label = r.closest('label');
+    if (r.value === val) {
+      label.style.borderColor = 'var(--hooker-green)';
+      label.style.background  = 'rgba(83,126,114,0.05)';
+    } else {
+      label.style.borderColor = 'var(--light-gray)';
+      label.style.background  = '';
+    }
+  });
+
+  const zone = document.getElementById('notif-select-zone');
+  const sel  = document.getElementById('notif-select');
+
+  if (val === 'eleve-specifique') {
+    zone.style.display = 'block';
+    sel.innerHTML = '<option value="">-- Choisir un élève --</option>';
+    try {
+      const resp  = await fetch(`${API}/admin/eleves`, { headers: authH });
+      const data  = resp.ok ? await resp.json() : [];
+      (Array.isArray(data) ? data : [])
+        .filter(e => e.statut === 'valide')
+        .forEach(e => {
+          const opt = document.createElement('option');
+          opt.value       = e.id_eleve;
+          opt.textContent = `${e.nom} ${e.prenom || ''} (${e.id_eleve})`;
+          sel.appendChild(opt);
+        });
+    } catch (err) {}
+
+  } else if (val === 'moniteur-specifique') {
+    zone.style.display = 'block';
+    sel.innerHTML = '<option value="">-- Choisir un moniteur --</option>';
+    try {
+      const resp  = await fetch(`${API}/admin/liste-moniteur`, { headers: authH });
+      const data  = resp.ok ? await resp.json() : [];
+      (Array.isArray(data) ? data : []).forEach(m => {
+        const opt = document.createElement('option');
+        opt.value       = m.id_moniteur;
+        opt.textContent = `${m.nom} ${m.prenom || ''} (${m.id_moniteur})`;
+        sel.appendChild(opt);
+      });
+    } catch (err) {}
+
+  } else {
+    zone.style.display = 'none';
+  }
+}
+
+async function envoyerNotification() {
+  const dest    = document.querySelector('input[name="notif-dest"]:checked')?.value;
+  const message = document.getElementById('notif-message').value.trim();
+  const errEl   = document.getElementById('notif-error');
+  const okEl    = document.getElementById('notif-success');
+  const id_admin = localStorage.getItem('id_admin');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+
+  if (!message) {
+    errEl.textContent = 'Veuillez écrire un message.';
+    errEl.style.display = 'block'; return;
+  }
+
+  try {
+    if (dest === 'tous-eleves') {
+      const elevesResp = await fetch(`${API}/admin/eleves`, { headers: authH });
+      const eleves = (elevesResp.ok ? await elevesResp.json() : []).filter(e => e.statut === 'valide');
+      if (eleves.length === 0) { errEl.textContent = 'Aucun élève validé trouvé.'; errEl.style.display='block'; return; }
+      for (const e of eleves) {
+        await fetch(`${API}/admin/notification-eleve`, {
+          method : 'POST', headers: authH,
+          body   : JSON.stringify({ le_message: message, id_admin, id_eleve: e.id_eleve })
+        });
+      }
+      okEl.textContent = `✅ Notification envoyée à ${eleves.length} élève(s)`;
+
+    } else if (dest === 'tous-moniteurs') {
+      const monResp = await fetch(`${API}/admin/liste-moniteur`, { headers: authH });
+      const moniteurs = monResp.ok ? await monResp.json() : [];
+      if (moniteurs.length === 0) { errEl.textContent = 'Aucun moniteur trouvé.'; errEl.style.display='block'; return; }
+      for (const m of moniteurs) {
+        await fetch(`${API}/admin/notification-moniteur`, {
+          method : 'POST', headers: authH,
+          body   : JSON.stringify({ le_message: message, id_admin, id_moniteur: m.id_moniteur })
+        });
+      }
+      okEl.textContent = `✅ Notification envoyée à ${moniteurs.length} moniteur(s)`;
+
+    } else if (dest === 'eleve-specifique') {
+      const id_eleve = document.getElementById('notif-select').value;
+      if (!id_eleve) { errEl.textContent = 'Veuillez sélectionner un élève.'; errEl.style.display='block'; return; }
+      const resp = await fetch(`${API}/admin/notification-eleve`, {
+        method : 'POST', headers: authH,
+        body   : JSON.stringify({ le_message: message, id_admin, id_eleve })
+      });
+      const data = await resp.json();
+      if (!resp.ok) { errEl.textContent = (data.message||'Erreur') + (data.detail ? ' — '+data.detail : ''); errEl.style.display='block'; return; }
+      okEl.textContent = '✅ Notification envoyée à l\'élève';
+
+    } else if (dest === 'moniteur-specifique') {
+      const id_moniteur = document.getElementById('notif-select').value;
+      if (!id_moniteur) { errEl.textContent = 'Veuillez sélectionner un moniteur.'; errEl.style.display='block'; return; }
+      const resp = await fetch(`${API}/admin/notification-moniteur`, {
+        method : 'POST', headers: authH,
+        body   : JSON.stringify({ le_message: message, id_admin, id_moniteur })
+      });
+      const data = await resp.json();
+      if (!resp.ok) { errEl.textContent = (data.message||'Erreur') + (data.detail ? ' — '+data.detail : ''); errEl.style.display='block'; return; }
+      okEl.textContent = '✅ Notification envoyée au moniteur';
+    }
+
+    okEl.style.display = 'block';
+    document.getElementById('notif-message').value = '';
+    setTimeout(() => chargerNotifications(), 500); // Rafraîchir l'historique
+
+  } catch (err) {
+    errEl.textContent = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+// ── ACTIVITÉ RÉCENTE ─────────────────────────────────────────────────────────
+async function chargerActiviteRecente() {
+  try {
+    const resp = await fetch(`${API}/admin/activite-recente`, { headers: authH });
+    const data = await resp.json();
+    const tbody = document.getElementById('tbody-activite');
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-light);padding:20px;">Aucune activité récente</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(a => {
+      const date   = a.date ? formatDate(a.date) : '—';
+      const statut = a.statut === 'valide'     ? '<span class="badge badge-success">Validé</span>'
+                   : a.statut === 'en_attente' ? '<span class="badge badge-warning">En attente</span>'
+                   : a.statut === 'refuse'     ? '<span class="badge badge-danger">Refusé</span>'
+                   : `<span class="badge badge-neutral">${a.statut || '—'}</span>`;
+      return `<tr>
+        <td>${a.eleve || '—'}</td>
+        <td>${a.action || '—'}</td>
+        <td>${date}</td>
+        <td>${statut}</td>
+      </tr>`;
+    }).join('');
+
+  } catch (err) {
+    console.error('Erreur activité récente:', err);
+  }
+}
+
+// ── EXPORT PDF ───────────────────────────────────────────────────────────────
+async function exporterActivitePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // En-tête
+  doc.setFillColor(61, 90, 71);
+  doc.rect(0, 0, 210, 30, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(18);
+  doc.text('Auto-École Permis', 14, 15);
+  doc.setFontSize(10);
+  doc.text('Rapport — Activité récente', 14, 23);
+  doc.text(formatDate(new Date()), 160, 23);
+
+  // Tableau
+  const rows = [];
+  document.querySelectorAll('#tbody-activite tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 4) {
+      rows.push([
+        cells[0].textContent.trim(),
+        cells[1].textContent.trim(),
+        cells[2].textContent.trim(),
+        cells[3].textContent.trim()
+      ]);
+    }
+  });
+
+  doc.autoTable({
+    startY      : 38,
+    head        : [['Élève', 'Action', 'Date', 'Statut']],
+    body        : rows,
+    headStyles  : { fillColor: [61, 90, 71], textColor: 255 },
+    alternateRowStyles: { fillColor: [240, 245, 242] },
+    styles      : { fontSize: 10, cellPadding: 5 }
+  });
+
+  // Pied de page
+  const pages = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pages; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.setTextColor(150);
+    doc.text(`Page ${i} / ${pages} — Généré le ${formatDate(new Date())}`, 14, doc.internal.pageSize.height - 8);
+  }
+
+  doc.save(`activite-recente-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// ── VÉHICULES ────────────────────────────────────────────────────────────────
+let currentVehId = null;
+
+async function chargerVehicules() {
+  try {
+    const resp = await fetch(`${API}/admin/liste-vehicules`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+    const tbody = document.getElementById('tbody-vehicules');
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:20px;">Aucun véhicule enregistré</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(v => {
+      const moniteur = v.nom
+        ? `${v.nom} ${v.prenom || ''}`
+        : `<span style="color:var(--text-light);">Non affecté</span>`;
+      const statut = v.statut === 'affecte'
+        ? '<span class="badge badge-success">En service</span>'
+        : '<span class="badge badge-warning">Disponible</span>';
+      const actions = v.statut === 'affecte'
+        ? `<button onclick="desaffecterVeh(${v.id_voiture}, this)" class="btn btn-sm" style="padding:5px 12px;background:rgba(220,80,80,0.08);color:#9E2020;border-radius:var(--radius-full);">Désaffecter</button>`
+        : `<button onclick="ouvrirModalAffecterVeh(${v.id_voiture}, '${v.modele}')" class="btn btn-sm btn-secondary" style="padding:5px 12px;">Affecter</button>`;
+      return `<tr>
+        <td>${v.modele || '—'}</td>
+        <td style="font-family:monospace;">${v.immatriculation || '—'}</td>
+        <td>${moniteur}</td>
+        <td>${statut}</td>
+        <td style="display:flex;gap:6px;">
+          ${actions}
+          <button onclick="supprimerVeh(${v.id_voiture}, this)" class="btn btn-sm" style="padding:5px 12px;background:rgba(220,80,80,0.08);color:#9E2020;border-radius:var(--radius-full);">Supprimer</button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (err) { console.error('Erreur véhicules:', err); }
+}
+
+function ouvrirModalVehicule() {
+  document.getElementById('vehicule-error').style.display = 'none';
+  document.getElementById('veh-modele').value = '';
+  document.getElementById('veh-immat').value  = '';
+  const m = document.getElementById('modal-vehicule');
+  m.style.cssText = 'display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;';
+  document.body.style.overflow = 'hidden';
+}
+
+function fermerModalVehicule() {
+  document.getElementById('modal-vehicule').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+async function ajouterVehicule() {
+  const modele = document.getElementById('veh-modele').value.trim();
+  const immat  = document.getElementById('veh-immat').value.trim();
+  const errEl  = document.getElementById('vehicule-error');
+  errEl.style.display = 'none';
+
+  if (!modele || !immat) {
+    errEl.textContent = 'Modèle et immatriculation obligatoires.';
+    errEl.style.display = 'block'; return;
+  }
+
+  try {
+    const resp = await fetch(`${API}/admin/vehicule`, {
+      method : 'POST', headers: authH,
+      body   : JSON.stringify({ modele, immatriculation: immat })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { errEl.textContent = data.message; errEl.style.display = 'block'; return; }
+    fermerModalVehicule();
+    chargerVehicules();
+    chargerDashboard();
+  } catch (err) {
+    errEl.textContent = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+async function supprimerVeh(id_voiture, btn) {
+  if (!confirm('Supprimer ce véhicule ?')) return;
+  const resp = await fetch(`${API}/admin/vehicule/${id_voiture}`, { method:'DELETE', headers:authH });
+  if (resp.ok) chargerVehicules();
+  else alert('Erreur lors de la suppression');
+}
+
+async function desaffecterVeh(id_voiture, btn) {
+  if (!confirm('Désaffecter ce véhicule du moniteur ?')) return;
+  const resp = await fetch(`${API}/admin/vehicule/${id_voiture}/desaffecter`, { method:'PUT', headers:authH });
+  if (resp.ok) chargerVehicules();
+  else alert('Erreur lors de la désaffectation');
+}
+
+async function ouvrirModalAffecterVeh(id_voiture, modele) {
+  currentVehId = id_voiture;
+  document.getElementById('affecter-veh-nom').textContent = modele;
+  document.getElementById('affecter-veh-error').style.display = 'none';
+
+  // Charger la liste des moniteurs sans voiture
+  try {
+    const resp = await fetch(`${API}/admin/liste-moniteur`, { headers: authH });
+    const moniteurs = resp.ok ? await resp.json() : [];
+    const sel = document.getElementById('affecter-veh-moniteur');
+    sel.innerHTML = '<option value="">-- Choisir un moniteur --</option>';
+    moniteurs.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value       = m.id_moniteur;
+      opt.textContent = `${m.nom} ${m.prenom || ''}`;
+      sel.appendChild(opt);
+    });
+  } catch (err) {}
+
+  const modal = document.getElementById('modal-affecter-veh');
+  modal.style.cssText = 'display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;';
+  document.body.style.overflow = 'hidden';
+}
+
+function fermerModalAffecterVeh() {
+  document.getElementById('modal-affecter-veh').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+async function confirmerAffectationVeh() {
+  const id_moniteur = document.getElementById('affecter-veh-moniteur').value;
+  const errEl = document.getElementById('affecter-veh-error');
+  errEl.style.display = 'none';
+
+  if (!id_moniteur) {
+    errEl.textContent = 'Veuillez sélectionner un moniteur.';
+    errEl.style.display = 'block'; return;
+  }
+
+  try {
+    const resp = await fetch(`${API}/admin/affecter-voiture`, {
+      method : 'PUT', headers: authH,
+      body   : JSON.stringify({ id_moniteur, id_voiture: currentVehId })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { errEl.textContent = data.message; errEl.style.display = 'block'; return; }
+    fermerModalAffecterVeh();
+    chargerVehicules();
+  } catch (err) {
+    errEl.textContent = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+// ── SESSIONS D'EXAMEN ────────────────────────────────────────────────────────
+function selectSessionType(el) {
+  document.querySelectorAll('#session-type-grid .session-type-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function creerSessionExamen() {
+  const type  = document.querySelector('#session-type-grid .session-type-btn.active')?.dataset.type;
+  const date  = document.getElementById('sess-date-iso').value; // format AAAA-MM-JJ
+  const heure = document.getElementById('sess-heure').value || '08:00';
+  const lieu  = document.getElementById('sess-lieu').value.trim();
+  const errEl = document.getElementById('session-error');
+  const okEl  = document.getElementById('session-success');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+
+  if (!date || !lieu) {
+    errEl.textContent = 'Veuillez remplir la date et le lieu.';
+    errEl.style.display = 'block'; return;
+  }
+
+  // Validation côté frontend
+  const date_examen   = `${date}T${heure}:00`;
+  const dateChoisie   = new Date(date_examen);
+  const maintenant    = new Date();
+  const aujourdhuiMin = new Date();
+  aujourdhuiMin.setHours(0, 0, 0, 0);
+  const dateSeul = new Date(dateChoisie);
+  dateSeul.setHours(0, 0, 0, 0);
+
+  if (dateSeul < aujourdhuiMin) {
+    errEl.textContent = '❌ La date est dans le passé — choisissez une date à partir d\'aujourd\'hui.';
+    errEl.style.display = 'block'; return;
+  }
+
+  if (dateSeul.getTime() === aujourdhuiMin.getTime() && dateChoisie <= maintenant) {
+    errEl.textContent = '❌ L\'heure est déjà passée — choisissez une heure future pour aujourd\'hui.';
+    errEl.style.display = 'block'; return;
+  }
+
+  try {
+    const resp = await fetch(`${API}/admin/examen`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({ type_exam: type, date_examen, lieu })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      errEl.textContent = (data.message || 'Erreur') + (data.detail ? ' — ' + data.detail : '');
+      errEl.style.display = 'block'; return;
+    }
+
+    okEl.textContent = `✅ Session ${type} créée le ${formatDate(date_examen)} à ${lieu}`;
+    okEl.style.display = 'block';
+
+    // Vider le formulaire
+    document.getElementById('sess-date').value     = '';
+    document.getElementById('sess-date-iso').value = '';
+    document.getElementById('sess-lieu').value     = '';
+    if (window._sessDatePicker) window._sessDatePicker.clear();
+
+    chargerSessionsExamen();
+
+  } catch (err) {
+    errEl.textContent = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+async function chargerSessionsExamen() {
+  try {
+    const resp = await fetch(`${API}/admin/examens-prochains`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+    const tbody = document.getElementById('tbody-sessions');
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:20px;">Aucune session à venir</td></tr>`;
+      return;
+    }
+
+    const badgeType = (t) => {
+      const map = { code:'badge-neutral', creneau:'badge-info', conduite:'badge-success' };
+      const lbl = { code:'📄 Code', creneau:'🅿️ Créneau', conduite:'🚗 Conduite' };
+      return `<span class="badge ${map[t]||'badge-neutral'}">${lbl[t]||t}</span>`;
+    };
+
+    tbody.innerHTML = data.map(s => {
+      const dt    = s.date_exam ? new Date(s.date_exam) : null;
+      const date  = dt ? formatDate(dt) : '—';
+      const heure = dt ? formatHeure(dt) : '—';
+      return `<tr>
+        <td>${badgeType(s.type_examen)}</td>
+        <td>${date}</td>
+        <td>${heure}</td>
+        <td>${s.lieu || '—'}</td>
+        <td>
+          <button onclick="supprimerSession(${s.id_examen}, this)"
+            style="background:rgba(192,57,43,0.08);color:#c0392b;border:1px solid rgba(192,57,43,0.2);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:0.8rem;">
+            Supprimer
+          </button>
+        </td>
+      </tr>`;
+    }).join('');
+
+  } catch (err) { console.error('Erreur sessions:', err); }
+}
+
+async function supprimerSession(id_examen, btn) {
+  if (!confirm('Supprimer cette session d\'examen ?')) return;
+  try {
+    const resp = await fetch(`${API}/admin/examen/${id_examen}`, {
+      method  : 'DELETE',
+      headers : authH
+    });
+    if (resp.ok) {
+      btn.closest('tr').remove();
+      // Vérifier si le tableau est vide
+      const tbody = document.getElementById('tbody-sessions');
+      if (tbody.querySelectorAll('tr').length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:20px;">Aucune session à venir</td></tr>`;
+      }
+    } else {
+      const data = await resp.json();
+      alert('Erreur : ' + data.message);
+    }
+  } catch (err) { alert('Impossible de joindre le serveur.'); }
+}
+
+function exporterSessionsPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFillColor(61,90,71);
+  doc.rect(0,0,210,30,'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(18);
+  doc.text('Auto-École Permis', 14, 15);
+  doc.setFontSize(10);
+  doc.text('Sessions d\'examen à venir', 14, 23);
+  doc.text(formatDate(new Date()), 160, 23);
+
+  const rows = [];
+  document.querySelectorAll('#tbody-sessions tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    if (cells.length >= 4) {
+      rows.push([
+        cells[0].textContent.trim(),
+        cells[1].textContent.trim(),
+        cells[2].textContent.trim(),
+        cells[3].textContent.trim()
+      ]);
+    }
+  });
+
+  doc.autoTable({
+    startY    : 38,
+    head      : [['Type','Date','Heure','Lieu']],
+    body      : rows,
+    headStyles: { fillColor:[61,90,71], textColor:255 },
+    alternateRowStyles: { fillColor:[240,245,242] },
+    styles    : { fontSize:10, cellPadding:5 }
+  });
+  doc.save(`sessions-examen-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// ── RÉSULTATS EXAMENS ────────────────────────────────────────────────────────
+const EXAM_CONFIG = {
+  code     : { label:'Examen Code de la route', icon:'fa-regular fa-file-lines',    color:'rgba(156,201,127,0.2)' },
+  creneau  : { label:'Épreuve Créneau',          icon:'fa-solid fa-square-parking',  color:'rgba(144,183,191,0.2)' },
+  conduite : { label:'Examen de Conduite',       icon:'fa-solid fa-car',             color:'rgba(83,126,114,0.2)'  }
+};
+
+// ── PROPOSITIONS MONITEURS → ADMIN ──────────────────────────────────────────
+
+let _propCourante = null; // { id_proposition, id_eleve, nom_eleve }
+let _sessionChoisie = null; // id_examen sélectionné dans le modal
+
+async function chargerPropositionsExamen() {
+  const tbody = document.getElementById('tbody-propositions');
+  tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:24px;">Chargement...</td></tr>`;
+  try {
+    const resp = await fetch(`${API}/admin/propositions-examen`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:24px;">
+        <i class="fa-solid fa-clipboard-list" style="font-size:1.6rem;opacity:0.25;display:block;margin-bottom:8px;"></i>
+        Aucune proposition en attente</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(p => {
+      const date = p.date_proposition ? formatDate(p.date_proposition) : '—';
+      const typeLabel = p.type_examen === 'conduite' ? '🚗 Conduite'
+                      : p.type_examen === 'code'     ? '📄 Code'
+                      : p.type_examen === 'creneau'  ? '🅿️ Créneau'
+                      : p.type_examen;
+
+      let statutBadge, actions;
+      if (p.statut === 'en_attente') {
+        statutBadge = `<span class="badge badge-warning">En attente</span>`;
+        actions = `
+          <div style="display:flex;gap:6px;">
+            <button onclick="ouvrirModalAffecterExamen(${p.id},'${p.id_eleve}','${p.nom_eleve} ${p.prenom_eleve||''}','${p.type_examen}')"
+              style="padding:5px 12px;border:1.5px solid #3d9970;background:transparent;color:#3d9970;border-radius:20px;cursor:pointer;font-size:0.8rem;font-weight:600;"
+              onmouseover="this.style.background='rgba(61,153,112,0.1)'" onmouseout="this.style.background='transparent'">
+              ✅ Affecter
+            </button>
+            <button onclick="refuserProposition(${p.id}, this)"
+              style="padding:5px 12px;border:1.5px solid #c0392b;background:transparent;color:#c0392b;border-radius:20px;cursor:pointer;font-size:0.8rem;font-weight:600;"
+              onmouseover="this.style.background='rgba(192,57,43,0.1)'" onmouseout="this.style.background='transparent'">
+              ❌ Refuser
+            </button>
+          </div>`;
+      } else if (p.statut === 'affecte') {
+        statutBadge = `<span class="badge badge-success">Affecté ✓</span>`;
+        actions = `<span style="font-size:0.8rem;color:var(--text-light);">—</span>`;
+      } else {
+        statutBadge = `<span class="badge badge-neutral">Refusé</span>`;
+        actions = `<span style="font-size:0.8rem;color:var(--text-light);">—</span>`;
+      }
+
+      return `<tr>
+        <td><b>${p.nom_eleve} ${p.prenom_eleve || ''}</b><br><span style="font-size:0.75rem;color:var(--text-light);">${p.id_eleve}</span></td>
+        <td>${p.nom_moniteur} ${p.prenom_moniteur || ''}</td>
+        <td>${typeLabel}</td>
+        <td>${date}</td>
+        <td>${statutBadge}</td>
+        <td>${actions}</td>
+      </tr>`;
+    }).join('');
+
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#c0392b;padding:16px;">Erreur de chargement</td></tr>`;
+    console.error(err);
+  }
+}
+
+async function ouvrirModalAffecterExamen(id_proposition, id_eleve, nom_eleve, type_examen) {
+  _propCourante    = { id_proposition, id_eleve, nom_eleve };
+  _sessionChoisie  = null;
+
+  document.getElementById('modal-aff-titre').textContent = `Affecter : ${nom_eleve}`;
+  document.getElementById('modal-aff-error').style.display = 'none';
+  document.getElementById('modal-aff-sessions').innerHTML =
+    `<div style="text-align:center;color:#aaa;padding:14px;font-size:0.85rem;">Chargement des sessions...</div>`;
+
+  const modal = document.getElementById('modal-affecter-examen');
+  modal.style.cssText = 'display:flex !important;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;';
+
+  try {
+    const resp = await fetch(`${API}/admin/examens-places-libres`, { headers: authH });
+    const sessions = resp.ok ? await resp.json() : [];
+
+    // Filtrer sur le même type d'examen
+    const filtrees = sessions.filter(s => s.type_examen === type_examen);
+    const container = document.getElementById('modal-aff-sessions');
+
+    if (!filtrees || filtrees.length === 0) {
+      container.innerHTML = `<div style="text-align:center;color:#c0392b;padding:16px;font-size:0.85rem;">
+        Aucune place disponible pour l'examen <b>${type_examen}</b>.<br>
+        <span style="font-size:0.78rem;color:var(--text-light);">Créez d'abord une session dans "Sessions d'examen".</span>
+      </div>`;
+      return;
+    }
+
+    container.innerHTML = filtrees.map(s => {
+      const date  = formatDate(s.date_exam);
+      const heure = formatHeure(s.date_exam);
+      return `
+        <label onclick="selectionnerSession(this, ${s.id_examen})"
+          style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--light-gray);border-radius:10px;cursor:pointer;transition:all 0.15s;">
+          <input type="radio" name="sess-choice" value="${s.id_examen}" style="accent-color:#3d5a47;width:16px;height:16px;" />
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">${date} à ${heure}</div>
+            <div style="font-size:0.75rem;color:var(--text-light);">📍 ${s.lieu || '—'}</div>
+          </div>
+        </label>`;
+    }).join('');
+
+  } catch (err) {
+    document.getElementById('modal-aff-sessions').innerHTML =
+      `<div style="color:#c0392b;font-size:0.85rem;padding:12px;">Impossible de charger les sessions.</div>`;
+  }
+}
+
+function selectionnerSession(label, id_examen) {
+  document.querySelectorAll('#modal-aff-sessions label').forEach(l => {
+    l.style.borderColor = 'var(--light-gray)';
+    l.style.background  = '';
+  });
+  label.style.borderColor = '#3d5a47';
+  label.style.background  = 'rgba(61,90,71,0.05)';
+  const radio = label.querySelector('input[type=radio]');
+  if (radio) radio.checked = true;
+  _sessionChoisie = id_examen;
+}
+
+async function confirmerAffectationExamen() {
+  const errEl = document.getElementById('modal-aff-error');
+  if (!_sessionChoisie) {
+    errEl.textContent    = 'Veuillez sélectionner une session d\'examen.';
+    errEl.style.display  = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  try {
+    const resp = await fetch(`${API}/admin/propositions-examen/affecter`, {
+      method  : 'PUT',
+      headers : authH,
+      body    : JSON.stringify({
+        id_proposition : _propCourante.id_proposition,
+        id_examen      : _sessionChoisie,
+        id_eleve       : _propCourante.id_eleve
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      errEl.textContent   = data.message || 'Erreur lors de l\'affectation.';
+      errEl.style.display = 'block';
+      return;
+    }
+    fermerModalAffecterExamen();
+    chargerPropositionsExamen();
+    chargerResultatsExamens();
+  } catch (err) {
+    errEl.textContent   = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+async function refuserProposition(id_proposition, btn) {
+  if (!confirm('Refuser cette proposition ?')) return;
+  try {
+    const resp = await fetch(`${API}/admin/propositions-examen/${id_proposition}/refuser`, {
+      method: 'PUT', headers: authH
+    });
+    if (resp.ok) {
+      chargerPropositionsExamen();
+    } else {
+      const data = await resp.json();
+      alert('Erreur : ' + data.message);
+    }
+  } catch (err) { alert('Impossible de joindre le serveur.'); }
+}
+
+function fermerModalAffecterExamen() {
+  document.getElementById('modal-affecter-examen').style.cssText = 'display:none;';
+  _propCourante   = null;
+  _sessionChoisie = null;
+}
+
+document.getElementById('modal-affecter-examen').addEventListener('click', function(e) {
+  if (e.target === this) fermerModalAffecterExamen();
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+
+async function chargerResultatsExamens() {
+  chargerPropositionsExamen();
+  try {
+    const resp = await fetch(`${API}/admin/examens-candidats`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+    const grid = document.getElementById('exam-results-grid');
+
+    if (!data || data.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">
+        <i class="fa-solid fa-trophy" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>
+        Aucun examen programmé</div>`;
+      return;
+    }
+
+    // Grouper par type
+    const parType = {};
+    data.forEach(e => {
+      const type = e.type_examen || 'code';
+      if (!parType[type]) parType[type] = [];
+      parType[type].push(e);
+    });
+
+    grid.innerHTML = Object.entries(parType).map(([type, candidats]) => {
+      const cfg = EXAM_CONFIG[type] || EXAM_CONFIG['code'];
+      const rows = candidats.map(c => {
+        const date = c.date_exam ? formatDate(c.date_exam) : '—';
+        let resultat;
+        if (c.reussi === true) {
+          resultat = `<span style="color:#3d9970;font-weight:600;background:rgba(61,153,112,0.1);padding:4px 12px;border-radius:20px;">✅ Réussi</span>`;
+        } else if (c.reussi === false) {
+          resultat = `<span style="color:#c0392b;font-weight:600;background:rgba(192,57,43,0.1);padding:4px 12px;border-radius:20px;">❌ Échec</span>`;
+        } else {
+          resultat = `
+            <div style="display:flex;gap:6px;">
+              <button onclick="enregistrerResultat('${c.id_examen}', true, this)"
+                style="padding:5px 12px;border:1.5px solid #3d9970;background:transparent;color:#3d9970;border-radius:20px;cursor:pointer;font-size:0.82rem;font-weight:600;transition:all 0.15s;"
+                onmouseover="this.style.background='rgba(61,153,112,0.1)'"
+                onmouseout="this.style.background='transparent'">✅ Réussi</button>
+              <button onclick="enregistrerResultat('${c.id_examen}', false, this)"
+                style="padding:5px 12px;border:1.5px solid #c0392b;background:transparent;color:#c0392b;border-radius:20px;cursor:pointer;font-size:0.82rem;font-weight:600;transition:all 0.15s;"
+                onmouseover="this.style.background='rgba(192,57,43,0.1)'"
+                onmouseout="this.style.background='transparent'">❌ Échec</button>
+            </div>`;
+        }
+        return `<tr>
+          <td>${c.nom} ${c.prenom || ''}</td>
+          <td>${date}</td>
+          <td>${resultat}</td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="exam-result-card">
+          <div class="exam-type-header">
+            <div class="exam-type-icon" style="background:${cfg.color};"><i class="${cfg.icon}"></i></div>
+            <h4>${cfg.label}</h4>
+            <span class="badge badge-neutral" style="margin-left:auto;">${candidats.length} candidat(s)</span>
+          </div>
+          <table class="exam-candidates-table">
+            <thead><tr><th>Élève</th><th>Date examen</th><th>Résultat</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }).join('');
+
+  } catch (err) { console.error('Erreur résultats examens:', err); }
+}
+
+async function enregistrerResultat(id_examen, reussi, btn) {
+  try {
+    const resp = await fetch(`${API}/admin/resultat-examen`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({ id_exam: id_examen, reussi })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { alert('Erreur : ' + data.message); return; }
+
+    // Mettre à jour l'affichage sans recharger
+    const cell = btn.parentElement.parentElement;
+    cell.innerHTML = reussi
+      ? `<span style="color:#3d9970;font-weight:600;background:rgba(61,153,112,0.1);padding:4px 12px;border-radius:20px;">✅ Réussi</span>`
+      : `<span style="color:#c0392b;font-weight:600;background:rgba(192,57,43,0.1);padding:4px 12px;border-radius:20px;">❌ Échec</span>`;
+
+  } catch (err) { alert('Impossible de joindre le serveur.'); }
+}
+
+// ── Charger les données au démarrage ─────────────────────────────────────────
+async function chargerProfilAdmin() {
+  const id_admin = localStorage.getItem('id_admin');
+  if (!id_admin) return;
+  try {
+    const resp = await fetch(`${API}/admin/profil/${id_admin}`, { headers: authH });
+    if (!resp.ok) return;
+    const profil = await resp.json();
+
+    const nom       = profil.nom || '';
+    const initiales = nom.slice(0, 2).toUpperCase() || id_admin.slice(0, 2).toUpperCase();
+
+    document.getElementById('sidebar-avatar').textContent = initiales;
+    document.getElementById('sidebar-nom').textContent    = nom || id_admin;
+    document.getElementById('sidebar-role').textContent   = `Administrateur · ${id_admin}`;
+  } catch (err) {
+    console.error('Erreur profil admin:', err);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const ok = await verifierAuth();
+  if (!ok) return;
+  chargerProfilAdmin();
+  chargerDashboard();
+  chargerActiviteRecente();
+});
+
+function selectPmode(el) {
+el.closest('.payment-mode-tabs').querySelectorAll('.pmode-btn').forEach(b => b.classList.remove('active'));
+el.classList.add('active');
+}
+
+const UPLOADS_URL = 'http://localhost:5000/uploads';
+
+function infoBox(label, val) {
+  return `<div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;">
+    <div style="font-size:0.65rem;color:#999;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">${label}</div>
+    <div style="font-size:0.88rem;font-weight:600;color:#1a2e21;">${val || '—'}</div>
+  </div>`;
+}
+
+function ouiBool(val) {
+  const ok = val === true || val === 'true';
+  return `<span style="font-size:0.8rem;font-weight:700;padding:2px 10px;border-radius:12px;background:${ok?'rgba(192,57,43,0.1)':'rgba(61,153,112,0.1)'};color:${ok?'#c0392b':'#2e7d32'};">${ok ? 'Oui' : 'Non'}</span>`;
+}
+
+function docBtn(label, filename) {
+  const url = filename ? `${UPLOADS_URL}/${filename}` : null;
+  return `<div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <i class="fa-regular fa-file-pdf" style="color:${filename?'#e74c3c':'#ccc'};font-size:1rem;"></i>
+      <span style="font-size:0.84rem;color:#333;">${label}</span>
+    </div>
+    ${filename
+      ? `<a href="${url}" target="_blank" style="font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:8px;background:#3d5a47;color:#fff;text-decoration:none;white-space:nowrap;"><i class="fa-solid fa-eye"></i> Voir</a>`
+      : `<span style="font-size:0.72rem;color:#ccc;">Non fourni</span>`}
+  </div>`;
+}
+
+function ouvrirDossier(e) {
+  const modal = document.getElementById('dossier-modal');
+  modal.dataset.id  = e.id_eleve;
+  modal.dataset.nom = e.nom + ' ' + (e.prenom || '');
+
+  document.getElementById('dos-nom').textContent = e.nom + ' ' + (e.prenom || '');
+  document.getElementById('dos-id').textContent  = e.id_eleve;
+
+  const date = e.date_inscription ? new Date(e.date_inscription).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}) : '—';
+
+  // Informations personnelles
+  document.getElementById('dos-infos').innerHTML =
+    infoBox('Email',              e.email) +
+    infoBox('Téléphone',          e.num_tel) +
+    infoBox('Date de dépôt',      date) +
+    infoBox('N° pièce d\'identité', e.num_carte) +
+    infoBox('Type de permis',     e.type_permis) +
+    infoBox('Groupe sanguin',     e.groupe_s);
+
+  // Déclarations médicales
+  document.getElementById('dos-declarations').innerHTML = `
+    <div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:0.84rem;color:#444;">Maladie pouvant empêcher l'obtention du permis ?</span>
+      ${ouiBool(e.qst_maladie)}
+    </div>
+    <div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:0.84rem;color:#444;">Porte une prothèse ?</span>
+      ${ouiBool(e.qst_prothese)}
+    </div>
+    <div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:0.84rem;color:#444;">Code de la route validé en externe ?</span>
+      ${ouiBool(e.code_externe)}
+    </div>
+    <div style="background:#f7f8f7;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:0.84rem;color:#444;">Créneau validé en externe ?</span>
+      ${ouiBool(e.creneau_externe)}
+    </div>`;
+
+  // Documents PDF cliquables
+  document.getElementById('dos-documents').innerHTML =
+    docBtn('Pièce d\'identité',    e.carte_identite) +
+    docBtn('Photo d\'identité',    e.photo) +
+    docBtn('Fiche de résidence',   e.fiche_residence) +
+    docBtn('Certificat médical',   e.certificat_medical) +
+    docBtn('Acte de naissance',    e.acte_naissance) +
+    docBtn('Signature',            e.signature);
+
+  modal.style.cssText = 'display:flex;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9998;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;';
+  document.body.style.overflow = 'hidden';
+}
+
+function validerDepuisDossier() {
+  const nom      = document.getElementById('dossier-modal').dataset.nom;
+  const id_eleve = document.getElementById('dossier-modal').dataset.id;
+  closeDossier();
+  validerEleveAvecAffectation(id_eleve, nom);
+}
+
+async function refuserDepuisDossier() {
+  const id_eleve = document.getElementById('dossier-modal').dataset.id;
+  closeDossier();
+  await refuserEleve(id_eleve);
+}
+
+function closeDossier() {
+  document.getElementById('dossier-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Compatibilité avec l'ancien appel openDossier (cartes statiques)
+function openDossier(nom,email,tel,depot,cin,permis) {
+  ouvrirDossier({ nom, email, num_tel:tel, date_inscription:depot, num_carte:cin, type_permis:permis });
+}
+
+let currentAffEleve = null;
+
+async function openAffectation(nom, id_eleve) {
+  currentAffEleve = id_eleve;
+  document.getElementById('aff-eleve-name').textContent = nom;
+
+  // Charger les vrais moniteurs
+  const grid = document.getElementById('aff-moniteurs-grid');
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#aaa;padding:14px;">Chargement...</div>';
+
+  try {
+    const resp = await fetch(`${API}/admin/liste-moniteur`, { headers: authH });
+    const moniteurs = resp.ok ? await resp.json() : [];
+    if (moniteurs.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#aaa;">Aucun moniteur disponible</div>';
+    } else {
+      const couleurs = ['#3d5a47','#6fa8b8','#b08a5a','#8ab870','#7b5ea7','#c07850'];
+      grid.innerHTML = moniteurs.map((m, i) => {
+        const initiales = ((m.nom?.[0]||'') + (m.prenom?.[0]||'')).toUpperCase();
+        const couleur   = couleurs[i % couleurs.length];
+        const nbEleves  = m.nb_eleves || '—';
+        return `<div class="moniteur-option" data-id="${m.id_moniteur}" data-nom="${m.nom} ${m.prenom||''}"
+          onclick="selectMoniteur(this)"
+          style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;border:2px solid #e5e5e5;cursor:pointer;background:#fff;">
+          <div style="background:${couleur};color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;flex-shrink:0;">${initiales}</div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:600;color:#1a1a1a;">${m.nom} ${m.prenom||''}</div>
+            <div style="font-size:0.75rem;color:#888;margin-top:2px;">${m.id_moniteur}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  } catch (err) {
+    grid.innerHTML = '<div style="grid-column:1/-1;color:#c0392b;padding:10px;">Erreur de chargement</div>';
+  }
+
+  const modal = document.getElementById('affectation-panel');
+  modal.style.cssText = 'display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAffectation() {
+  document.getElementById('affectation-panel').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function selectMoniteur(el) {
+  document.querySelectorAll('.moniteur-option').forEach(o => {
+    o.style.border     = '2px solid #e5e5e5';
+    o.style.background = '#fff';
+    o.classList.remove('moniteur-selected');
+  });
+  el.style.border     = '2px solid #3d5a47';
+  el.style.background = '#f0f5f2';
+  el.classList.add('moniteur-selected');
+}
+
+async function confirmAffectation() {
+  const selected = document.querySelector('.moniteur-option.moniteur-selected');
+  if (!selected) { alert('Veuillez sélectionner un moniteur.'); return; }
+  const id_moniteur   = selected.dataset.id;
+  const nomMoniteur   = selected.dataset.nom || id_moniteur;
+
+  try {
+    const resp = await fetch(`${API}/admin/affecter-moniteur-eleve`, {
+      method  : 'PUT',
+      headers : authH,
+      body    : JSON.stringify({ id_moniteur, id_eleve: currentAffEleve })
+    });
+    const data = await resp.json();
+    if (!resp.ok) { alert('Erreur : ' + (data.message || 'Affectation échouée')); return; }
+
+    closeAffectation();
+
+    // Mise à jour selon le contexte d'appel
+    const card = document.getElementById('card-' + currentAffEleve);
+    if (card) {
+      // Appelé depuis "Demandes d'inscription"
+      card.querySelector('.badge').className   = 'badge badge-success';
+      card.querySelector('.badge').textContent = 'Validée';
+      card.querySelector('.demande-actions').innerHTML =
+        `<span style="color:var(--hooker-green);font-size:0.85rem;">✓ Moniteur affecté : ${nomMoniteur}</span>`;
+    } else {
+      // Appelé depuis "Tous les élèves" → rafraîchir le tableau
+      chargerEleves();
+    }
+    chargerDashboard();
+
+  } catch (err) {
+    alert('Impossible de joindre le serveur.');
+  }
+}
+
+function updateReceipt() {
+const eleve = document.querySelector('#section-paiements select')?.value || '—';
+const montant = document.getElementById('pay-montant')?.value;
+document.getElementById('r-eleve').textContent = eleve || '—';
+document.getElementById('r-montant').textContent = montant ? montant + ' DA' : '— DA';
+document.getElementById('r-mode').textContent = mode|| '—';
+document.getElementById('r-tranche').textContent = tranche ? tranche + '—':'_';
+}
+
+// Result toggle buttons
+document.querySelectorAll('.result-toggle').forEach(row => {
+row.querySelectorAll('button').forEach(btn => {
+btn.addEventListener('click', () => {
+row.querySelectorAll('button').forEach(b => b.classList.remove('recu','echec'));
+btn.classList.add(btn.textContent.includes('Reçu') ? 'recu' : 'echec');
+});
+});
+});
+
+// Session type buttons
+document.querySelectorAll('.session-type-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+btn.closest('.session-type-grid').querySelectorAll('.session-type-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+});
+});
+
+// Recipient chips
+document.querySelectorAll('.recipient-chip').forEach(chip => {
+chip.addEventListener('click', () => {
+chip.classList.toggle('active');
+});
+});
+
+// Moniteur options
+document.querySelectorAll('.moniteur-option').forEach(opt => {
+opt.addEventListener('click', () => {
+opt.closest('.moniteur-select-grid').querySelectorAll('.moniteur-option').forEach(o => o.classList.remove('selected'));
+opt.classList.add('selected');
+});
+});
+</script>
+</body>
+</html>

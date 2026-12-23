@@ -1,0 +1,594 @@
+/* ============================================
+ELEVE.CSS — Espace élève
+============================================ */
+
+/* ---- Parcours Pédagogique ---- */
+.parcours-track {
+background: var(--white);
+border-radius: var(--radius-lg);
+padding: 32px;
+border: 1px solid rgba(18,43,29,0.06);
+box-shadow: var(--shadow-sm);
+margin-bottom: 28px;
+}
+
+.parcours-track h3 {
+font-family: var(--font-display);
+font-size: 1.3rem;
+font-weight: 400;
+color: var(--dark-jungle);
+margin-bottom: 28px;
+}
+
+.track-steps {
+display: flex;
+align-items: flex-start;
+gap: 0;
+position: relative;
+}
+
+.track-step {
+flex: 1;
+text-align: center;
+position: relative;
+}
+
+.track-step::after {
+content: '';
+position: absolute;
+top: 20px;
+left: 50%;
+right: -50%;
+height: 2px;
+background: var(--light-gray);
+z-index: 0;
+}
+
+.track-step:last-child::after { display: none; }
+
+.track-step.done::after { background: var(--pistachio); }
+
+.step-circle {
+width: 42px;
+height: 42px;
+border-radius: 50%;
+background: var(--light-gray);
+border: 2px solid var(--light-gray);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 12px;
+font-size: 1rem;
+position: relative;
+z-index: 1;
+transition: var(--transition);
+}
+
+.track-step.done .step-circle {
+background: var(--pistachio);
+border-color: var(--pistachio);
+color: var(--dark-jungle);
+}
+
+.track-step.active .step-circle {
+background: var(--white);
+border-color: var(--hooker-green);
+color: var(--hooker-green);
+box-shadow: 0 0 0 4px rgba(83,126,114,0.15);
+}
+
+.track-step.locked .step-circle {
+background: var(--off-white);
+border-color: var(--light-gray);
+color: rgba(18,43,29,0.25);
+}
+
+.track-step .step-label {
+font-size: 0.8rem;
+font-weight: 500;
+color: var(--text-dark);
+margin-bottom: 4px;
+}
+
+.track-step.locked .step-label {
+color: var(--text-light);
+}
+
+.track-step .step-status {
+font-size: 0.7rem;
+color: var(--text-light);
+letter-spacing: 0.04em;
+}
+
+.track-step.done .step-status { color: var(--hooker-green); }
+.track-step.active .step-status { color: var(--hooker-green); }
+
+/* ---- Payment Summary ---- */
+.payment-summary {
+background: var(--dark-jungle);
+border-radius: var(--radius-lg);
+padding: 28px;
+color: var(--white);
+margin-bottom: 28px;
+}
+
+.payment-summary h3 {
+font-family: var(--font-display);
+font-size: 1.1rem;
+font-weight: 300;
+color: rgba(205,222,203,0.7);
+margin-bottom: 20px;
+}
+
+.pay-amounts {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-bottom: 20px;
+}
+
+.pay-amount-item .pay-label {
+font-size: 0.72rem;
+color: rgba(205,222,203,0.5);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 4px;
+}
+
+.pay-amount-item .pay-value {
+font-family: var(--font-display);
+font-size: 1.6rem;
+font-weight: 300;
+color: var(--pistachio);
+}
+
+.pay-amount-item .pay-value span {
+font-size: 0.75rem;
+color: rgba(205,222,203,0.45);
+}
+
+.pay-progress-wrap {
+margin-top: 6px;
+}
+
+.pay-progress-label {
+display: flex;
+justify-content: space-between;
+font-size: 0.78rem;
+color: rgba(205,222,203,0.5);
+margin-bottom: 8px;
+}
+
+.pay-progress-bar {
+height: 6px;
+background: rgba(255,255,255,0.1);
+border-radius: var(--radius-full);
+overflow: hidden;
+}
+
+.pay-progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--hooker-green), var(--pistachio));
+border-radius: var(--radius-full);
+transition: width 1s ease;
+}
+
+/* ---- Cours de Code ---- */
+.cours-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.cours-card {
+background: var(--white);
+border-radius: var(--radius-lg);
+overflow: hidden;
+border: 1px solid rgba(18,43,29,0.06);
+transition: var(--transition);
+cursor: pointer;
+}
+
+.cours-card:hover {
+transform: translateY(-3px);
+box-shadow: var(--shadow-md);
+}
+
+.cours-card.locked {
+opacity: 0.5;
+pointer-events: none;
+}
+
+.cours-thumbnail {
+height: 120px;
+background: linear-gradient(135deg, var(--dark-jungle), var(--hooker-green));
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 2rem;
+position: relative;
+}
+
+.cours-thumbnail .lock-overlay {
+position: absolute;
+inset: 0;
+background: rgba(0,0,0,0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+}
+
+.cours-info {
+padding: 16px;
+}
+
+.cours-info h4 {
+font-size: 0.92rem;
+font-weight: 500;
+color: var(--dark-jungle);
+margin-bottom: 4px;
+}
+
+.cours-info p {
+font-size: 0.78rem;
+color: var(--text-light);
+}
+
+.cours-progress {
+padding: 0 16px 16px;
+}
+
+/* ---- Réservation ---- */
+.reservation-tabs {
+display: flex;
+gap: 4px;
+background: var(--light-gray);
+border-radius: var(--radius-full);
+padding: 4px;
+margin-bottom: 24px;
+width: fit-content;
+}
+
+.res-tab {
+padding: 8px 20px;
+border-radius: var(--radius-full);
+font-size: 0.85rem;
+color: var(--text-mid);
+cursor: pointer;
+transition: var(--transition);
+}
+
+.res-tab.active {
+background: var(--white);
+color: var(--dark-jungle);
+font-weight: 500;
+box-shadow: var(--shadow-sm);
+}
+
+.calendar-grid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 4px;
+margin-bottom: 12px;
+}
+
+.cal-header {
+text-align: center;
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.06em;
+color: var(--text-light);
+padding: 8px;
+}
+
+.cal-day {
+aspect-ratio: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: var(--radius-sm);
+font-size: 0.85rem;
+color: var(--text-dark);
+cursor: pointer;
+transition: var(--transition);
+}
+
+.cal-day:hover { background: var(--light-gray); }
+.cal-day.today { background: var(--light-gray); font-weight: 600; }
+.cal-day.has-slot { color: var(--hooker-green); font-weight: 500; }
+.cal-day.selected { background: var(--dark-jungle); color: var(--white); }
+.cal-day.other-month { color: rgba(18,43,29,0.25); }
+
+.time-slots {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+margin-top: 16px;
+}
+
+.time-slot {
+padding: 10px;
+border: 1.5px solid var(--light-gray);
+border-radius: var(--radius-sm);
+text-align: center;
+font-size: 0.82rem;
+cursor: pointer;
+transition: var(--transition);
+color: var(--text-dark);
+}
+
+.time-slot:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.time-slot.selected { box-shadow: 0 4px 14px rgba(0,0,0,0.15); transform: translateY(-2px); color: var(--dark-jungle) !important; }
+.time-slot.unavailable { opacity: 0.35; pointer-events: none; }
+
+.time-slots { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .time-slots { grid-template-columns: repeat(2, 1fr); } }
+
+/* Calendrier – point indicateur sous les jours */
+.cal-day.has-slot { font-weight: 600; color: var(--hooker-green); }
+.cal-day.selected { background: var(--dark-jungle) !important; color: #fff !important; font-weight: 600; }
+.cal-day.selected .dot-indicator { background: #fff !important; }
+
+/* ---- Résultats ---- */
+.results-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.result-item {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 16px 20px;
+background: var(--white);
+border-radius: var(--radius-md);
+border: 1px solid rgba(18,43,29,0.06);
+}
+
+.result-icon {
+width: 40px;
+height: 40px;
+border-radius: var(--radius-sm);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.1rem;
+flex-shrink: 0;
+}
+
+.result-icon.pass { background: rgba(156,201,127,0.2); color: #4caf50; }
+.result-icon.fail { background: rgba(220,80,80,0.1); color: #c0392b; }
+.result-icon.pending { background: rgba(205,222,203,0.5); color: #888; }
+
+/* Badges résultats */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.badge-success { background: rgba(156,201,127,0.2); color: #2e7d32; }
+.badge-danger  { background: rgba(220,80,80,0.12);  color: #c0392b; }
+.badge-neutral { background: rgba(0,0,0,0.06);       color: #666; }
+
+.result-info { flex: 1; }
+.result-info .result-name { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+.result-info .result-date { font-size: 0.78rem; color: var(--text-light); }
+
+.result-score {
+font-family: var(--font-display);
+font-size: 1.4rem;
+font-weight: 300;
+color: var(--dark-jungle);
+}
+
+/* ---- Paiements en ligne ---- */
+.payment-methods {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+margin-bottom: 24px;
+}
+
+.pay-method {
+padding: 16px 20px;
+border: 2px solid var(--light-gray);
+border-radius: var(--radius-md);
+cursor: pointer;
+transition: var(--transition);
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.pay-method:hover { border-color: var(--hooker-green); }
+.pay-method.selected { border-color: var(--hooker-green); background: rgba(83,126,114,0.05); }
+
+.pay-method .pm-icon { font-size: 1.4rem; }
+.pay-method .pm-name { font-size: 0.88rem; font-weight: 500; color: var(--text-dark); }
+
+/* History Table */
+.history-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 0;
+border-bottom: 1px solid rgba(205,222,203,0.5);
+}
+
+.history-item:last-child { border-bottom: none; }
+
+.history-info .h-title { font-size: 0.9rem; color: var(--text-dark); font-weight: 400; }
+.history-info .h-date { font-size: 0.78rem; color: var(--text-light); }
+
+.history-amount {
+font-family: var(--font-display);
+font-size: 1.1rem;
+font-weight: 400;
+color: var(--dark-jungle);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+.cours-grid { grid-template-columns: repeat(2, 1fr); }
+.pay-amounts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+.cours-grid { grid-template-columns: 1fr; }
+.time-slots { grid-template-columns: repeat(3, 1fr); }
+}
+/* ---- Calendrier dynamique ---- */
+.cal-nav-btn {
+  background: var(--off-white);
+  border: 1.5px solid var(--light-gray);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--dark-jungle);
+  transition: var(--transition);
+}
+.cal-nav-btn:hover {
+  border-color: var(--hooker-green);
+  background: rgba(83,126,114,0.06);
+}
+
+/* Légende */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--off-white);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(18,43,29,0.06);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-mid);
+}
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.dot-booked {
+  background: #537E72;
+  border-radius: 3px;
+}
+
+/* Cases du calendrier */
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  position: relative;
+  gap: 2px;
+  transition: var(--transition);
+}
+
+/* Pas de créneau — grisé non cliquable */
+.cal-day.cal-empty,
+.cal-day.cal-past {
+  color: rgba(18,43,29,0.22);
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Tout complet (booked seulement) */
+.cal-day.cal-full {
+  color: rgba(18,43,29,0.38);
+  background: rgba(200,200,200,0.18);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Créneaux disponibles */
+.cal-day.cal-available {
+  color: var(--dark-jungle);
+  cursor: pointer;
+  font-weight: 500;
+}
+.cal-day.cal-available:hover {
+  background: rgba(156,201,127,0.18);
+}
+
+/* Aujourd'hui */
+.cal-day.cal-today {
+  background: rgba(205,222,203,0.45) !important;
+  border: 1.5px solid var(--hooker-green);
+  font-weight: 600;
+}
+
+/* Sélectionné */
+.cal-day.cal-selected {
+  background: var(--dark-jungle) !important;
+  color: var(--white) !important;
+  font-weight: 600;
+}
+.cal-day.cal-selected .cal-dot { filter: brightness(2); }
+
+/* Points indicateurs */
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-avail        { background: #9CC97F; }
+.dot-booked       { background: #537E72; }
+.dot-booked-small { background: #537E72; width: 5px; height: 5px; }
+
+/* ---- Notifications ---- */
+/* Notifications */
+.notif-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.notif-item {
+display: flex;
+gap: 12px;
+padding: 14px 16px;
+background: var(--white);
+border-radius: var(--radius-md);
+border: 1px solid rgba(18,43,29,0.06);
+border-left: 3px solid var(--pewter-blue);
+}
+
+.notif-item.unread {
+background: rgba(144,183,191,0.06);
+border-left-color: var(--hooker-green);
+}
+
+.notif-item .notif-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--hooker-green);
+flex-shrink: 0;
+margin-top: 5px;
+}
+
+.notif-item.read .notif-dot { background: var(--light-gray); }
+
+.notif-item .notif-text { font-size: 0.87rem; color: var(--text-dark); line-height: 1.5; }
+.notif-item .notif-time { font-size: 0.72rem; color: var(--text-light); margin-top: 3px; }

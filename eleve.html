@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Espace Élève — Permis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="global.css" />
+<link rel="stylesheet" href="eleve.css" />
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+<!--  SIDEBAR  -->
+<aside class="sidebar">
+<div class="sidebar-logo">
+<div class="logo-text">Permis</div>
+<div class="logo-sub">Espace Élève</div>
+</div>
+
+<nav class="sidebar-nav">
+<div class="nav-section-title">Navigation</div>
+<a class="nav-item active" href="#" onclick="showSection('parcours',this)">
+<span class="nav-icon"><i class="fa-regular fa-map"></i></span> Mon Parcours
+</a>
+<a class="nav-item" href="#" onclick="showSection('cours',this)">
+<span class="nav-icon"><i class="fa-solid fa-book-open"></i></span> Cours de Code
+</a>
+<a class="nav-item" href="#" onclick="showSection('quiz',this)">
+<span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span> Quiz Code
+</a>
+<a class="nav-item" href="#" onclick="showSection('reservation',this)">
+<span class="nav-icon"><i class="fa-regular fa-calendar-days"></i></span> Réservations
+</a>
+<a class="nav-item" href="#" onclick="showSection('resultats',this)">
+<span class="nav-icon"><i class="fa-solid fa-trophy"></i></span> Mes Résultats
+</a>
+<a class="nav-item" href="#" onclick="showSection('paiements',this)">
+<span class="nav-icon"><i class="fa-regular fa-credit-card"></i></span> Paiements
+</a>
+<a class="nav-item" href="#" onclick="showSection('notifications',this)">
+<span class="nav-icon"><i class="fa-regular fa-bell"></i></span> Notifications
+<span class="badge badge-info" id="badge-notif-count" style="margin-left:auto;font-size:0.65rem;padding:2px 8px;display:none;">0</span>
+</a>
+<div class="nav-section-title">Compte</div>
+<a class="nav-item" href="#" onclick="showSection('profil',this)">
+<span class="nav-icon"><i class="fa-regular fa-user"></i></span> Mon Profil
+</a>
+</nav>
+
+<div class="sidebar-footer">
+<div class="sidebar-user">
+<div class="avatar" id="sidebar-avatar">—</div>
+<div class="user-info">
+<div class="name" id="sidebar-nom">Chargement...</div>
+<div class="role">Élève</div>
+</div>
+</div>
+<a href="login.html" class="logout-btn"><i class="fa-solid fa-arrow-left-from-bracket"></i> Se déconnecter</a>
+</div>
+</aside>
+
+<!-- _______ MAIN CONTENT _______ -->
+<main class="main-content">
+
+<!-- PARCOURS  -->
+<section id="section-parcours">
+<div class="page-header">
+<h1>Mon Parcours</h1>
+<p>Suivez votre progression étape par étape</p>
+</div>
+
+<!-- tracking -->
+<div class="parcours-track">
+<h3>Progression pédagogique</h3>
+<div class="track-steps" id="track-steps">
+  <div class="track-step" id="step-code">
+    <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
+    <div class="step-label">Code de la route</div>
+    <div class="step-status" id="step-code-status">—</div>
+  </div>
+  <div class="track-step" id="step-creneau">
+    <div class="step-circle"><i class="fa-solid fa-square-parking"></i></div>
+    <div class="step-label">Créneau</div>
+    <div class="step-status" id="step-creneau-status">—</div>
+  </div>
+  <div class="track-step" id="step-conduite">
+    <div class="step-circle"><i class="fa-solid fa-car"></i></div>
+    <div class="step-label">Conduite</div>
+    <div class="step-status" id="step-conduite-status">—</div>
+  </div>
+</div>
+</div>
+
+<!-- Payment summary -->
+<div class="payment-summary">
+<h3>Récapitulatif des paiements</h3>
+<div class="pay-amounts">
+<div class="pay-amount-item">
+  <div class="pay-label">Total payé</div>
+  <div class="pay-value"><span id="pay-total-paye">—</span> <span>DA</span></div>
+</div>
+<div class="pay-amount-item">
+  <div class="pay-label">Reste à payer</div>
+  <div class="pay-value"><span id="pay-reste">—</span> <span>DA</span></div>
+</div>
+<div class="pay-amount-item">
+  <div class="pay-label">Total formation</div>
+  <div class="pay-value">26 000 <span>DA</span></div>
+</div>
+</div>
+<div class="pay-progress-wrap">
+<div class="pay-progress-label">
+  <span>Progression financière</span>
+  <span id="pay-pct">—</span>
+</div>
+<div class="pay-progress-bar">
+  <div class="pay-progress-fill" id="pay-progress-fill" style="width:0%"></div>
+</div>
+</div>
+</div>
+
+<!-- Stats -->
+<div class="stats-row cols-4">
+<div class="stat-card">
+  <div class="stat-icon" style="background:rgba(156,201,127,0.2);"><i class="fa-solid fa-check"></i></div>
+  <div class="stat-label">Code</div>
+  <div class="stat-value" id="stat-code-status">—</div>
+</div>
+<div class="stat-card">
+  <div class="stat-icon" style="background:rgba(144,183,191,0.2);"><i class="fa-regular fa-calendar-days"></i></div>
+  <div class="stat-label">Séances réservées</div>
+  <div class="stat-value" id="stat-seances">—</div>
+  <div class="stat-sub">Ce mois-ci</div>
+</div>
+<div class="stat-card">
+  <div class="stat-icon" style="background:rgba(83,126,114,0.2);"><i class="fa-solid fa-graduation-cap"></i></div>
+  <div class="stat-label">Moniteur</div>
+  <div class="stat-value" style="font-size:1rem;margin-top:8px;" id="stat-moniteur">—</div>
+  <div class="stat-sub">Affecté par l'admin</div>
+</div>
+<div class="stat-card">
+  <div class="stat-icon" style="background:rgba(205,222,203,0.8);"><i class="fa-solid fa-angles-right"></i></div>
+  <div class="stat-label">Étape actuelle</div>
+  <div class="stat-value" style="font-size:1rem;margin-top:8px;" id="stat-etape">—</div>
+</div>
+</div>
+</section>
+
+<!--  COURS  -->
+<section id="section-cours" style="display:none;">
+<div class="page-header">
+<h1>Cours de Code</h1>
+<p>Cliquez sur un cours pour le lire</p>
+</div>
+
+<div class="cours-grid" id="cours-grid">
+  <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>
+</div>
+</section>
+
+<!-- ── MODAL COURS ──────────────────────────────────────────────────────────── -->
+<div id="cours-modal" style="display:none;position:fixed;inset:0;background:rgba(18,43,29,0.7);z-index:9999;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;border-radius:16px;width:700px;max-width:95vw;box-shadow:0 32px 80px rgba(0,0,0,0.3);margin:auto;">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#122b1d,#3d5a47);padding:22px 28px;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="cours-modal-icon" style="width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;flex-shrink:0;"></div>
+        <div>
+          <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(205,222,203,0.6);margin-bottom:3px;">Cours de code</div>
+          <div id="cours-modal-titre" style="font-size:1.05rem;font-weight:600;color:#fff;"></div>
+        </div>
+      </div>
+      <button onclick="fermerCours()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">×</button>
+    </div>
+    <!-- Contenu -->
+    <div id="cours-modal-contenu" style="padding:30px 32px;font-size:0.92rem;line-height:1.8;color:#2a3a2e;white-space:pre-wrap;font-family:inherit;"></div>
+    <!-- Footer -->
+    <div style="padding:16px 32px 24px;border-top:1px solid #e8ede9;display:flex;justify-content:flex-end;">
+      <button onclick="fermerCours()" style="background:#3d5a47;color:#fff;border:none;padding:10px 28px;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!--  QUIZ CODE  -->
+<section id="section-quiz" style="display:none;">
+<div class="page-header flex-between">
+  <div>
+    <h1>Quiz Code de la Route</h1>
+    <p>10 questions aléatoires pour tester vos connaissances</p>
+  </div>
+  <button class="btn btn-secondary" onclick="demarrerQuiz()" id="btn-nouveau-quiz" style="font-size:0.85rem;">🔄 Nouveau quiz</button>
+</div>
+
+<!-- Écran de démarrage -->
+<div id="quiz-start" class="card" style="text-align:center;padding:48px 32px;">
+  <i class="fa-solid fa-circle-question" style="font-size:3rem;color:var(--hooker-green);opacity:0.7;display:block;margin-bottom:20px;"></i>
+  <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:300;color:var(--dark-jungle);margin-bottom:10px;">Prêt pour le quiz ?</h2>
+  <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:28px;">10 questions sur le code de la route. Choisissez la bonne réponse parmi 4 propositions.</p>
+  <button class="btn btn-primary" onclick="demarrerQuiz()" style="padding:14px 40px;font-size:1rem;">Commencer le quiz →</button>
+</div>
+
+<!-- Questions -->
+<div id="quiz-questions" style="display:none;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <span id="quiz-progress-label" style="font-size:0.85rem;color:var(--text-light);font-weight:600;"></span>
+    <span id="quiz-timer" style="font-size:0.85rem;color:var(--hooker-green);font-weight:700;"></span>
+  </div>
+  <div style="height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:28px;">
+    <div id="quiz-progress-bar" style="height:100%;background:var(--hooker-green);border-radius:3px;transition:width 0.3s;width:0%;"></div>
+  </div>
+  <div id="quiz-question-container" class="card" style="padding:32px;"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px;gap:10px;">
+    <button class="btn btn-primary" id="btn-suivant" onclick="questionSuivante()" style="display:none;">Suivant →</button>
+    <button class="btn btn-primary" id="btn-terminer" onclick="terminerQuiz()" style="display:none;">Terminer le quiz ✓</button>
+  </div>
+</div>
+
+<!-- Résultats -->
+<div id="quiz-resultats" style="display:none;">
+  <div class="card" style="text-align:center;padding:40px;margin-bottom:24px;">
+    <div id="quiz-score-circle" style="width:120px;height:120px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:flex-direction:column;align-items:center;justify-content:center;flex-direction:column;">
+      <div id="quiz-score-num" style="font-family:var(--font-display);font-size:2.5rem;font-weight:300;"></div>
+      <div style="font-size:0.75rem;color:inherit;margin-top:-4px;">/ 10</div>
+    </div>
+    <div id="quiz-score-msg" style="font-size:1rem;font-weight:600;margin-bottom:8px;"></div>
+    <div id="quiz-pct" style="font-size:0.85rem;color:var(--text-light);margin-bottom:24px;"></div>
+    <button class="btn btn-primary" onclick="demarrerQuiz()">🔄 Recommencer</button>
+  </div>
+  <div id="quiz-corrections" style="display:flex;flex-direction:column;gap:12px;"></div>
+</div>
+
+</section>
+
+<!--  RÉSERVATIONS  -->
+<section id="section-reservation" style="display:none;">
+<div class="page-header flex-between">
+  <div>
+    <h1>Réservations</h1>
+    <p>Sélectionnez un jour puis un créneau disponible</p>
+  </div>
+  <button class="btn btn-secondary" onclick="chargerReservation()" style="font-size:0.85rem;">↻ Actualiser</button>
+</div>
+
+<!-- Verrous d'accès -->
+<div id="acces-locks" style="display:none;flex-direction:column;gap:6px;margin-bottom:16px;"></div>
+
+<div class="content-grid cols-2">
+
+<!-- COLONNE GAUCHE : Calendrier -->
+<div class="card">
+
+  <!-- Filtres par type -->
+  <div class="reservation-tabs" style="margin-bottom:16px;">
+    <div class="res-tab active" onclick="filtrerCalendrier('all',this)">Tous</div>
+    <div class="res-tab" onclick="filtrerCalendrier('code',this)"><i class="fa-regular fa-file-lines"></i> Code</div>
+    <div class="res-tab" onclick="filtrerCalendrier('creneau',this)"><i class="fa-solid fa-square-parking"></i> Créneau</div>
+    <div class="res-tab" onclick="filtrerCalendrier('conduite',this)"><i class="fa-solid fa-car"></i> Conduite</div>
+  </div>
+
+  <!-- En-tête navigation mois -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+    <button onclick="naviguerMois(-1)" style="background:none;border:none;cursor:pointer;color:var(--dark-jungle);font-size:1.1rem;padding:6px 10px;border-radius:6px;transition:background 0.15s;" onmouseover="this.style.background='var(--light-gray)'" onmouseout="this.style.background='none'">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <span id="cal-titre" style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--dark-jungle);text-transform:capitalize;"></span>
+    <button onclick="naviguerMois(1)" style="background:none;border:none;cursor:pointer;color:var(--dark-jungle);font-size:1.1rem;padding:6px 10px;border-radius:6px;transition:background 0.15s;" onmouseover="this.style.background='var(--light-gray)'" onmouseout="this.style.background='none'">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Grille calendrier -->
+  <div class="calendar-grid" id="cal-grid">
+    <div class="cal-header">Lun</div>
+    <div class="cal-header">Mar</div>
+    <div class="cal-header">Mer</div>
+    <div class="cal-header">Jeu</div>
+    <div class="cal-header">Ven</div>
+    <div class="cal-header">Sam</div>
+    <div class="cal-header">Dim</div>
+  </div>
+
+  <!-- Légende -->
+  <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--text-light);">
+      <span style="width:8px;height:8px;border-radius:50%;background:#9cc97f;display:inline-block;"></span> Code
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--text-light);">
+      <span style="width:8px;height:8px;border-radius:50%;background:#90b7bf;display:inline-block;"></span> Créneau
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--text-light);">
+      <span style="width:8px;height:8px;border-radius:50%;background:#537e72;display:inline-block;"></span> Conduite
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--text-light);">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--dark-jungle);display:inline-block;"></span> Sélectionné
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--text-light);">
+      <span style="width:8px;height:8px;border-radius:50%;background:#E8A020;display:inline-block;"></span> Examen officiel
+    </div>
+  </div>
+
+  <!-- Créneaux du jour sélectionné -->
+  <div id="slots-container" style="margin-top:20px;">
+    <div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:20px;">
+      <i class="fa-regular fa-calendar" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.3;"></i>
+      Cliquez sur un jour pour voir les créneaux
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="res-error"   style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-top:12px;"></div>
+  <div id="res-success" style="display:none;background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);color:#2e7d5e;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-top:12px;"></div>
+
+</div>
+
+<!-- COLONNE DROITE -->
+<div>
+
+  <!-- Créneau sélectionné -->
+  <div class="card" style="margin-bottom:20px;">
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:400;color:var(--dark-jungle);margin-bottom:16px;">Créneau sélectionné</h3>
+    <div id="res-details">
+      <div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>
+    </div>
+    <button class="btn btn-primary" id="btn-confirmer-res" style="width:100%;justify-content:center;margin-top:14px;display:none;" onclick="confirmerReservation()">
+      Confirmer la réservation →
+    </button>
+  </div>
+
+  <!-- Mes prochaines séances -->
+  <div class="card">
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:400;color:var(--dark-jungle);margin-bottom:16px;">Mes prochaines séances</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;" id="prochaines-seances">
+      <div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Chargement...</div>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!--  RÉSULTATS  -->
+<section id="section-resultats" style="display:none;">
+<div class="page-header flex-between">
+  <div>
+    <h1>Mes Résultats</h1>
+    <p>Examens officiels saisis par l'administrateur</p>
+  </div>
+  <button class="btn btn-secondary" onclick="chargerResultats()" style="font-size:0.85rem;">↻ Actualiser</button>
+</div>
+<div class="results-list" id="results-list">
+  <div style="text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>
+</div>
+</section>
+
+<!--  PAIEMENTS  -->
+<section id="section-paiements" style="display:none;">
+<div class="page-header">
+<h1>Paiements</h1>
+<p>Historique et paiement en ligne</p>
+</div>
+
+<div class="content-grid cols-2">
+<div class="card">
+<h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:400;color:var(--dark-jungle);margin-bottom:20px;">Effectuer un paiement</h3>
+
+<!-- Carte Dahabia -->
+<p style="font-size:0.78rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Carte Dahabia</p>
+
+<div style="background:linear-gradient(135deg,var(--dark-jungle),var(--hooker-green));border-radius:14px;padding:22px 24px;margin-bottom:20px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+  <div style="position:absolute;bottom:-20px;left:60px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+  <div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(205,222,203,0.5);margin-bottom:16px;">Carte de paiement</div>
+  <div id="card-preview-num" style="font-family:var(--font-display);font-size:1.15rem;letter-spacing:0.18em;color:rgba(255,255,255,0.9);margin-bottom:20px;">•••• •••• •••• ••••</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <div style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(205,222,203,0.4);text-transform:uppercase;margin-bottom:3px;">Expiration</div>
+      <div id="card-preview-exp" style="font-size:0.85rem;color:rgba(255,255,255,0.8);">MM/AA</div>
+    </div>
+  </div>
+</div>
+
+<div class="form-group" style="margin-bottom:14px;">
+  <label>Numéro de carte</label>
+  <input type="text" class="form-control" id="card-num" maxlength="19" placeholder="0000 0000 0000 0000"
+    oninput="formatCardNum(this)" />
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+  <div class="form-group">
+    <label>Date d'expiration</label>
+    <input type="text" class="form-control" id="card-exp" maxlength="5" placeholder="MM/AA"
+      oninput="formatExp(this)" />
+  </div>
+  <div class="form-group">
+    <label>CCV</label>
+    <input type="password" class="form-control" id="card-ccv" maxlength="3" placeholder="•••" />
+  </div>
+</div>
+
+<!-- Choix : Cash total ou par tranches -->
+<p style="font-size:0.78rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Mode de règlement</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+
+  <label onclick="selectReglement(this,'cash')" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--light-gray);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);" id="reg-cash">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <input type="radio" name="reglement" value="cash" style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Solde intégral</div>
+        <div style="font-size:0.75rem;color:var(--text-light);" id="reg-cash-desc">Régler tout le reste en une seule fois</div>
+      </div>
+    </div>
+    <span style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--hooker-green);" id="reg-cash-montant">16 000 <span style="font-size:0.7rem;">DA</span></span>
+  </label>
+
+  <label onclick="selectReglement(this,'tranche')" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--light-gray);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);" id="reg-tranche">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <input type="radio" name="reglement" value="tranche" style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Paiement par tranches</div>
+        <div style="font-size:0.75rem;color:var(--text-light);">Code · Créneau · Conduite</div>
+      </div>
+    </div>
+    <span style="font-size:0.78rem;color:var(--text-light);">3 tranches</span>
+  </label>
+
+</div>
+
+<!-- Tranches fixes (affichées uniquement si tranche choisi) -->
+<div id="tranches-detail" style="display:none;margin-bottom:20px;">
+<p style="font-size:0.78rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Tranche à régler</p>
+<div style="display:flex;flex-direction:column;gap:8px;">
+
+  <label onclick="selectTranche(this,'t1')" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--light-gray);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);opacity:0.4;pointer-events:none;" id="tranche-t1">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <input type="radio" name="tranche" value="t1" style="accent-color:var(--hooker-green);width:16px;height:16px;" disabled />
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Tranche 1 — Code</div>
+        <div style="font-size:0.75rem;color:var(--text-light);">Formation au code de la route</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--hooker-green);">10 000 <span style="font-size:0.7rem;">DA</span></div>
+      <span style="font-size:0.68rem;font-weight:700;color:#3d9970;background:rgba(61,153,112,0.1);padding:2px 8px;border-radius:10px;">Payée <i class="fa-solid fa-check"></i></span>
+    </div>
+  </label>
+
+  <label onclick="selectTranche(this,'t2')" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--hooker-green);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);background:rgba(83,126,114,0.05);" id="tranche-t2">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <input type="radio" name="tranche" value="t2" checked style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Tranche 2 — Créneau</div>
+        <div style="font-size:0.75rem;color:var(--text-light);">Examen de créneau</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--hooker-green);">8 000 <span style="font-size:0.7rem;">DA</span></div>
+      <span style="font-size:0.68rem;font-weight:700;color:#f5a623;background:rgba(245,166,35,0.1);padding:2px 8px;border-radius:10px;">En attente</span>
+    </div>
+  </label>
+
+  <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:2px solid var(--light-gray);border-radius:var(--radius-md);opacity:0.4;pointer-events:none;" id="tranche-t3">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <input type="radio" name="tranche" value="t3" disabled style="accent-color:var(--hooker-green);width:16px;height:16px;" />
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:var(--dark-jungle);">Tranche 3 — Conduite</div>
+        <div style="font-size:0.75rem;color:var(--text-light);">Examen de conduite</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:400;color:var(--dark-jungle);">8 000 <span style="font-size:0.7rem;">DA</span></div>
+      <span style="font-size:0.68rem;font-weight:700;color:#aaa;background:#f0f0f0;padding:2px 8px;border-radius:10px;">Verrouillée <i class="fa-solid fa-lock"></i></span>
+    </div>
+  </label>
+
+</div>
+</div><!-- /tranches-detail -->
+
+<button class="btn btn-primary" style="width:100%;justify-content:center;" id="btn-payer" onclick="payerDahabia()">Payer maintenant →</button>
+<div id="paiement-msg" style="display:none;margin-top:14px;padding:12px 16px;border-radius:8px;font-size:0.88rem;font-weight:500;"></div>
+</div>
+
+<div class="card">
+<h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:400;color:var(--dark-jungle);margin-bottom:20px;">Historique des paiements</h3>
+<div id="historique-paiements">
+  <div style="text-align:center;padding:20px;color:var(--text-light);">Chargement...</div>
+</div>
+</div>
+</div>
+</section>
+
+<!--  NOTIFICATIONS  -->
+<section id="section-notifications" style="display:none;">
+<div class="page-header flex-between">
+  <div>
+    <h1>Notifications</h1>
+    <p>Messages de l'administration et de votre moniteur</p>
+  </div>
+  <button class="btn btn-secondary" onclick="chargerNotifications()" style="font-size:0.85rem;">↻ Actualiser</button>
+</div>
+<div class="notif-list" id="notif-list">
+  <div style="text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>
+</div>
+</section>
+
+<!--  PROFIL  -->
+<section id="section-profil" style="display:none;">
+<div class="page-header">
+<h1>Mon Profil</h1>
+<p>Modifiez vos informations personnelles</p>
+</div>
+
+<!-- Bandeau affiché si l'utilisateur vient de réinitialiser son mot de passe -->
+<div id="bandeau-mdp-temp" style="display:none;background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.4);border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+  <i class="fa-solid fa-triangle-exclamation" style="color:#d4830a;font-size:1.2rem;flex-shrink:0;"></i>
+  <div>
+    <div style="font-size:0.88rem;font-weight:600;color:#8B5E00;">Mot de passe temporaire détecté</div>
+    <div style="font-size:0.82rem;color:#a07010;margin-top:2px;">Vous utilisez un mot de passe temporaire. Veuillez le changer maintenant dans la section ci-contre.</div>
+  </div>
+</div>
+
+<div class="content-grid cols-2">
+<div class="card">
+<h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:24px;">Informations personnelles</h3>
+<div id="profil-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div id="profil-success" style="display:none;background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);color:#2e7d5e;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+<div class="form-group"><label>Nom</label><input id="profil-nom" class="form-control" placeholder="—" /></div>
+<div class="form-group"><label>Prénom</label><input id="profil-prenom" class="form-control" placeholder="—" /></div>
+</div>
+<div class="form-group" style="margin-bottom:14px;"><label>Email</label><input id="profil-email" type="email" class="form-control" placeholder="—" /></div>
+<div class="form-group" style="margin-bottom:24px;"><label>Téléphone</label><input id="profil-tel" class="form-control" placeholder="—" /></div>
+<button class="btn btn-primary" onclick="enregistrerProfil()">Enregistrer les modifications</button>
+</div>
+
+<div class="card">
+<h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:24px;">Changer de mot de passe</h3>
+<div id="mdp-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div id="mdp-success" style="display:none;background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);color:#2e7d5e;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+<div class="form-group" style="margin-bottom:14px;"><label>Nouveau mot de passe</label><input type="password" id="mdp-nouveau" class="form-control" placeholder="Min 8 car. + majuscule + chiffre + spécial" /></div>
+<div class="form-group" style="margin-bottom:24px;"><label>Confirmer</label><input type="password" id="mdp-confirm" class="form-control" placeholder="Répétez le mot de passe" /></div>
+<button class="btn btn-secondary" onclick="changerMotDePasse()">Modifier le mot de passe</button>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ── CONFIG API ────────────────────────────────────────────────────────────────
+const API       = 'http://localhost:5000';
+const token     = localStorage.getItem('token');
+const id_eleve  = localStorage.getItem('id_eleve');
+const authH     = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+if (!token) window.location.href = 'login.html';
+
+const TOTAL_FORMATION = 26000;
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showSection(name, el) {
+  event.preventDefault();
+  document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
+  document.getElementById('section-' + name).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  if (name === 'parcours')      chargerParcours();
+  if (name === 'cours')         chargerCours();
+  if (name === 'quiz')          afficherQuizStart();
+  if (name === 'reservation')   chargerReservation();
+  if (name === 'resultats')     chargerResultats();
+  if (name === 'paiements')     chargerPaiements();
+  if (name === 'notifications') chargerNotifications();
+  if (name === 'profil') {
+    chargerProfil();
+    const bandeau = document.getElementById('bandeau-mdp-temp');
+    if (bandeau) bandeau.style.display = localStorage.getItem('mdp_temporaire') === '1' ? 'flex' : 'none';
+  }
+}
+
+// ── PARCOURS ──────────────────────────────────────────────────────────────────
+async function chargerParcours() {
+  try {
+    const resp = await fetch(`${API}/eleves/parcours/${id_eleve}`, { headers: authH });
+    if (!resp.ok) return;
+    const data = await resp.json();
+
+    const prog     = data.progression   || {};
+    const moniteur = data.moniteur      || {};
+    const paiement = data.paiement      || {};
+
+    const setStep = (id, cls, status) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'track-step ' + cls;
+      document.getElementById(id + '-status').textContent = status;
+    };
+
+    if (prog.conduite) {
+      setStep('step-code',     'done',   'Validé');
+      setStep('step-creneau',  'done',   'Validé');
+      setStep('step-conduite', 'active', 'En cours');
+      document.getElementById('stat-etape').textContent      = 'Conduite';
+      document.getElementById('stat-code-status').textContent = 'Validé';
+    } else if (prog.creneau) {
+      setStep('step-code',     'done',   'Validé');
+      setStep('step-creneau',  'active', 'En cours');
+      setStep('step-conduite', 'locked', 'Verrouillé');
+      document.getElementById('stat-etape').textContent      = 'Créneau';
+      document.getElementById('stat-code-status').textContent = 'Validé';
+    } else if (prog.code) {
+      setStep('step-code',     'active', 'En cours');
+      setStep('step-creneau',  'locked', 'Verrouillé');
+      setStep('step-conduite', 'locked', 'Verrouillé');
+      document.getElementById('stat-etape').textContent      = 'Code';
+      document.getElementById('stat-code-status').textContent = 'En cours';
+    } else {
+      setStep('step-code',     'locked', 'Verrouillé');
+      setStep('step-creneau',  'locked', 'Verrouillé');
+      setStep('step-conduite', 'locked', 'Verrouillé');
+      document.getElementById('stat-etape').textContent      = 'En attente';
+      document.getElementById('stat-code-status').textContent = '—';
+    }
+
+    // Séances réservées
+    document.getElementById('stat-seances').textContent = data.nombreSeances ?? '0';
+
+    // Moniteur — nom complet
+    document.getElementById('stat-moniteur').textContent =
+      moniteur.nom ? `${moniteur.nom} ${moniteur.prenom || ''}`.trim() : 'Non affecté';
+
+    // Prochaine séance
+    const seance = data.prochaineSeance;
+    const etapeEl = document.getElementById('stat-etape');
+    if (seance && seance.date_heure) {
+      const d = new Date(seance.date_heure);
+      const label = seance.type === 'conduite' ? 'Conduite'
+                  : seance.type === 'creneau'  ? 'Créneau'
+                  : 'Code';
+      const dateStr = d.toLocaleDateString('fr-FR', { weekday:'short', day:'2-digit', month:'short' });
+      const heure   = d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+      etapeEl.textContent = `${dateStr} · ${heure}`;
+      // Mettre à jour le label du stat card
+      const label4 = etapeEl.previousElementSibling;
+      if (label4) label4.textContent = `Prochaine séance (${label})`;
+    } else {
+      etapeEl.textContent = 'Aucune';
+    }
+
+    // Paiement
+    const paye  = Number(paiement.total_paye)    || 0;
+    const reste = Number(paiement.reste_a_payer) || TOTAL_FORMATION;
+    const pct   = Math.min(100, Math.round(paye / TOTAL_FORMATION * 100));
+    document.getElementById('pay-total-paye').textContent    = paye.toLocaleString('fr-DZ');
+    document.getElementById('pay-reste').textContent         = reste.toLocaleString('fr-DZ');
+    document.getElementById('pay-pct').textContent           = pct + '%';
+    document.getElementById('pay-progress-fill').style.width = pct + '%';
+
+  } catch (err) { console.error('Erreur parcours:', err); }
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────────
+let _quizQuestions   = [];
+let _quizIndex       = 0;
+let _quizReponses    = [];
+let _quizTimer       = null;
+let _quizSecondes    = 0;
+
+function afficherQuizStart() {
+  document.getElementById('quiz-start').style.display     = 'block';
+  document.getElementById('quiz-questions').style.display = 'none';
+  document.getElementById('quiz-resultats').style.display = 'none';
+}
+
+async function demarrerQuiz() {
+  document.getElementById('quiz-start').style.display     = 'none';
+  document.getElementById('quiz-questions').style.display = 'block';
+  document.getElementById('quiz-resultats').style.display = 'none';
+  document.getElementById('quiz-question-container').innerHTML =
+    '<div style="text-align:center;padding:30px;color:var(--text-light);">Chargement des questions...</div>';
+
+  try {
+    const resp = await fetch(`${API}/quizs/questionsQ`, { headers: authH });
+    const data = resp.ok ? await resp.json() : null;
+    if (!data || !data.questions || data.questions.length === 0) {
+      document.getElementById('quiz-question-container').innerHTML =
+        '<div style="text-align:center;color:#c0392b;">Aucune question disponible.</div>';
+      return;
+    }
+    _quizQuestions = data.questions;
+    _quizIndex     = 0;
+    _quizReponses  = [];
+    _quizSecondes  = 0;
+    clearInterval(_quizTimer);
+    _quizTimer = setInterval(() => {
+      _quizSecondes++;
+      const m = Math.floor(_quizSecondes / 60);
+      const s = _quizSecondes % 60;
+      const el = document.getElementById('quiz-timer');
+      if (el) el.textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`;
+    }, 1000);
+    afficherQuestion();
+  } catch (err) {
+    document.getElementById('quiz-question-container').innerHTML =
+      '<div style="text-align:center;color:#c0392b;">Impossible de charger les questions.</div>';
+  }
+}
+
+function afficherQuestion() {
+  const q     = _quizQuestions[_quizIndex];
+  const total = _quizQuestions.length;
+  const num   = _quizIndex + 1;
+
+  document.getElementById('quiz-progress-label').textContent = `Question ${num} / ${total}`;
+  document.getElementById('quiz-progress-bar').style.width   = `${(num / total) * 100}%`;
+
+  const choix = [q.choix1, q.choix2, q.choix3, q.choix4].filter(Boolean);
+  const lettres = ['A','B','C','D'];
+
+  document.getElementById('quiz-question-container').innerHTML = `
+    <div style="margin-bottom:24px;">
+      ${q.image ? `<img src="${q.image}" style="max-width:100%;border-radius:8px;margin-bottom:16px;" />` : ''}
+      <div style="font-size:1rem;font-weight:600;color:var(--dark-jungle);line-height:1.5;">${q.enonce}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${choix.map((c, i) => `
+        <label id="choix-${i}" onclick="selectionnerReponse(${q.id_quiz}, '${c.replace(/'/g,"\\'")}', this)"
+          style="display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--light-gray);border-radius:10px;cursor:pointer;transition:all 0.15s;background:var(--white);">
+          <span style="width:30px;height:30px;border-radius:50%;background:var(--light-gray);display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;color:var(--text-mid);flex-shrink:0;">${lettres[i]}</span>
+          <span style="font-size:0.9rem;color:var(--dark-jungle);">${c}</span>
+        </label>`).join('')}
+    </div>`;
+
+  document.getElementById('btn-suivant').style.display = 'none';
+  document.getElementById('btn-terminer').style.display = 'none';
+}
+
+function selectionnerReponse(id_quiz, reponse, label) {
+  // Désactiver tous les choix
+  document.querySelectorAll('#quiz-question-container label').forEach(l => {
+    l.style.pointerEvents = 'none';
+    l.style.opacity       = '0.6';
+  });
+  // Surligner le choix sélectionné
+  label.style.borderColor  = 'var(--hooker-green)';
+  label.style.background   = 'rgba(83,126,114,0.08)';
+  label.style.opacity      = '1';
+  label.querySelector('span').style.background = 'var(--hooker-green)';
+  label.querySelector('span').style.color      = '#fff';
+
+  // Enregistrer la réponse (remplacer si déjà répondu)
+  const existant = _quizReponses.findIndex(r => r.id_quiz === id_quiz);
+  if (existant >= 0) _quizReponses[existant].reponse = reponse;
+  else _quizReponses.push({ id_quiz, reponse });
+
+  // Afficher bouton suivant ou terminer
+  const isLast = _quizIndex === _quizQuestions.length - 1;
+  document.getElementById('btn-suivant').style.display  = isLast ? 'none'  : 'inline-flex';
+  document.getElementById('btn-terminer').style.display = isLast ? 'inline-flex' : 'none';
+}
+
+function questionSuivante() {
+  if (_quizIndex < _quizQuestions.length - 1) {
+    _quizIndex++;
+    afficherQuestion();
+  }
+}
+
+async function terminerQuiz() {
+  clearInterval(_quizTimer);
+  document.getElementById('quiz-questions').style.display = 'none';
+  document.getElementById('quiz-resultats').style.display = 'block';
+  document.getElementById('quiz-corrections').innerHTML   =
+    '<div style="text-align:center;padding:20px;color:var(--text-light);">Correction en cours...</div>';
+
+  try {
+    const resp = await fetch(`${API}/quizs/reponsesQ`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({ reponses: _quizReponses })
+    });
+    const data = resp.ok ? await resp.json() : null;
+    if (!data) { document.getElementById('quiz-corrections').innerHTML = '<div style="color:#c0392b;">Erreur lors de la correction.</div>'; return; }
+
+    const score = data.score;
+    const total = data.total;
+    const pct   = data.pourcentage;
+    const ok    = pct >= 70;
+
+    const circle = document.getElementById('quiz-score-circle');
+    circle.style.background = ok ? 'rgba(61,153,112,0.12)' : 'rgba(192,57,43,0.10)';
+    circle.style.border     = ok ? '4px solid #3d9970'      : '4px solid #c0392b';
+    document.getElementById('quiz-score-num').style.color  = ok ? '#2e7d32' : '#c0392b';
+    document.getElementById('quiz-score-num').textContent  = score;
+    document.getElementById('quiz-score-msg').textContent  = ok ? '✅ Bravo ! Vous avez réussi le quiz.' : '❌ Insuffisant. Révisez vos cours.';
+    document.getElementById('quiz-score-msg').style.color  = ok ? '#2e7d32' : '#c0392b';
+    document.getElementById('quiz-pct').textContent        = `${pct}% de bonnes réponses — Seuil de réussite : 70%`;
+
+    // Corrections détaillées
+    document.getElementById('quiz-corrections').innerHTML = (data.corrections || []).map((c, i) => `
+      <div style="background:var(--white);border:1px solid ${c.correct ? 'rgba(61,153,112,0.25)' : 'rgba(192,57,43,0.25)'};border-radius:10px;padding:18px 20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span style="width:24px;height:24px;border-radius:50%;background:${c.correct ? 'rgba(61,153,112,0.15)' : 'rgba(192,57,43,0.12)'};color:${c.correct ? '#2e7d32' : '#c0392b'};display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;">${i+1}</span>
+          <div style="font-size:0.9rem;font-weight:600;color:var(--dark-jungle);">${c.enonce}</div>
+        </div>
+        ${c.image ? `<img src="${c.image}" style="max-width:100%;border-radius:6px;margin-bottom:10px;" />` : ''}
+        <div style="font-size:0.82rem;margin-top:6px;">
+          <div style="padding:6px 12px;border-radius:6px;background:${c.correct ? 'rgba(61,153,112,0.1)' : 'rgba(192,57,43,0.08)'};color:${c.correct ? '#2e7d32' : '#c0392b'};margin-bottom:4px;">
+            Votre réponse : <strong>${c.votre_reponse || '(non répondu)'}</strong> ${c.correct ? '✅' : '❌'}
+          </div>
+          ${!c.correct ? `<div style="padding:6px 12px;border-radius:6px;background:rgba(61,153,112,0.08);color:#2e7d32;">Bonne réponse : <strong>${c.bonne_reponse}</strong> ✅</div>` : ''}
+        </div>
+      </div>`).join('');
+
+  } catch (err) {
+    document.getElementById('quiz-corrections').innerHTML = '<div style="color:#c0392b;">Impossible de corriger le quiz.</div>';
+  }
+}
+
+// ── COURS ─────────────────────────────────────────────────────────────────────
+const COURS_ICONS = [
+  'fa-traffic-light',
+  'fa-triangle-exclamation',
+  'fa-square-parking',
+  'fa-cloud-rain',
+  'fa-road',
+  'fa-circle-exclamation',
+  'fa-car-burst',
+  'fa-moon',
+  'fa-file-lines',
+  'fa-book-open'
+];
+
+async function chargerCours() {
+  const grid = document.getElementById('cours-grid');
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>';
+  try {
+    const resp = await fetch(`${API}/eleves/cours`, { headers: authH });
+    const data = resp.ok ? await resp.json() : [];
+    const cours = Array.isArray(data) ? data : [];
+
+    if (cours.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);"><i class="fa-solid fa-book-open" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>Aucun cours disponible</div>';
+      return;
+    }
+
+    grid.innerHTML = cours.map((c, i) => {
+      const icon    = COURS_ICONS[i % COURS_ICONS.length];
+      const titre   = c.titre || `Cours ${i + 1}`;
+      const contenu = c.contenu || '';
+      const desc    = contenu ? contenu.substring(0, 80) + (contenu.length > 80 ? '...' : '') : '';
+      // Stocker le contenu encodé pour éviter les problèmes de guillemets
+      const idx     = i;
+
+      return `
+        <div class="cours-card" onclick="ouvrirCours(${idx})" style="cursor:pointer;" title="Cliquer pour lire ce cours">
+          <div class="cours-thumbnail"><i class="fa-solid ${icon}"></i></div>
+          <div class="cours-info">
+            <h4>${titre}</h4>
+            <p>${desc}</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;padding:0 16px 12px;gap:6px;">
+            <span style="font-size:0.75rem;color:var(--hooker-green);font-weight:600;">Lire le cours</span>
+            <i class="fa-solid fa-arrow-right" style="font-size:0.72rem;color:var(--hooker-green);"></i>
+          </div>
+        </div>`;
+    }).join('');
+
+    // Stocker les cours pour y accéder depuis ouvrirCours
+    window._coursData = cours;
+
+  } catch (err) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#c0392b;">Impossible de charger les cours.</div>';
+    console.error(err);
+  }
+}
+
+function ouvrirCours(idx) {
+  const cours = (window._coursData || [])[idx];
+  if (!cours) return;
+
+  const icon = COURS_ICONS[idx % COURS_ICONS.length];
+  document.getElementById('cours-modal-icon').innerHTML    = `<i class="fa-solid ${icon}"></i>`;
+  document.getElementById('cours-modal-titre').textContent = cours.titre;
+
+  // Formatter le contenu : les lignes en majuscules deviennent des titres colorés
+  const contenu = (cours.contenu || '').split('\n').map(line => {
+    const l = line.trim();
+    // Ligne entièrement en majuscules (titre de section)
+    if (l && l === l.toUpperCase() && l.length > 3 && !l.startsWith('•') && !l.startsWith('-') && !l.match(/^\d/)) {
+      return `<div style="font-size:0.82rem;font-weight:700;letter-spacing:0.06em;color:#3d5a47;text-transform:uppercase;margin-top:20px;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid rgba(61,90,71,0.15);">${l}</div>`;
+    }
+    // Ligne vide → espacement
+    if (!l) return '<div style="height:6px;"></div>';
+    // Ligne normale
+    return `<div style="margin-bottom:4px;">${line}</div>`;
+  }).join('');
+
+  document.getElementById('cours-modal-contenu').innerHTML = contenu;
+
+  const m = document.getElementById('cours-modal');
+  m.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  // Scroll en haut du modal
+  m.scrollTop = 0;
+}
+
+function fermerCours() {
+  document.getElementById('cours-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Fermer en cliquant sur l'overlay
+document.addEventListener('DOMContentLoaded', () => {
+  const m = document.getElementById('cours-modal');
+  if (m) m.addEventListener('click', e => { if (e.target === m) fermerCours(); });
+});
+
+// ── RÉSULTATS ─────────────────────────────────────────────────────────────────
+async function chargerResultats() {
+  const liste = document.getElementById('results-list');
+  liste.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>';
+  try {
+    const resp = await fetch(`${API}/eleves/resultat-examen/${id_eleve}`, { headers: authH });
+    if (!resp.ok) {
+      liste.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-light);"><i class="fa-solid fa-trophy" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>Aucun résultat disponible</div>';
+      return;
+    }
+    const data = await resp.json().catch(() => ({}));
+    const resultats = Array.isArray(data) ? data : (Array.isArray(data.examens) ? data.examens : []);
+
+    if (resultats.length === 0) {
+      liste.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-light);"><i class="fa-solid fa-trophy" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>Aucun résultat disponible</div>';
+      return;
+    }
+
+    liste.innerHTML = resultats.map(r => {
+      const reussi = r.reussi;
+      const date   = r.date_exam ? new Date(r.date_exam).toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' }) : '—';
+      const type   = r.type_examen === 'conduite' ? 'Examen de Conduite'
+                   : r.type_examen === 'creneau'  ? 'Épreuve Créneau'
+                   : 'Examen Code de la route';
+      const icon   = reussi === true  ? '<div class="result-icon pass"><i class="fa-solid fa-check"></i></div>'
+                   : reussi === false ? '<div class="result-icon fail"><i class="fa-solid fa-xmark"></i></div>'
+                   : '<div class="result-icon pending"><i class="fa-solid fa-clock"></i></div>';
+      const badge  = reussi === true  ? '<span class="badge badge-success">Reçu</span>'
+                   : reussi === false ? '<span class="badge badge-danger">Échoué</span>'
+                   : '<span class="badge badge-neutral">En attente</span>';
+      return `<div class="result-item">
+        ${icon}
+        <div class="result-info">
+          <div class="result-name">${type}</div>
+          <div class="result-date">${date}</div>
+        </div>
+        ${badge}
+      </div>`;
+    }).join('');
+  } catch (err) {
+    liste.innerHTML = '<div style="text-align:center;padding:30px;color:#c0392b;">Impossible de charger les résultats.</div>';
+  }
+}
+
+// ── PAIEMENTS ─────────────────────────────────────────────────────────────────
+async function chargerPaiements() {
+  try {
+    const resp   = await fetch(`${API}/eleves/historique-paiement/${id_eleve}`, { headers: authH });
+    const data   = resp.ok ? await resp.json() : {};
+    const resume = data.resume   || { total_paye: 0, reste_a_payer: TOTAL_FORMATION };
+    const liste  = data.paiements || [];
+
+    const paye  = Number(resume.total_paye)    || 0;
+    const reste = Math.max(0, Number(resume.reste_a_payer));
+
+    // Paiement complet détecté = tout est payé quelle que soit la méthode
+    const toutPaye  = reste <= 0;
+    const aComplet  = liste.some(p => p.type_p === 'complet');
+
+    // Tranches payées (par tranche individuelle OU par paiement complet)
+    const t1Paye = aComplet || liste.some(p => p.num_tranche == 1);
+    const t2Paye = aComplet || liste.some(p => p.num_tranche == 2);
+    const t3Paye = aComplet || liste.some(p => p.num_tranche == 3);
+
+    // ── Formulaire de paiement ───────────────────────────────────────────────
+    const formPaiement = document.querySelector('.card:has(#btn-payer)') ||
+                         document.getElementById('btn-payer')?.closest('.card');
+    const msgPaye = document.getElementById('paiement-complet-msg');
+
+    if (toutPaye) {
+      // Masquer le formulaire et afficher message succès
+      if (formPaiement) formPaiement.style.display = 'none';
+      if (!msgPaye) {
+        const msg = document.createElement('div');
+        msg.id = 'paiement-complet-msg';
+        msg.style.cssText = 'background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);border-radius:12px;padding:24px;text-align:center;margin-bottom:20px;';
+        msg.innerHTML = `<i class="fa-solid fa-circle-check" style="font-size:2rem;color:#2e7d32;display:block;margin-bottom:12px;"></i>
+          <div style="font-size:1rem;font-weight:600;color:#2e7d32;margin-bottom:6px;">Formation entièrement réglée ✅</div>
+          <div style="font-size:0.85rem;color:#4a8a5a;">${TOTAL_FORMATION.toLocaleString('fr-DZ')} DA payés — Aucun paiement supplémentaire requis</div>`;
+        formPaiement?.parentNode.insertBefore(msg, formPaiement);
+      }
+    } else {
+      // Afficher / mettre à jour le formulaire
+      if (formPaiement) formPaiement.style.display = '';
+      if (msgPaye) msgPaye.remove();
+
+      // Montant solde intégral = vrai reste
+      const cashEl = document.getElementById('reg-cash-montant');
+      if (cashEl) cashEl.innerHTML = reste.toLocaleString('fr-DZ') + ' <span style="font-size:0.7rem;">DA</span>';
+      const descEl = document.getElementById('reg-cash-desc');
+      if (descEl) descEl.textContent = paye > 0 ? `${paye.toLocaleString('fr-DZ')} DA déjà réglés` : 'Régler la totalité en une seule fois';
+
+      mettreAJourTranches(t1Paye, t2Paye, t3Paye);
+    }
+
+    // ── Historique ───────────────────────────────────────────────────────────
+    const hist = document.getElementById('historique-paiements');
+    if (hist) {
+      if (liste.length === 0) {
+        hist.innerHTML = '<div style="text-align:center;color:var(--text-light);padding:16px;font-style:italic;">Aucun paiement enregistré</div>';
+      } else {
+        hist.innerHTML = liste.map(p => {
+          const label = p.type_p === 'complet' ? 'Solde intégral' : `Tranche ${p.num_tranche}`;
+          const date  = p.date_p ? new Date(p.date_p).toLocaleDateString('fr-FR') : '—';
+          return `<div class="history-item">
+            <div class="history-info">
+              <div class="h-title">${label}</div>
+              <div class="h-date">${date} · ${p.mode_p || 'Dahabia'}</div>
+            </div>
+            <div class="history-amount">${Number(p.montant).toLocaleString('fr-DZ')} DA</div>
+          </div>`;
+        }).join('') + `
+        <div style="padding-top:14px;border-top:2px solid var(--dark-jungle);display:flex;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:0.85rem;font-weight:600;color:var(--dark-jungle);">Total payé</span>
+          <span style="font-family:var(--font-display);font-size:1.2rem;color:var(--dark-jungle);">${paye.toLocaleString('fr-DZ')} DA</span>
+        </div>
+        ${toutPaye
+          ? `<div style="margin-top:10px;padding:10px 14px;background:rgba(61,153,112,0.1);border-radius:var(--radius-sm);border-left:3px solid #3d9970;">
+              <span style="font-size:0.82rem;color:#2e7d32;font-weight:500;">✅ Formation entièrement réglée</span>
+             </div>`
+          : `<div style="margin-top:10px;padding:10px 14px;background:rgba(255,195,90,0.1);border-radius:var(--radius-sm);border-left:3px solid #f5a623;">
+              <span style="font-size:0.82rem;color:#b07d1a;font-weight:500;">Reste à payer : ${reste.toLocaleString('fr-DZ')} DA sur ${TOTAL_FORMATION.toLocaleString('fr-DZ')} DA</span>
+             </div>`}`;
+      }
+    }
+  } catch (err) { console.error('Erreur paiements:', err); }
+}
+
+function mettreAJourTranches(t1, t2, t3) {
+  const config = [
+    { id: 'tranche-t1', paye: t1, actif: !t1 },
+    { id: 'tranche-t2', paye: t2, actif: t1 && !t2 },
+    { id: 'tranche-t3', paye: t3, actif: t1 && t2 && !t3 },
+  ];
+  config.forEach(({ id, paye, actif }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const radio = el.querySelector('input[type=radio]');
+    // Chercher le badge (dernier span enfant direct ou span avec border-radius)
+    const badge = el.querySelector('div[style*="text-align:right"] span, span:last-of-type') ||
+                  el.querySelectorAll('span')[el.querySelectorAll('span').length - 1];
+    if (paye) {
+      el.style.opacity = '0.45'; el.style.pointerEvents = 'none';
+      el.style.borderColor = 'var(--light-gray)'; el.style.background = '';
+      if (radio) radio.disabled = true;
+      if (badge) { badge.textContent = 'Payée ✓'; badge.style.cssText = 'font-size:0.68rem;font-weight:700;color:#3d9970;background:rgba(61,153,112,0.1);padding:2px 8px;border-radius:10px;'; }
+    } else if (actif) {
+      el.style.opacity = '1'; el.style.pointerEvents = '';
+      el.style.borderColor = 'var(--hooker-green)'; el.style.background = 'rgba(83,126,114,0.05)';
+      if (radio) { radio.disabled = false; radio.checked = true; }
+      if (badge) { badge.textContent = 'En attente'; badge.style.cssText = 'font-size:0.68rem;font-weight:700;color:#f5a623;background:rgba(245,166,35,0.1);padding:2px 8px;border-radius:10px;'; }
+    } else {
+      el.style.opacity = '0.35'; el.style.pointerEvents = 'none';
+      el.style.borderColor = 'var(--light-gray)'; el.style.background = '';
+      if (radio) radio.disabled = true;
+      if (badge) { badge.textContent = 'Verrouillée 🔒'; badge.style.cssText = 'font-size:0.68rem;font-weight:700;color:#aaa;background:#f0f0f0;padding:2px 8px;border-radius:10px;'; }
+    }
+  });
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────────────────────
+async function chargerNotifications() {
+  const liste = document.getElementById('notif-list');
+  liste.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-light);">Chargement...</div>';
+  try {
+    const resp   = await fetch(`${API}/eleves/notifications/${id_eleve}`, { headers: authH });
+    const data   = await resp.json().catch(() => ({}));
+    const notifs = data.notifications || (Array.isArray(data) ? data : []);
+
+    // Badge
+    const badge = document.getElementById('badge-notif-count');
+    if (badge) {
+      badge.textContent   = notifs.length > 0 ? notifs.length : '';
+      badge.style.display = notifs.length > 0 ? 'inline-block' : 'none';
+    }
+
+    if (notifs.length === 0) {
+      liste.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-light);"><i class="fa-solid fa-bell-slash" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:12px;"></i>Aucune notification</div>';
+      return;
+    }
+
+    liste.innerHTML = notifs.map(n => {
+      const date = n.date_envoi ? new Date(n.date_envoi).toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' }) : '—';
+      return `<div class="notif-item unread">
+        <div class="notif-dot"></div>
+        <div>
+          <div class="notif-text">${n.le_message}</div>
+          <div class="notif-time">${date}</div>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    liste.innerHTML = '<div style="text-align:center;padding:30px;color:#c0392b;">Impossible de charger les notifications.</div>';
+  }
+}
+
+// ── PROFIL ────────────────────────────────────────────────────────────────────
+async function chargerProfil() {
+  try {
+    const resp   = await fetch(`${API}/eleves/profil/${id_eleve}`, { headers: authH });
+    const data   = resp.ok ? await resp.json() : null;
+    const profil = data?.eleve || data;
+    if (!profil) return;
+    document.getElementById('profil-nom').value    = profil.nom      || '';
+    document.getElementById('profil-prenom').value = profil.prenom   || '';
+    document.getElementById('profil-email').value  = profil.email    || '';
+    document.getElementById('profil-tel').value    = profil.num_tel  || '';
+  } catch (err) { console.error('Erreur profil:', err); }
+}
+
+async function enregistrerProfil() {
+  const errEl = document.getElementById('profil-error');
+  const okEl  = document.getElementById('profil-success');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+  const nom    = document.getElementById('profil-nom').value.trim();
+  const prenom = document.getElementById('profil-prenom').value.trim();
+  const email  = document.getElementById('profil-email').value.trim();
+  const num_tel= document.getElementById('profil-tel').value.trim();
+  if (!nom || !email) { errEl.textContent = 'Nom et email obligatoires.'; errEl.style.display = 'block'; return; }
+  try {
+    const resp = await fetch(`${API}/eleves/profil`, { method:'PUT', headers: authH, body: JSON.stringify({ id_eleve, nom, prenom, email, num_tel }) });
+    const data = await resp.json();
+    if (!resp.ok) { errEl.textContent = data.message || 'Erreur.'; errEl.style.display = 'block'; return; }
+    okEl.textContent = '✅ Profil mis à jour.'; okEl.style.display = 'block';
+    setTimeout(() => okEl.style.display = 'none', 3000);
+  } catch { errEl.textContent = 'Impossible de joindre le serveur.'; errEl.style.display = 'block'; }
+}
+
+async function changerMotDePasse() {
+  const errEl = document.getElementById('mdp-error');
+  const okEl  = document.getElementById('mdp-success');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+  const nouveau = document.getElementById('mdp-nouveau').value;
+  const confirm = document.getElementById('mdp-confirm').value;
+  if (!nouveau || !confirm) { errEl.textContent = 'Veuillez remplir les deux champs.'; errEl.style.display = 'block'; return; }
+  if (nouveau !== confirm)  { errEl.textContent = 'Les mots de passe ne correspondent pas.'; errEl.style.display = 'block'; return; }
+  if (nouveau.length < 8)   { errEl.textContent = 'Minimum 8 caractères.'; errEl.style.display = 'block'; return; }
+  if (!/[A-Z]/.test(nouveau)) { errEl.textContent = 'Au moins une majuscule.'; errEl.style.display = 'block'; return; }
+  if (!/[0-9]/.test(nouveau)) { errEl.textContent = 'Au moins un chiffre.'; errEl.style.display = 'block'; return; }
+  if (!/[!@#$%^&*]/.test(nouveau)) { errEl.textContent = 'Au moins un caractère spécial (!@#$%^&*).'; errEl.style.display = 'block'; return; }
+  try {
+    const resp = await fetch(`${API}/eleves/profil`, { method:'PUT', headers: authH, body: JSON.stringify({ id_eleve, mot_de_passe: nouveau }) });
+    const data = await resp.json();
+    if (!resp.ok) { const msg = data.errors ? data.errors.map(e=>e.msg).join(' — ') : data.message; errEl.textContent = msg; errEl.style.display = 'block'; return; }
+    okEl.textContent = '✅ Mot de passe modifié avec succès.'; okEl.style.display = 'block';
+    document.getElementById('mdp-nouveau').value = '';
+    document.getElementById('mdp-confirm').value = '';
+    // Supprimer le flag mot de passe temporaire
+    localStorage.removeItem('mdp_temporaire');
+    const bandeau = document.getElementById('bandeau-mdp-temp');
+    if (bandeau) bandeau.style.display = 'none';
+    setTimeout(() => okEl.style.display = 'none', 3000);
+  } catch { errEl.textContent = 'Impossible de joindre le serveur.'; errEl.style.display = 'block'; }
+}
+
+// ── SIDEBAR PROFIL ────────────────────────────────────────────────────────────
+async function chargerSidebarProfil() {
+  try {
+    const resp   = await fetch(`${API}/eleves/profil/${id_eleve}`, { headers: authH });
+    const data   = resp.ok ? await resp.json() : null;
+    const profil = data?.eleve || data;
+    if (!profil) return;
+    const nom    = profil.nom    || '';
+    const prenom = profil.prenom || '';
+    const initiales = ((nom[0]||'') + (prenom[0]||'')).toUpperCase() || '?';
+    document.getElementById('sidebar-avatar').textContent = initiales;
+    document.getElementById('sidebar-nom').textContent    = `${nom} ${prenom}`.trim();
+  } catch (err) { console.error(err); }
+}
+
+// ── CARTE DAHABIA ─────────────────────────────────────────────────────────────
+function formatCardNum(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+  const p = document.getElementById('card-preview-num');
+  if (p) p.textContent = input.value || '•••• •••• •••• ••••';
+}
+function formatExp(input) {
+  let v = input.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  input.value = v;
+  const p = document.getElementById('card-preview-exp');
+  if (p) p.textContent = input.value || 'MM/AA';
+}
+function selectReglement(label, type) {
+  ['reg-cash','reg-tranche'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.borderColor = 'var(--light-gray)'; el.style.background = ''; }
+  });
+  label.style.borderColor = 'var(--hooker-green)';
+  label.style.background  = 'rgba(83,126,114,0.05)';
+  label.querySelector('input[type=radio]').checked = true;
+  const detail = document.getElementById('tranches-detail');
+  if (detail) detail.style.display = (type === 'tranche') ? 'block' : 'none';
+}
+function selectTranche(label) {
+  label.querySelector('input[type=radio]').checked = true;
+}
+function afficherMsgPaiement(ok, texte) {
+  const el = document.getElementById('paiement-msg');
+  if (!el) return;
+  el.style.display     = 'block';
+  el.style.background  = ok ? 'rgba(61,153,112,0.12)' : 'rgba(192,57,43,0.10)';
+  el.style.border      = ok ? '1px solid rgba(61,153,112,0.3)' : '1px solid rgba(192,57,43,0.3)';
+  el.style.color       = ok ? '#2e7d32' : '#c0392b';
+  el.textContent       = texte;
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+async function payerDahabia() {
+  const num = document.getElementById('card-num')?.value.replace(/\s/g,'');
+  const exp = document.getElementById('card-exp')?.value;
+  const ccv = document.getElementById('card-ccv')?.value;
+
+  if (!num || num.length < 16) { afficherMsgPaiement(false, '❌ Numéro de carte invalide (16 chiffres requis).'); return; }
+  if (!exp || exp.length < 5)  { afficherMsgPaiement(false, '❌ Date d\'expiration manquante (MM/AA).'); return; }
+  if (!ccv || ccv.length < 3)  { afficherMsgPaiement(false, '❌ CCV manquant (3 chiffres).'); return; }
+
+  const reglement = document.querySelector('input[name="reglement"]:checked');
+  if (!reglement) { afficherMsgPaiement(false, '❌ Choisissez un mode de règlement.'); return; }
+
+  let montant, type_p, num_tranche = null;
+  if (reglement.value === 'cash') {
+    const resp   = await fetch(`${API}/eleves/historique-paiement/${id_eleve}`, { headers: authH });
+    const data   = resp.ok ? await resp.json() : {};
+    montant = Number(data.resume?.reste_a_payer) || TOTAL_FORMATION;
+    type_p  = 'complet';
+  } else {
+    const t = document.querySelector('input[name="tranche"]:checked');
+    if (!t) { afficherMsgPaiement(false, '❌ Sélectionnez une tranche.'); return; }
+    const montants = { t1: 10000, t2: 8000, t3: 8000 };
+    const nums     = { t1: 1,     t2: 2,    t3: 3    };
+    montant     = montants[t.value];
+    type_p      = 'tranche';
+    num_tranche = nums[t.value];
+  }
+
+  const btn = document.getElementById('btn-payer');
+  if (btn) { btn.disabled = true; btn.textContent = 'Traitement…'; }
+
+  try {
+    const resp = await fetch(`${API}/eleves/paiement-en-ligne`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({
+        id_eleve,
+        montant,
+        type_p,
+        num_tranche,
+        mode_p        : 'en_ligne',
+        num_carte     : num,
+        date_exp      : exp,
+        ccv           : ccv
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      afficherMsgPaiement(false, '❌ ' + (data.erreur || data.message || 'Erreur lors du paiement.'));
+      return;
+    }
+    afficherMsgPaiement(true, '✅ Paiement effectué avec succès !');
+    // Vider le formulaire
+    document.getElementById('card-num').value = '';
+    document.getElementById('card-exp').value = '';
+    document.getElementById('card-ccv').value = '';
+    const pNum = document.getElementById('card-preview-num');
+    const pExp = document.getElementById('card-preview-exp');
+    if (pNum) pNum.textContent = '•••• •••• •••• ••••';
+    if (pExp) pExp.textContent = 'MM/AA';
+    chargerPaiements();
+  } catch {
+    afficherMsgPaiement(false, '❌ Impossible de joindre le serveur.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Payer maintenant →'; }
+  }
+}
+
+// ── RÉSERVATION CALENDRIER ────────────────────────────────────────────────────
+const TYPE_ICONS   = { code:'fa-book-open', creneau:'fa-square-parking', conduite:'fa-car' };
+const TYPE_COLORS  = { code:'#9cc97f',      creneau:'#90b7bf',           conduite:'#537e72' };
+const TYPE_BG      = { code:'rgba(156,201,127,0.15)', creneau:'rgba(144,183,191,0.15)', conduite:'rgba(83,126,114,0.15)' };
+const TYPE_LABELS  = { code:'Code',          creneau:'Créneau',           conduite:'Conduite' };
+const JOURS_FR     = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const MOIS_FR      = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+let _tousCreneaux       = [];   // tous les créneaux autorisés
+let _examensAVenir      = [];   // examens officiels à venir
+let _creneauSelectionne = null;
+let _calAnnee           = new Date().getFullYear();
+let _calMois            = new Date().getMonth();
+let _jourSelectionne    = null;
+let _filtreType         = 'all';
+
+// Retourne les créneaux filtrés selon le type actif
+function _creneauxFiltres() {
+  return _filtreType === 'all' ? _tousCreneaux : _tousCreneaux.filter(c => c.type === _filtreType);
+}
+
+// Indexe les créneaux par "YYYY-MM-DD"
+function _indexerParJour(creneaux) {
+  const idx = {};
+  creneaux.forEach(c => {
+    const k = new Date(c.date_heure).toISOString().slice(0,10);
+    if (!idx[k]) idx[k] = [];
+    idx[k].push(c);
+  });
+  return idx;
+}
+
+function filtrerCalendrier(type, btn) {
+  _filtreType      = type;
+  _jourSelectionne = null;
+  _creneauSelectionne = null;
+  document.querySelectorAll('.reservation-tabs .res-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('btn-confirmer-res').style.display = 'none';
+  document.getElementById('res-details').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>';
+  document.getElementById('slots-container').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:20px;"><i class="fa-regular fa-calendar" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.3;"></i>Cliquez sur un jour pour voir les créneaux</div>';
+  renderCalendar(_calAnnee, _calMois);
+}
+
+async function chargerReservation() {
+  _creneauSelectionne = null;
+  _jourSelectionne    = null;
+  document.getElementById('btn-confirmer-res').style.display = 'none';
+  document.getElementById('res-details').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>';
+  document.getElementById('slots-container').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:20px;"><i class="fa-regular fa-calendar" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.3;"></i>Cliquez sur un jour pour voir les créneaux</div>';
+
+  try {
+    const [rCreneaux, rSeances, rParcours] = await Promise.all([
+      fetch(`${API}/eleves/creneaux-disponibles/${id_eleve}`, { headers: authH }),
+      fetch(`${API}/eleves/prochaines-seances/${id_eleve}`,   { headers: authH }),
+      fetch(`${API}/eleves/parcours/${id_eleve}`,             { headers: authH })
+    ]);
+
+    const parcours = rParcours.ok ? await rParcours.json() : {};
+    afficherVerrousAcces(parcours);
+
+    _tousCreneaux = rCreneaux.ok ? await rCreneaux.json() : [];
+
+    // Récupérer les examens à venir pour les marquer sur le calendrier
+    const seancesData = rSeances.ok ? await rSeances.json() : [];
+    _examensAVenir = (seancesData).filter(s => s.source === 'examen');
+    renderCalendar(_calAnnee, _calMois);
+
+    afficherProchainSeances(seancesData);
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function afficherVerrousAcces(parcours) {
+  const container = document.getElementById('acces-locks');
+  if (!container) return;
+
+  // L'API /parcours retourne { progression: { code, creneau, conduite } }
+  const prog = parcours.progression || {};
+  const acces = {
+    cours    : prog.code     ?? parcours.acces_cours    ?? false,
+    creneau  : prog.creneau  ?? parcours.acces_creneau  ?? false,
+    conduite : prog.conduite ?? parcours.acces_conduite ?? false,
+  };
+  // Résultats d'examens (portés par le parcours si disponibles)
+  const resultats = parcours.resultats || {};
+
+  const bandeaux = [];
+
+  // Types verrouillés (pas encore payés / conditions non remplies)
+  if (!acces.cours)
+    bandeaux.push({ type:'lock', icon:'fa-book-open',      label:'Code',     msg:'Payez la 1ʳᵉ tranche pour débloquer les séances Code' });
+  if (!acces.creneau)
+    bandeaux.push({ type:'lock', icon:'fa-square-parking', label:'Créneau',  msg:'Payez la 2ᵉ tranche + code réussi pour débloquer' });
+  if (!acces.conduite)
+    bandeaux.push({ type:'lock', icon:'fa-car',            label:'Conduite', msg:'Payez la 3ᵉ tranche + créneau réussi pour débloquer' });
+
+  if (bandeaux.length === 0) { container.style.display = 'none'; container.innerHTML = ''; return; }
+
+  container.style.display = 'flex';
+  container.innerHTML = bandeaux.map(b => {
+    if (b.type === 'done') {
+      return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(61,153,112,0.08);border:1px solid rgba(61,153,112,0.25);border-radius:8px;">
+        <i class="fa-solid ${b.icon}" style="color:#2e7d32;width:16px;text-align:center;"></i>
+        <span style="font-size:0.82rem;color:#2e7d32;"><strong>${b.label} réussi</strong> — ${b.msg}</span>
+        <i class="fa-solid fa-circle-check" style="color:#2e7d32;margin-left:auto;font-size:0.8rem;"></i>
+      </div>`;
+    }
+    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(192,57,43,0.07);border:1px solid rgba(192,57,43,0.2);border-radius:8px;">
+      <i class="fa-solid ${b.icon}" style="color:#c0392b;width:16px;text-align:center;"></i>
+      <span style="font-size:0.82rem;color:#c0392b;"><strong>${b.label} verrouillé</strong> — ${b.msg}</span>
+      <i class="fa-solid fa-lock" style="color:#c0392b;margin-left:auto;font-size:0.75rem;"></i>
+    </div>`;
+  }).join('');
+}
+
+function renderCalendar(annee, mois) {
+  _calAnnee = annee;
+  _calMois  = mois;
+
+  // Titre
+  document.getElementById('cal-titre').textContent = MOIS_FR[mois] + ' ' + annee;
+
+  // Indexer les créneaux filtrés par jour
+  const idx  = _indexerParJour(_creneauxFiltres());
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  // Calculer le premier jour du mois (lundi=0 ... dimanche=6)
+  const premierJour = new Date(annee, mois, 1);
+  const dernierJour = new Date(annee, mois + 1, 0);
+  let debutSemaine  = premierJour.getDay(); // 0=dim
+  debutSemaine = debutSemaine === 0 ? 6 : debutSemaine - 1; // passer à lun=0
+
+  const grid = document.getElementById('cal-grid');
+  // Garder les 7 headers, supprimer le reste
+  while (grid.children.length > 7) grid.removeChild(grid.lastChild);
+
+  // Cases vides avant le 1er
+  for (let i = 0; i < debutSemaine; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day other-month';
+    grid.appendChild(el);
+  }
+
+  // Jours du mois
+  for (let j = 1; j <= dernierJour.getDate(); j++) {
+    const date    = new Date(annee, mois, j);
+    date.setHours(0,0,0,0);
+    const key     = date.toISOString().slice(0,10);
+    const slots   = idx[key] || [];
+    const isPast  = date < today;
+    const isToday = date.getTime() === today.getTime();
+    const isSel   = _jourSelectionne === key;
+
+    const el = document.createElement('div');
+    el.className = 'cal-day'
+      + (isToday ? ' today' : '')
+      + (isSel   ? ' selected' : '')
+      + (slots.length > 0 && !isPast ? ' has-slot' : '');
+    el.style.position = 'relative';
+
+    el.innerHTML = j;
+
+    // Point jaune si examen officiel ce jour
+    const examJour = _examensAVenir.filter(e => localDateKey(new Date(e.date_heure)) === key);
+    if (examJour.length > 0) {
+      const examDot = document.createElement('span');
+      examDot.title = examJour.map(e => 'Examen ' + (e.type||'')).join(', ');
+      examDot.style.cssText = 'position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#E8A020;display:inline-block;';
+      el.appendChild(examDot);
+    }
+
+    // Points colorés par type (un point par type distinct)
+    if (slots.length > 0 && !isPast && !isSel) {
+      const typesDistincts = [...new Set(slots.map(s => s.type))];
+      const dotsWrap = document.createElement('span');
+      dotsWrap.style.cssText = 'position:absolute;bottom:3px;left:50%;transform:translateX(-50%);display:flex;gap:2px;';
+      typesDistincts.forEach(t => {
+        const dot = document.createElement('span');
+        dot.style.cssText = `width:4px;height:4px;border-radius:50%;background:${TYPE_COLORS[t]||'#888'};display:inline-block;`;
+        dotsWrap.appendChild(dot);
+      });
+      el.appendChild(dotsWrap);
+    }
+
+    if (slots.length > 0 && !isPast) {
+      el.style.cursor = 'pointer';
+      el.onclick = () => selectionnerJour(key, slots);
+    } else {
+      el.style.opacity = isPast ? '0.35' : '1';
+      el.style.cursor  = 'default';
+    }
+
+    grid.appendChild(el);
+  }
+}
+
+function naviguerMois(delta) {
+  _calMois += delta;
+  if (_calMois > 11) { _calMois = 0;  _calAnnee++; }
+  if (_calMois < 0)  { _calMois = 11; _calAnnee--; }
+  _jourSelectionne = null;
+  renderCalendar(_calAnnee, _calMois);
+  document.getElementById('slots-container').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:20px;"><i class="fa-regular fa-calendar" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.3;"></i>Cliquez sur un jour pour voir les créneaux</div>';
+  _creneauSelectionne = null;
+  document.getElementById('btn-confirmer-res').style.display = 'none';
+  document.getElementById('res-details').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>';
+}
+
+function selectionnerJour(key, allSlots) {
+  // Appliquer le filtre de type sur les slots du jour
+  const slots = _filtreType === 'all' ? allSlots : allSlots.filter(s => s.type === _filtreType);
+  _jourSelectionne    = key;
+  _creneauSelectionne = null;
+  document.getElementById('btn-confirmer-res').style.display = 'none';
+  document.getElementById('res-details').innerHTML =
+    '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>';
+  document.getElementById('res-error').style.display   = 'none';
+  document.getElementById('res-success').style.display = 'none';
+
+  // Re-rendre le calendrier pour mettre à jour la sélection
+  renderCalendar(_calAnnee, _calMois);
+
+  // Afficher les créneaux du jour
+  const dateLabel = new Date(key + 'T12:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+
+  const container = document.getElementById('slots-container');
+  container.innerHTML = `
+    <div style="font-size:0.82rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">${dateLabel}</div>
+    <div class="time-slots" id="time-slots-list">
+      ${slots.map(c => {
+        const heure  = new Date(c.date_heure).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+        const places = Number(c.capacite) - Number(c.nb_reserves);
+        const color  = TYPE_COLORS[c.type]  || '#888';
+        const label  = TYPE_LABELS[c.type]  || c.type;
+        const icon   = TYPE_ICONS[c.type]   || 'fa-calendar';
+        return `<div class="time-slot" data-id="${c.id_creneau}" data-heure="${c.date_heure}"
+          data-type="${c.type}" data-date="${dateLabel}" data-heure-str="${heure}"
+          data-moniteur="${(c.nom_moniteur||'')+' '+(c.prenom_moniteur||'')}"
+          onclick="selectionnerSlot(this)"
+          style="border-color:${color}20;background:${TYPE_BG[c.type]||''};">
+          <i class="fa-solid ${icon}" style="color:${color};font-size:0.9rem;display:block;margin-bottom:4px;"></i>
+          <div style="font-weight:600;color:var(--dark-jungle);">${heure}</div>
+          <div style="font-size:0.7rem;color:var(--text-light);margin-top:2px;">${label}</div>
+          <div style="font-size:0.68rem;color:${color};margin-top:2px;">${places} place${places>1?'s':''}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function selectionnerSlot(el) {
+  document.querySelectorAll('#time-slots-list .time-slot').forEach(s => {
+    s.classList.remove('selected');
+    s.style.borderColor = '';
+  });
+  el.classList.add('selected');
+
+  const type  = el.dataset.type;
+  const color = TYPE_COLORS[type] || '#3d5a47';
+  el.style.borderColor = color;
+
+  _creneauSelectionne = {
+    id_creneau : el.dataset.id,
+    date_heure : el.dataset.heure,
+    type,
+    date       : el.dataset.date,
+    heure      : el.dataset.heureStr,
+    moniteur   : el.dataset.moniteur.trim()
+  };
+
+  const label = TYPE_LABELS[type] || type;
+  const icon  = TYPE_ICONS[type]  || 'fa-calendar';
+  document.getElementById('res-details').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:${TYPE_BG[type]||''};border-radius:8px;margin-bottom:12px;">
+      <i class="fa-solid ${icon}" style="color:${color};font-size:1.2rem;"></i>
+      <span style="font-weight:600;color:var(--dark-jungle);">${label}</span>
+    </div>
+    <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--light-gray);">
+      <span style="font-size:0.85rem;color:var(--text-light);">Date</span>
+      <span style="font-size:0.85rem;font-weight:500;">${_creneauSelectionne.date}</span>
+    </div>
+    <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--light-gray);">
+      <span style="font-size:0.85rem;color:var(--text-light);">Heure</span>
+      <span style="font-size:0.85rem;font-weight:500;">${_creneauSelectionne.heure}</span>
+    </div>
+    <div class="flex-between" style="padding:8px 0;">
+      <span style="font-size:0.85rem;color:var(--text-light);">Moniteur</span>
+      <span style="font-size:0.85rem;font-weight:500;">${_creneauSelectionne.moniteur || '—'}</span>
+    </div>`;
+
+  document.getElementById('btn-confirmer-res').style.display = 'flex';
+}
+
+function selectResTab(el) {
+  el.closest('.reservation-tabs').querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function confirmerReservation() {
+  if (!_creneauSelectionne) return;
+  const errEl = document.getElementById('res-error');
+  const okEl  = document.getElementById('res-success');
+  errEl.style.display = 'none';
+  okEl.style.display  = 'none';
+
+  try {
+    const resp = await fetch(`${API}/eleves/reservation-creneau`, {
+      method  : 'POST',
+      headers : authH,
+      body    : JSON.stringify({
+        id_eleve,
+        id_creneau      : _creneauSelectionne.id_creneau,
+        date_reservation: _creneauSelectionne.date_heure
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      errEl.textContent   = data.message || 'Erreur lors de la réservation.';
+      errEl.style.display = 'block';
+      return;
+    }
+    okEl.textContent   = `✅ Créneau réservé avec succès !`;
+    okEl.style.display = 'block';
+    _creneauSelectionne = null;
+    document.getElementById('btn-confirmer-res').style.display = 'none';
+    document.getElementById('res-details').innerHTML =
+      '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucun créneau sélectionné</div>';
+    setTimeout(() => {
+      okEl.style.display = 'none';
+      chargerReservation();
+    }, 2000);
+  } catch {
+    errEl.textContent   = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  }
+}
+
+function afficherProchainSeances(seances) {
+  const container = document.getElementById('prochaines-seances');
+  if (!seances || seances.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:10px;">Aucune séance à venir</div>';
+    return;
+  }
+  container.innerHTML = seances.map(s => {
+    const d       = new Date(s.date_heure);
+    const isExam  = s.source === 'examen';
+    const date    = d.toLocaleDateString('fr-FR', { weekday:'short', day:'2-digit', month:'short' });
+    const heure   = d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+    const type    = (s.type || '').toLowerCase();
+    const label   = TYPE_LABELS[type] || type;
+
+    if (isExam) {
+      // Affichage spécial pour un examen officiel
+      return `<div class="result-item" style="border-left:3px solid #E8A020;background:rgba(232,160,32,0.06);">
+        <div class="result-icon" style="background:rgba(232,160,32,0.18);color:#d4830a;">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="result-info">
+          <div class="result-name" style="color:#8B5E00;">Examen ${label}</div>
+          <div class="result-date">${date} · ${s.lieu || 'Centre d\'examen'}</div>
+        </div>
+        <span class="badge" style="background:rgba(232,160,32,0.2);color:#8B5E00;font-size:0.68rem;padding:2px 8px;border-radius:10px;">Officiel</span>
+      </div>`;
+    }
+
+    const icon  = TYPE_ICONS[type]  || 'fa-calendar';
+    const color = TYPE_COLORS[type] || 'rgba(200,200,200,0.15)';
+    return `<div class="result-item">
+      <div class="result-icon" style="background:${color};"><i class="fa-solid ${icon}"></i></div>
+      <div class="result-info">
+        <div class="result-name">${label}</div>
+        <div class="result-date">${date} · ${heure}</div>
+      </div>
+      <span class="badge badge-info" style="font-size:0.68rem;">Confirmée</span>
+    </div>`;
+  }).join('');
+}
+
+// ── DÉMARRAGE ─────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  chargerSidebarProfil();
+  chargerParcours();
+  chargerNotifications();
+});
+</script>
+</body>
+</html>

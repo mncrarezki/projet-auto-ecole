@@ -1,0 +1,519 @@
+/* ============================================
+LOGIN.CSS — Page de connexion
+============================================ */
+
+.login-page {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+}
+
+/* ---- Left Panel ---- */
+.login-visual {
+background: var(--dark-jungle);
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 48px 52px;
+}
+
+.login-visual-bg {
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 70% 50% at 30% 30%, rgba(83,126,114,0.3) 0%, transparent 60%),
+radial-gradient(ellipse 50% 60% at 80% 80%, rgba(144,183,191,0.2) 0%, transparent 50%);
+}
+
+.login-visual-pattern {
+position: absolute;
+inset: 0;
+background-image: radial-gradient(circle, rgba(205,222,203,0.08) 1px, transparent 1px);
+background-size: 28px 28px;
+}
+
+.login-logo {
+position: relative;
+z-index: 2;
+}
+
+.login-logo .logo-main {
+font-family: var(--font-display);
+font-size: 1.8rem;
+font-weight: 600;
+color: var(--white);
+}
+
+.login-logo .logo-main span {
+color: var(--pistachio);
+}
+
+.login-logo .logo-tagline {
+font-size: 0.72rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: rgba(205,222,203,0.45);
+margin-top: 4px;
+}
+
+.login-visual-content {
+position: relative;
+z-index: 2;
+}
+
+.login-visual-content h2 {
+font-family: var(--font-display);
+font-size: 2.8rem;
+font-weight: 300;
+color: var(--white);
+line-height: 1.2;
+margin-bottom: 20px;
+}
+
+.login-visual-content h2 em {
+font-style: italic;
+color: var(--pistachio);
+}
+
+.login-visual-content p {
+font-size: 0.95rem;
+color: rgba(205,222,203,0.6);
+line-height: 1.7;
+max-width: 380px;
+}
+
+.login-visual-roles {
+position: relative;
+z-index: 2;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.role-pill {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 18px;
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(205,222,203,0.1);
+border-radius: var(--radius-md);
+backdrop-filter: blur(4px);
+}
+
+.role-pill .role-icon {
+width: 32px;
+height: 32px;
+border-radius: var(--radius-sm);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.9rem;
+flex-shrink: 0;
+}
+
+.role-pill .role-text .title {
+font-size: 0.85rem;
+font-weight: 500;
+color: var(--white);
+}
+
+.role-pill .role-text .prefix {
+font-size: 0.72rem;
+color: rgba(205,222,203,0.5);
+letter-spacing: 0.06em;
+font-family: monospace;
+}
+
+.role-pill.admin .role-icon { background: rgba(144,183,191,0.2); color: var(--pewter-blue); }
+.role-pill.moniteur .role-icon { background: rgba(156,201,127,0.2); color: var(--pistachio); }
+.role-pill.eleve .role-icon { background: rgba(83,126,114,0.2); color: var(--hooker-green); }
+
+/* ---- Right Panel ---- */
+.login-form-panel {
+background: var(--off-white);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 60px 52px;
+}
+
+.login-form-wrap {
+width: 100%;
+max-width: 420px;
+}
+
+.login-form-wrap .form-title {
+font-family: var(--font-display);
+font-size: 2.2rem;
+font-weight: 300;
+color: var(--dark-jungle);
+margin-bottom: 8px;
+}
+
+.login-form-wrap .form-subtitle {
+font-size: 0.9rem;
+color: var(--text-light);
+margin-bottom: 40px;
+line-height: 1.5;
+}
+
+.login-form {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.input-wrap {
+position: relative;
+}
+
+.input-wrap .input-icon {
+position: absolute;
+left: 14px;
+top: 50%;
+transform: translateY(-50%);
+color: var(--text-light);
+font-size: 1rem;
+pointer-events: none;
+}
+
+.input-wrap .form-control {
+padding-left: 42px;
+}
+
+.input-wrap .input-prefix {
+position: absolute;
+right: 14px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 0.72rem;
+font-family: monospace;
+color: var(--hooker-green);
+background: rgba(83,126,114,0.1);
+padding: 3px 8px;
+border-radius: var(--radius-sm);
+pointer-events: none;
+opacity: 0;
+transition: var(--transition);
+}
+
+.input-wrap .input-prefix.visible {
+opacity: 1;
+}
+
+.form-options {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: -8px;
+}
+
+.remember-check {
+display: flex;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+}
+
+.remember-check input[type="checkbox"] {
+appearance: none;
+width: 16px;
+height: 16px;
+border: 1.5px solid var(--light-gray);
+border-radius: 4px;
+cursor: pointer;
+transition: var(--transition);
+position: relative;
+flex-shrink: 0;
+}
+
+.remember-check input[type="checkbox"]:checked {
+background: var(--hooker-green);
+border-color: var(--hooker-green);
+}
+
+.remember-check input[type="checkbox"]:checked::after {
+content: '✓';
+position: absolute;
+top: -1px;
+left: 2px;
+font-size: 10px;
+color: white;
+font-weight: 700;
+}
+
+.remember-check span {
+font-size: 0.85rem;
+color: var(--text-mid);
+}
+
+.forgot-link {
+font-size: 0.85rem;
+color: var(--hooker-green);
+transition: var(--transition);
+}
+
+.forgot-link:hover {
+color: var(--dark-jungle);
+}
+
+.login-btn {
+width: 100%;
+padding: 14px;
+background: var(--dark-jungle);
+color: var(--white);
+border-radius: var(--radius-md);
+font-size: 0.95rem;
+font-weight: 500;
+letter-spacing: 0.04em;
+transition: var(--transition);
+margin-top: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+
+.login-btn:hover {
+background: var(--hooker-green);
+transform: translateY(-1px);
+box-shadow: var(--shadow-md);
+}
+
+.login-btn:active {
+transform: translateY(0);
+}
+
+/* Role Detector Badge */
+.role-detected {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 14px;
+background: rgba(83,126,114,0.1);
+border: 1px solid rgba(83,126,114,0.2);
+border-radius: var(--radius-md);
+font-size: 0.82rem;
+color: var(--hooker-green);
+opacity: 0;
+transform: translateY(-4px);
+transition: var(--transition);
+}
+
+.role-detected.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+.role-detected .dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--pistachio);
+flex-shrink: 0;
+}
+
+/* Divider */
+.form-divider {
+display: flex;
+align-items: center;
+gap: 14px;
+color: var(--text-light);
+font-size: 0.8rem;
+margin: 4px 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+content: '';
+flex: 1;
+height: 1px;
+background: var(--light-gray);
+}
+
+/* Register link */
+.register-link {
+text-align: center;
+font-size: 0.88rem;
+color: var(--text-light);
+}
+
+.register-link a {
+color: var(--hooker-green);
+font-weight: 500;
+transition: var(--transition);
+}
+
+.register-link a:hover {
+color: var(--dark-jungle);
+}
+
+/* Back to home */
+.back-home {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+font-size: 0.82rem;
+color: var(--text-light);
+transition: var(--transition);
+margin-bottom: 40px;
+}
+
+.back-home:hover {
+color: var(--dark-jungle);
+}
+
+/* ---- Inscription Panel ---- */
+.inscription-steps {
+display: flex;
+gap: 8px;
+margin-bottom: 32px;
+}
+
+.ins-step {
+flex: 1;
+height: 3px;
+background: var(--light-gray);
+border-radius: var(--radius-full);
+transition: var(--transition);
+}
+
+.ins-step.done { background: var(--pistachio); }
+.ins-step.active { background: var(--hooker-green); }
+
+.upload-zone {
+border: 2px dashed var(--light-gray);
+border-radius: var(--radius-md);
+padding: 28px;
+text-align: center;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.upload-zone:hover {
+border-color: var(--hooker-green);
+background: rgba(83,126,114,0.04);
+}
+
+.upload-zone .upload-icon {
+font-size: 2rem;
+margin-bottom: 8px;
+color: var(--text-light);
+}
+
+.upload-zone p {
+font-size: 0.85rem;
+color: var(--text-light);
+}
+
+.upload-zone strong {
+color: var(--hooker-green);
+}
+
+/* ---- Select ---- */
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--off-white);
+  border: 1.5px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23537e72' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+select:focus {
+  border-color: var(--hooker-green);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(83,126,114,0.15);
+}
+
+select option[disabled] {
+  color: var(--text-light);
+}
+
+/* ---- Inline radio groups (sexe, situation) ---- */
+.form-group .radio-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Wrap plain <label><input radio> pairs as pills */
+.form-group > label:has(input[type="radio"]),
+.form-group label:has(input[type="radio"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+  background: var(--off-white);
+  margin-top: 6px;
+  margin-right: 6px;
+}
+
+.form-group > label:has(input[type="radio"]:checked),
+.form-group label:has(input[type="radio"]:checked) {
+  border-color: var(--hooker-green);
+  background: rgba(83,126,114,0.07);
+  color: var(--hooker-green);
+}
+
+.form-group label input[type="radio"] {
+  accent-color: var(--hooker-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ---- Text input inside .text label (questions step 3) ---- */
+label.text input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--off-white);
+  border: 1.5px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  outline: none;
+  transition: var(--transition);
+  margin-top: 4px;
+}
+
+label.text input[type="text"]:focus {
+  border-color: var(--hooker-green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(83,126,114,0.15);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+.login-page {
+grid-template-columns: 1fr;
+}
+.login-visual {
+min-height: 40vh;
+padding: 32px 28px;
+}
+.login-form-panel {
+padding: 40px 28px;
+}
+}

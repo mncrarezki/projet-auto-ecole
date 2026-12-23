@@ -1,0 +1,560 @@
+/* ============================================
+MONITEUR.CSS — Espace moniteur
+============================================ */
+
+/* ---- Planning hebdomadaire ---- */
+.planning-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.week-nav {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.week-nav button {
+width: 34px;
+height: 34px;
+border-radius: 50%;
+background: var(--white);
+border: 1.5px solid var(--light-gray);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1rem;
+color: var(--text-mid);
+cursor: pointer;
+transition: var(--transition);
+}
+
+.week-nav button:hover {
+border-color: var(--hooker-green);
+color: var(--hooker-green);
+}
+
+.week-label {
+font-family: var(--font-display);
+font-size: 1.1rem;
+font-weight: 400;
+color: var(--dark-jungle);
+}
+
+.planning-grid {
+display: grid;
+grid-template-columns: 60px repeat(6, minmax(120px, 1fr));
+gap: 2px;
+background: var(--off-white);
+border-radius: var(--radius-lg);
+overflow: hidden;
+border: 1px solid rgba(18,43,29,0.06);
+min-width: 600px;
+}
+
+.planning-cell {
+background: var(--white);
+min-height: 52px;
+position: relative;
+}
+
+.planning-cell.header {
+background: var(--off-white);
+padding: 10px 8px;
+text-align: center;
+}
+
+.planning-cell.header .day-name {
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--text-light);
+}
+
+.planning-cell.header .day-num {
+font-family: var(--font-display);
+font-size: 1.3rem;
+font-weight: 300;
+color: var(--dark-jungle);
+line-height: 1.2;
+}
+
+.planning-cell.header.today .day-num {
+color: var(--hooker-green);
+}
+
+.planning-cell.time-label {
+background: var(--off-white);
+display: flex;
+align-items: flex-start;
+justify-content: flex-end;
+padding: 6px 8px 0 0;
+font-size: 0.7rem;
+color: var(--text-light);
+}
+
+.planning-cell.empty {
+cursor: pointer;
+transition: var(--transition);
+}
+
+.planning-cell.empty:hover {
+background: rgba(83,126,114,0.06);
+}
+
+.planning-event {
+position: absolute;
+top: 2px;
+left: 2px;
+right: 2px;
+border-radius: 4px;
+padding: 4px 8px;
+font-size: 0.72rem;
+font-weight: 500;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.planning-event:hover { filter: brightness(0.95); }
+
+.planning-event.conduite { background: rgba(83,126,114,0.2); color: var(--hooker-green); border-left: 3px solid var(--hooker-green); }
+.planning-event.creneau { background: rgba(144,183,191,0.2); color: #2A6370; border-left: 3px solid var(--pewter-blue); }
+.planning-event.code { background: rgba(156,201,127,0.2); color: #2D6B3A; border-left: 3px solid var(--pistachio); }
+.planning-event.examen { background: rgba(255,195,90,0.2); color: #8B5E00; border-left: 3px solid #E8A020; }
+
+
+/* ---- Élèves Affectés ---- */
+.eleves-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.eleve-row {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 14px 16px;
+background: var(--white);
+border-radius: var(--radius-md);
+border: 1px solid rgba(18,43,29,0.06);
+transition: var(--transition);
+cursor: pointer;
+}
+
+.eleve-row:hover {
+box-shadow: var(--shadow-sm);
+border-color: rgba(83,126,114,0.2);
+}
+
+.eleve-avatar {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--hooker-green), var(--pistachio));
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--dark-jungle);
+flex-shrink: 0;
+}
+
+.eleve-row-info { flex: 1; }
+.eleve-row-info .e-name { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+.eleve-row-info .e-meta { font-size: 0.75rem; color: var(--text-light); }
+
+.eleve-progress-mini {
+width: 80px;
+}
+
+.eleve-progress-mini .prog-label {
+font-size: 0.68rem;
+color: var(--text-light);
+margin-bottom: 4px;
+text-align: right;
+}
+
+/* ---- Fiche Élève ---- */
+.eleve-fiche {
+background: var(--white);
+border-radius: var(--radius-lg);
+border: 1px solid rgba(18,43,29,0.06);
+overflow: hidden;
+}
+
+.fiche-header {
+background: var(--dark-jungle);
+padding: 28px 32px;
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.fiche-avatar {
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--hooker-green), var(--pistachio));
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: var(--font-display);
+font-size: 1.5rem;
+color: var(--dark-jungle);
+}
+
+.fiche-identity .f-name {
+font-family: var(--font-display);
+font-size: 1.4rem;
+font-weight: 400;
+color: var(--white);
+}
+
+.fiche-identity .f-id {
+font-size: 0.78rem;
+color: var(--pistachio);
+letter-spacing: 0.06em;
+margin-top: 2px;
+}
+
+.fiche-body {
+padding: 24px 32px;
+}
+
+/* ---- Saisie Évaluation ---- */
+.eval-form {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.eval-criteria {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.eval-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 16px;
+background: var(--off-white);
+border-radius: var(--radius-sm);
+}
+
+.eval-item .e-criterion { flex: 1; font-size: 0.88rem; color: var(--text-dark); }
+
+.eval-rating {
+display: flex;
+gap: 6px;
+}
+
+.eval-star {
+width: 28px;
+height: 28px;
+border-radius: var(--radius-sm);
+border: 1.5px solid var(--light-gray);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.8rem;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.eval-star:hover,
+.eval-star.active {
+background: var(--pistachio);
+border-color: var(--pistachio);
+}
+
+/* ---- Recommandation ---- */
+.recommandation-box {
+background: var(--off-white);
+border-radius: var(--radius-md);
+padding: 20px;
+margin-top: 16px;
+border: 1px solid var(--light-gray);
+}
+
+.recommandation-box h4 {
+font-size: 0.88rem;
+font-weight: 500;
+color: var(--dark-jungle);
+margin-bottom: 12px;
+}
+
+.rec-options {
+display: flex;
+gap: 10px;
+}
+
+.rec-option {
+flex: 1;
+padding: 12px;
+border: 2px solid var(--light-gray);
+border-radius: var(--radius-md);
+text-align: center;
+cursor: pointer;
+transition: var(--transition);
+font-size: 0.85rem;
+}
+
+.rec-option:hover { border-color: var(--hooker-green); }
+.rec-option.selected.yes { border-color: var(--pistachio); background: rgba(156,201,127,0.1); color: var(--dark-jungle); }
+.rec-option.selected.no { border-color: #DC5050; background: rgba(220,80,80,0.08); color: #9E2020; }
+
+/* ---- Examen Gestion ---- */
+.examen-session {
+background: var(--white);
+border-radius: var(--radius-lg);
+overflow: hidden;
+border: 1px solid rgba(18,43,29,0.06);
+}
+
+.examen-session-header {
+background: linear-gradient(135deg, var(--hooker-green), var(--dark-jungle));
+padding: 20px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.examen-session-header h3 {
+font-family: var(--font-display);
+font-size: 1.2rem;
+font-weight: 300;
+color: var(--white);
+}
+
+.examen-session-header .session-date {
+font-size: 0.82rem;
+color: rgba(205,222,203,0.7);
+}
+
+.examen-candidates {
+padding: 20px 24px;
+}
+
+.candidate-row {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px 0;
+border-bottom: 1px solid rgba(205,222,203,0.5);
+}
+
+.candidate-row:last-child { border-bottom: none; }
+
+.candidate-row .c-name { flex: 1; font-size: 0.9rem; color: var(--text-dark); }
+
+.candidate-remove {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: rgba(220,80,80,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.8rem;
+color: #DC5050;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.candidate-remove:hover { background: rgba(220,80,80,0.2); }
+
+/* Vehicle Info */
+.vehicle-card {
+background: linear-gradient(135deg, var(--dark-jungle), var(--hooker-green));
+border-radius: var(--radius-lg);
+padding: 24px;
+color: var(--white);
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.vehicle-icon {
+font-size: 3rem;
+}
+
+.vehicle-details .v-model {
+font-family: var(--font-display);
+font-size: 1.4rem;
+font-weight: 300;
+}
+
+.vehicle-details .v-plate {
+font-size: 0.78rem;
+color: var(--pistachio);
+letter-spacing: 0.1em;
+font-family: monospace;
+}
+
+.vehicle-details .v-info {
+font-size: 0.8rem;
+color: rgba(205,222,203,0.6);
+margin-top: 4px;
+}
+
+/* ---- Notifications reçues ---- */
+.notif-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.notif-item {
+display: flex;
+gap: 12px;
+padding: 14px 16px;
+background: var(--white);
+border-radius: var(--radius-md);
+border: 1px solid rgba(18,43,29,0.06);
+border-left: 3px solid var(--pewter-blue);
+}
+
+.notif-item.unread {
+background: rgba(144,183,191,0.06);
+border-left-color: var(--hooker-green);
+}
+
+.notif-item .notif-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--hooker-green);
+flex-shrink: 0;
+margin-top: 5px;
+}
+
+.notif-item.read .notif-dot { background: var(--light-gray); }
+
+.notif-item .notif-text { font-size: 0.87rem; color: var(--text-dark); line-height: 1.5; }
+.notif-item .notif-time { font-size: 0.72rem; color: var(--text-light); margin-top: 3px; }
+
+/* ---- Envoyer une Notification (espace moniteur) ---- */
+.notif-composer {
+background: var(--white);
+border-radius: var(--radius-lg);
+padding: 28px;
+border: 1px solid rgba(18,43,29,0.06);
+}
+
+.notif-composer h3 {
+font-family: var(--font-display);
+font-size: 1.2rem;
+font-weight: 400;
+color: var(--dark-jungle);
+margin-bottom: 20px;
+}
+
+/* Sélecteur de destinataires */
+.recipients-selector {
+display: flex;
+gap: 8px;
+margin-bottom: 16px;
+flex-wrap: wrap;
+}
+
+.recipient-chip {
+padding: 6px 14px;
+border: 1.5px solid var(--light-gray);
+border-radius: var(--radius-full);
+font-size: 0.8rem;
+cursor: pointer;
+transition: var(--transition);
+color: var(--text-mid);
+}
+
+.recipient-chip:hover {
+border-color: var(--hooker-green);
+color: var(--hooker-green);
+}
+
+.recipient-chip.active {
+background: var(--dark-jungle);
+border-color: var(--dark-jungle);
+color: var(--white);
+}
+
+/* Zone de texte du message */
+.notif-textarea {
+width: 100%;
+padding: 14px 16px;
+background: var(--off-white);
+border: 1.5px solid var(--light-gray);
+border-radius: var(--radius-md);
+font-size: 0.92rem;
+color: var(--text-dark);
+resize: vertical;
+min-height: 100px;
+transition: var(--transition);
+line-height: 1.6;
+box-sizing: border-box;
+}
+
+.notif-textarea:focus {
+border-color: var(--hooker-green);
+background: var(--white);
+box-shadow: 0 0 0 3px rgba(83,126,114,0.12);
+outline: none;
+}
+
+/* Historique des notifications envoyées */
+.notif-sent-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.notif-sent-item {
+padding: 14px 16px;
+background: var(--off-white);
+border-radius: var(--radius-sm);
+border-left: 3px solid var(--hooker-green);
+transition: var(--transition);
+}
+
+.notif-sent-item:hover {
+background: rgba(83,126,114,0.06);
+}
+
+.notif-sent-item.type-eleve  { border-left-color: var(--hooker-green); }
+.notif-sent-item.type-groupe { border-left-color: var(--pewter-blue); }
+.notif-sent-item.type-info   { border-left-color: var(--pistachio); }
+
+.notif-sent-item .ns-title {
+font-size: 0.85rem;
+font-weight: 500;
+color: var(--dark-jungle);
+margin-bottom: 4px;
+}
+
+.notif-sent-item .ns-meta {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 0.75rem;
+color: var(--text-light);
+}
+
+.notif-sent-item .ns-meta .ns-dest {
+display: flex;
+align-items: center;
+gap: 4px;
+}
+
+.notif-sent-item .ns-meta .ns-sep {
+width: 3px;
+height: 3px;
+border-radius: 50%;
+background: var(--light-gray);
+}

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connexion — Permis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="global.css" />
+<link rel="stylesheet" href="login.css" />
+<style>
+  /* Tab styling */
+  .res-tab {
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    background: transparent;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+  }
+  .res-tab.active {
+    background: var(--white);
+    color: var(--dark-jungle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Password toggle */
+  .pw-wrap {
+    position: relative;
+  }
+  .pw-wrap input {
+    width: 100%;
+    padding: 12px 42px 12px 42px;
+    background: var(--off-white);
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: var(--transition);
+    font-family: var(--font-body);
+    outline: none;
+  }
+  .pw-wrap input:focus {
+    border-color: var(--hooker-green);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(83,126,114,0.15);
+  }
+  .pw-wrap .icon-left {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+  .pw-wrap .toggle-eye {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-light);
+    user-select: none;
+    transition: var(--transition);
+  }
+  .pw-wrap .toggle-eye:hover { color: var(--hooker-green); }
+
+  /* Step 3 — questions radio style */
+  .question-group {
+    margin-bottom: 18px;
+  }
+  .question-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .radio-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .radio-opt input[type="radio"] {
+    accent-color: var(--hooker-green);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .radio-opt:has(input:checked) {
+    border-color: var(--hooker-green);
+    background: rgba(83,126,114,0.07);
+  }
+
+  /* Q4 — sous-section conditionnelle */
+  .q4-sub {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(83,126,114,0.06);
+    border: 1.5px solid rgba(83,126,114,0.25);
+    border-radius: var(--radius-md);
+    animation: fadeIn 0.2s ease;
+  }
+  .q4-sub.visible { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+
+  .q4-sub-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .checkbox-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .check-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .check-opt input[type="checkbox"] {
+    accent-color: var(--hooker-green);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-opt:has(input:checked) {
+    border-color: var(--hooker-green);
+    background: rgba(83,126,114,0.07);
+    font-weight: 500;
+  }
+  .upload-zone-small {
+    border: 1.5px dashed rgba(83,126,114,0.5);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.83rem;
+    color: var(--text-mid);
+    background: var(--white);
+    margin-top: 4px;
+  }
+  .upload-zone-small:hover {
+    border-color: var(--hooker-green);
+    background: rgba(83,126,114,0.04);
+  }
+  .upload-zone-small input[type="file"] { display: none; }
+  .upload-zone-small .uz-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+  .upload-zone-small.has-file {
+    border-color: var(--hooker-green);
+    background: rgba(83,126,114,0.07);
+    color: var(--hooker-green);
+    font-weight: 500;
+  }
+  .upload-sub-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-page">
+
+<!-- ====== PANNEAU GAUCHE ====== -->
+<div class="login-visual">
+  <div class="login-visual-bg"></div>
+  <div class="login-visual-pattern"></div>
+
+  <div class="login-logo">
+    <div class="logo-main">Permis</div>
+    <div class="logo-tagline">Plateforme de gestion d'auto-école</div>
+  </div>
+
+  <div class="login-visual-content">
+    <h2>Bienvenue<br>sur votre <em>espace</em></h2>
+    <p>Connectez-vous pour accéder à votre tableau de bord et suivre votre formation en toute simplicité.</p>
+  </div>
+
+  <!-- Espace vide stylé en bas -->
+  <div style="position:relative;z-index:2;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div style="height:1px;background:rgba(205,222,203,0.12);"></div>
+      <p style="font-size:0.78rem;color:rgba(205,222,203,0.35);letter-spacing:0.06em;">
+        © 2026 Permis — Tizi-Ouzou
+      </p>
+    </div>
+  </div>
+</div>
+
+<!--  PANNEAU DROIT  -->
+<div class="login-form-panel">
+  <div class="login-form-wrap">
+
+    <a href="index.html" class="back-home">← Retour à l'accueil</a>
+
+    <!-- TABS -->
+    <div style="display:flex;gap:4px;background:var(--light-gray);border-radius:var(--radius-full);padding:4px;margin-bottom:36px;width:fit-content;">
+      <button class="res-tab active" onclick="showPanel('connexion',this)">Connexion</button>
+      <button class="res-tab" onclick="showPanel('inscription',this)" id="tab-inscription">S'inscrire</button>
+    </div>
+
+    <!--  CONNEXION  -->
+    <div id="panel-connexion">
+      <h2 class="form-title">Connexion</h2>
+      <p class="form-subtitle">Entrez vos identifiants pour accéder à votre espace.</p>
+
+      <form class="login-form" onsubmit="handleLogin(event)">
+
+        <div class="form-group">
+          <label>Identifiant</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="fa-regular fa-user"></i></span>
+            <input type="text" class="form-control" id="login-id"
+              placeholder="Votre identifiant"
+              autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <div class="pw-wrap">
+            <span class="icon-left"><i class="fa-solid fa-lock"></i></span>
+            <input type="password" id="login-pw"
+              placeholder="Votre mot de passe"
+              autocomplete="current-password" />
+            <span class="toggle-eye" onclick="togglePw('login-pw', this)"><i class="fa-solid fa-eye"></i></span>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-check">
+            <input type="checkbox" />
+            <span>Se souvenir de moi</span>
+          </label>
+          <a href="#" class="forgot-link" onclick="ouvrirModalMdpOublie(); return false;">Mot de passe oublié ?</a>
+        </div>
+
+        <button type="submit" class="login-btn">
+          Se connecter <span>→</span>
+        </button>
+
+        <div class="form-divider">ou</div>
+
+        <p class="register-link">
+          Pas encore inscrit ?
+          <a href="#" onclick="showPanel('inscription', document.getElementById('tab-inscription'))">Créer un compte</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- ===== INSCRIPTION ===== -->
+    <div id="panel-inscription" style="display:none;">
+      <h2 class="form-title">Inscription</h2>
+      <p class="form-subtitle">Un administrateur validera votre dossier et vous enverra vos identifiants.</p>
+
+      <!-- Barre de progression -->
+      <div class="inscription-steps">
+        <div class="ins-step active" id="step-bar-1"></div>
+        <div class="ins-step" id="step-bar-2"></div>
+        <div class="ins-step" id="step-bar-3"></div>
+        <div class="ins-step" id="step-bar-4"></div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-light);margin-bottom:20px;" id="step-label">
+        Étape 1 / 4 — Création de compte
+      </p>
+
+      <!-- ── ÉTAPE 1 : Création de compte ── -->
+      <div id="ins-step-1">
+        <div id="ins-step1-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#9E2020;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="ins-nom" class="form-control" placeholder="Votre nom" />
+          </div>
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="ins-prenom" class="form-control" placeholder="Votre prénom" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Email</label>
+          <input type="email" id="ins-email" class="form-control" placeholder="email@exemple.com" />
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Mot de passe</label>
+          <div class="pw-wrap">
+            <span class="icon-left"><i class="fa-solid fa-lock"></i></span>
+            <input type="password" id="pw-step1" placeholder="Choisissez un mot de passe" />
+            <span class="toggle-eye" onclick="togglePw('pw-step1', this)"><i class="fa-solid fa-eye"></i></span>
+          </div>
+          <p style="font-size:0.72rem;color:var(--text-light);margin-top:5px;">Min 8 caractères, une majuscule, un chiffre, un caractère spécial</p>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label>Téléphone</label>
+          <input type="tel" id="ins-tel" class="form-control" placeholder="05XXXXXXXX" />
+        </div>
+        <button class="login-btn" type="button" onclick="validerEtape1()">Continuer →</button>
+      </div>
+
+      <!-- ── ÉTAPE 2 : Informations personnelles ── -->
+      <div id="ins-step-2" style="display:none;">
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Numéro de pièce d'identité (18 chiffres)</label>
+          <input type="text" id="ins-num-carte" class="form-control" placeholder="XXXXXXXXXXXXXXXXXX" maxlength="18" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Groupe sanguin</label>
+          <select id="ins-groupe-sanguin" class="form-control">
+            <option value="" disabled selected>Sélectionner votre groupe sanguin</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        
+        <div class="form-group" style="margin-bottom:14px;">
+            <label for="permis">Choisir le type de permis :</label>
+
+<select id="permis" name="permis">
+    <option disabled selected>  Sélectionner un permis </option>
+    <option value="A1">A1 - Moto légère</option>
+    <option value="A2">A2 - Moto</option>
+    <option value="A">A - Toutes motos</option>
+    <option value="B">B - Voiture</option>
+    <option value="C1">C1 - Camion moyen</option>
+    <option value="C2">C2 - Camion lourd</option>
+    <option value="D">D - Bus</option>
+    <option value="F">F - Engins agricoles</option>
+</select>
+
+        </div>
+
+
+        <div id="ins-step2-error" style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#9E2020;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;"></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-secondary" type="button" onclick="nextStep(1)" style="flex:1;justify-content:center;">← Retour</button>
+          <button class="login-btn" type="button" onclick="validerEtape2()" style="flex:2;">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ──  Informations supplémentaires ── -->
+      <div id="ins-step-3" style="display:none;">
+
+        <div class="question-group">
+          <label>Etes-vous atteint(e) d'une maladie pouvant empecher l'obtention du permis de conduire ?</label>
+          <div class="radio-options">
+            <label class="radio-opt"><input type="radio" name="q1" value="non" checked /> Non</label>
+            <label class="radio-opt"><input type="radio" name="q1" value="oui" /> Oui, mentionnez la en dessous</label>
+            <label class="text"><input type="text" name="q1" /></label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>portez-vous une prothèse ?</label>
+          <div class="radio-options">
+            <label class="radio-opt"><input type="radio" name="q2" value="non" checked /> Non</label>
+            <label class="radio-opt"><input type="radio" name="q2" value="oui" /> oui , mentionnez-la en dessous </label>
+            <label class="text"><input type="text" name="q1" /></label>
+        </div>
+        </div>
+        <div class="question-group">
+          <label>votre permis a-t-il déja été suspendu, retiré ou annulé a la suite d'une procédure judiciare ?</label>
+          <div class="radio-options">
+            <label class="radio-opt"><input type="radio" name="q3" value="non " checked /> non </label>
+            <label class="radio-opt"><input type="radio" name="q3" value="oui " /> oui </label>
+            
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>N'etes-vous candidat(e) au permis dans aucune autre direction, dans cette wilaya ou autre ?</label>
+          <div class="radio-options">
+            <label class="radio-opt">
+              <input type="radio" name="q4" value="non" checked onchange="toggleQ4Sub(false)" /> Non
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="q4" value="oui" onchange="toggleQ4Sub(true)" /> Oui
+            </label>
+          </div>
+
+          <!-- Sous-section affichée uniquement si "Oui" -->
+          <div class="q4-sub" id="q4-sub-section">
+            <span class="q4-sub-label">Précisez l'étape atteinte :</span>
+            <div class="checkbox-options">
+              <label class="check-opt" id="check-code-label">
+                <input type="checkbox" id="q4-code" name="q4-etape" value="code"
+                  onchange="toggleRecu('code')" />
+                 Code — j'ai réussi l'examen de code
+              </label>
+              <label class="check-opt" id="check-creneau-label">
+                <input type="checkbox" id="q4-creneau" name="q4-etape" value="creneau"
+                  onchange="toggleRecu('creneau')" />
+                 Créneau — j'ai réussi l'examen de créneau
+              </label>
+            </div>
+
+            <!-- Reçu Code -->
+            <div id="recu-code-wrap" style="display:none; margin-bottom:12px;">
+              <span class="upload-sub-label"> Reçu de réussite — Code</span>
+              <label class="upload-zone-small" id="recu-code-zone" onclick="document.getElementById('recu-code-input').click()">
+                <span class="uz-icon"></span>
+                Cliquez pour déposer le reçu de réussite au code
+                <br><span style="font-size:0.7rem;opacity:0.7;">PDF uniquement — max 5 Mo</span>
+                <input type="file" id="recu-code-input" accept=".pdf"
+                  onchange="fileSelected('recu-code-zone', 'recu-code-name', this)" />
+              </label>
+              <span id="recu-code-name" style="font-size:0.75rem;color:var(--hooker-green);display:none;margin-top:4px;display:none;"></span>
+            </div>
+
+            <!-- Reçu Créneau -->
+            <div id="recu-creneau-wrap" style="display:none;">
+              <span class="upload-sub-label"> Reçu de réussite — Créneau</span>
+              <label class="upload-zone-small" id="recu-creneau-zone" onclick="document.getElementById('recu-creneau-input').click()">
+                <span class="uz-icon"></span>
+                Cliquez pour déposer le reçu de réussite au créneau
+                <br><span style="font-size:0.7rem;opacity:0.7;">PDF uniquement — max 5 Mo</span>
+                <input type="file" id="recu-creneau-input" accept=".pdf"
+                  onchange="fileSelected('recu-creneau-zone', 'recu-creneau-name', this)" />
+              </label>
+              <span id="recu-creneau-name" style="font-size:0.75rem;color:var(--hooker-green);display:none;margin-top:4px;"></span>
+            </div>
+          </div>
+        </div>
+
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-secondary" type="button" onclick="nextStep(2)" style="flex:1;justify-content:center;">← Retour</button>
+          <button class="login-btn" type="button" onclick="nextStep(4)" style="flex:2;">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ──  Documents ── -->
+      <div id="ins-step-4" style="display:none;">
+        <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:16px;">Déposez vos documents pour validation :</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+
+          <label class="upload-zone" id="zone-carte-identite" onclick="document.getElementById('file-carte-identite').click()">
+            <input type="file" id="file-carte-identite" accept=".pdf" style="display:none" onchange="onFileSelected('zone-carte-identite','label-carte-identite',this)" />
+            <div class="upload-icon"><i class="fa-solid fa-id-card"></i></div>
+            <p><strong>Pièce d'identité</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-carte-identite" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — max 5 Mo</p>
+          </label>
+
+          <label class="upload-zone" id="zone-photo" onclick="document.getElementById('file-photo').click()">
+            <input type="file" id="file-photo" accept=".pdf" style="display:none" onchange="onFileSelected('zone-photo','label-photo',this)" />
+            <div class="upload-icon"><i class="fa-solid fa-camera"></i></div>
+            <p><strong>Photo d'identité</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-photo" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — fond blanc</p>
+          </label>
+
+          <label class="upload-zone" id="zone-fiche-residence" onclick="document.getElementById('file-fiche-residence').click()">
+            <input type="file" id="file-fiche-residence" accept=".pdf" style="display:none" onchange="onFileSelected('zone-fiche-residence','label-fiche-residence',this)" />
+            <div class="upload-icon"><i class="fa-solid fa-house"></i></div>
+            <p><strong>Fiche de résidence</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-fiche-residence" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — datant de moins de 6 mois</p>
+          </label>
+
+          <label class="upload-zone" id="zone-certificat-medical" onclick="document.getElementById('file-certificat-medical').click()">
+            <input type="file" id="file-certificat-medical" accept=".pdf" style="display:none" onchange="onFileSelected('zone-certificat-medical','label-certificat-medical',this)" />
+            <div class="upload-icon"><i class="fa-solid fa-stethoscope"></i></div>
+            <p><strong>Certificat médical</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-certificat-medical" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — max 5 Mo</p>
+          </label>
+
+          <label class="upload-zone" id="zone-acte-naissance" onclick="document.getElementById('file-acte-naissance').click()">
+            <input type="file" id="file-acte-naissance" accept=".pdf" style="display:none" onchange="onFileSelected('zone-acte-naissance','label-acte-naissance',this)" />
+            <div class="upload-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <p><strong>Acte de naissance</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-acte-naissance" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — max 5 Mo</p>
+          </label>
+
+          <label class="upload-zone" id="zone-signature" onclick="document.getElementById('file-signature').click()">
+            <input type="file" id="file-signature" accept=".pdf" style="display:none" onchange="onFileSelected('zone-signature','label-signature',this)" />
+            <div class="upload-icon"><i class="fa-solid fa-signature"></i></div>
+            <p><strong>Signature</strong> — Cliquez ou glissez-déposez</p>
+            <p id="label-signature" style="font-size:0.72rem;margin-top:4px;color:var(--text-light);"><i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> PDF uniquement — stylo noir sur fond blanc</p>
+          </label>
+
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-secondary" type="button" onclick="nextStep(3)" style="flex:1;justify-content:center;">← Retour</button>
+          <button class="login-btn" type="button" onclick="submitInscription()" style="flex:2;">Envoyer ma demande <i class="fa-solid fa-check"></i></button>
+        </div>
+
+        <p style="font-size:0.75rem;color:var(--text-light);text-align:center;margin-top:12px;">
+          Votre dossier sera examiné sous 24–48h. Vous recevrez vos identifiants par email.
+        </p>
+      </div>
+
+    </div><!-- end panel-inscription -->
+
+  </div>
+</div>
+
+</div><!-- .login-page -->
+
+<script>
+// ── Tabs ──
+function showPanel(name, btn) {
+  document.getElementById('panel-connexion').style.display  = (name === 'connexion')   ? 'block' : 'none';
+  document.getElementById('panel-inscription').style.display = (name === 'inscription') ? 'block' : 'none';
+  document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── Toggle mot de passe ──
+function togglePw(inputId, eyeEl) {
+  const input = document.getElementById(inputId);
+  input.type = (input.type === 'password') ? 'text' : 'password';
+  const icon = eyeEl.querySelector('i');
+  if (input.type === 'text') {
+    icon.classList.remove('fa-eye');
+    icon.classList.add('fa-eye-slash');
+  } else {
+    icon.classList.remove('fa-eye-slash');
+    icon.classList.add('fa-eye');
+  }
+}
+
+// ── Connexion → appel API réel ──
+const API = 'http://localhost:5000';
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const id  = document.getElementById('login-id').value.trim();
+  const mdp = document.getElementById('login-pw').value;
+  const btn = e.target.querySelector('button[type="submit"]');
+
+  if (!id || !mdp) {
+    showLoginError('Veuillez remplir tous les champs.');
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = 'Connexion…';
+
+  try {
+    let url, body;
+
+    if (id.startsWith('ADM')) {
+      url  = `${API}/admin/login`;
+      body = { id_admin: id, mot_de_passe: mdp };
+    } else if (id.startsWith('MON')) {
+      url  = `${API}/moniteurs/login`;
+      body = { id_moniteur: id, mot_de_passe: mdp };
+    } else if (id.startsWith('ELV')) {
+      url  = `${API}/eleves/login`;
+      body = { id_eleve: id, mot_de_passe: mdp };
+    } else {
+      showLoginError('Identifiant invalide. Doit commencer par ADM, MON ou ELV.');
+      btn.disabled  = false;
+      btn.innerHTML = 'Se connecter <span>→</span>';
+      return;
+    }
+
+    const resp = await fetch(url, {
+      method  : 'POST',
+      headers : { 'Content-Type': 'application/json' },
+      body    : JSON.stringify(body)
+    });
+
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      showLoginError(data.message || 'Identifiants incorrects.');
+      return;
+    }
+
+    // Stocker le token JWT
+    localStorage.setItem('token', data.token);
+    // Si l'utilisateur vient de réinitialiser son mot de passe, marquer le flag
+    if (localStorage.getItem('vient_reinit') === '1') {
+      localStorage.setItem('mdp_temporaire', '1');
+      localStorage.removeItem('vient_reinit');
+    }
+
+    if (id.startsWith('ADM')) {
+      localStorage.setItem('id_admin', data.admin.id_admin);
+      window.location.href = 'admin.html';
+    } else if (id.startsWith('MON')) {
+      localStorage.setItem('id_moniteur', data.moniteur.id_moniteur);
+      window.location.href = 'moniteur.html';
+    } else {
+      localStorage.setItem('id_eleve', data.eleve.id_eleve);
+      window.location.href = 'eleve.html';
+    }
+
+  } catch (err) {
+    showLoginError('Impossible de joindre le serveur. Vérifiez votre connexion.');
+  } finally {
+    btn.disabled    = false;
+    btn.innerHTML   = 'Se connecter <span>→</span>';
+  }
+}
+
+function showLoginError(msg) {
+  let el = document.getElementById('login-error');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'login-error';
+    el.style.cssText = 'background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#9E2020;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;';
+    document.querySelector('.login-form').prepend(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// ── Inscription multi-étapes ──
+let currentStep = 1;
+const stepLabels = [
+  'Étape 1 / 4 — Création de compte',
+  'Étape 2 / 4 — Informations personnelles',
+  'Étape 3 / 4 — Informations supplémentaires',
+  'Étape 4 / 4 — Documents'
+];
+
+// ── Soumission finale ──
+async function submitInscription() {
+  const btn = document.querySelector('#ins-step-4 .login-btn');
+  btn.disabled    = true;
+  btn.textContent = 'Envoi en cours…';
+
+  // Collecter les données des étapes
+  const fields = insFormData;
+
+  if (!fields.nom || !fields.prenom || !fields.email ||
+      !fields.mot_de_passe || !fields.num_tel) {
+    showInsError('Veuillez compléter toutes les étapes.');
+    btn.disabled  = false;
+    btn.innerHTML = 'Envoyer ma demande <i class="fa-solid fa-check"></i>';
+    return;
+  }
+
+  try {
+    // Vérifier que tous les fichiers sont bien en PDF
+    const fileIds   = ['carte-identite','photo','fiche-residence','certificat-medical','acte-naissance','signature'];
+    const fileLabels= ['Pièce d\'identité','Photo','Fiche de résidence','Certificat médical','Acte de naissance','Signature'];
+    const fieldNames= ['carte_identite','photo','fiche_residence','certificat_medical','acte_naissance','signature'];
+
+    for (let i = 0; i < fileIds.length; i++) {
+      const input = document.getElementById('file-' + fileIds[i]);
+      if (input && input.files[0]) {
+        const f = input.files[0];
+        if (!f.name.toLowerCase().endsWith('.pdf') || f.type !== 'application/pdf') {
+          showInsError(`${fileLabels[i]} : seul le format PDF est accepté.`);
+          btn.disabled  = false;
+          btn.innerHTML = 'Envoyer ma demande <i class="fa-solid fa-check"></i>';
+          return;
+        }
+        if (f.size > 5 * 1024 * 1024) {
+          showInsError(`${fileLabels[i]} : fichier trop volumineux (max 5 Mo).`);
+          btn.disabled  = false;
+          btn.innerHTML = 'Envoyer ma demande <i class="fa-solid fa-check"></i>';
+          return;
+        }
+      }
+    }
+
+    // Utiliser FormData pour envoyer les fichiers + les données texte
+    const formData = new FormData();
+    Object.entries(fields).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) formData.append(k, v);
+    });
+
+    // Ajouter les fichiers
+    fileIds.forEach((id, i) => {
+      const input = document.getElementById('file-' + id);
+      if (input && input.files[0]) formData.append(fieldNames[i], input.files[0]);
+    });
+
+    const resp = await fetch(`${API}/eleves/inscription`, {
+      method : 'POST',
+      body   : formData
+    });
+
+    const data = await resp.json();
+    console.log('Réponse serveur:', resp.status, data);
+
+    if (!resp.ok) {
+      // Afficher les erreurs de validation détaillées
+      if (data.errors && Array.isArray(data.errors)) {
+        const msgs = data.errors.map(e => e.msg).join(' • ');
+        showInsError('Validation : ' + msgs);
+      } else {
+        showInsError((data.message || 'Erreur lors de l\'inscription') +
+          (data.error ? ' — ' + data.error : ''));
+      }
+      return;
+    }
+
+    // Succès
+    document.getElementById('panel-inscription').innerHTML = `
+      <div style="text-align:center;padding:40px 0;">
+        <div style="font-size:3rem;margin-bottom:16px;">✅</div>
+        <h2 class="form-title">Demande envoyée !</h2>
+        <p class="form-subtitle">Votre dossier sera examiné sous 24–48h.<br>Vous recevrez vos identifiants par email après validation.</p>
+        <a href="index.html" class="login-btn" style="display:inline-block;margin-top:24px;text-decoration:none;">Retour à l'accueil</a>
+      </div>`;
+
+  } catch (err) {
+    showInsError('Impossible de joindre le serveur.');
+  } finally {
+    btn.disabled  = false;
+    btn.innerHTML = 'Envoyer ma demande <i class="fa-solid fa-check"></i>';
+  }
+}
+
+// Stocker les données des étapes
+const insFormData = {};
+
+function allerEtape(n) {
+  // Sauvegarder les données de l'étape actuelle
+  if (currentStep === 2) {
+    insFormData.num_carte  = document.getElementById('ins-num-carte')?.value?.trim();
+    insFormData.type_permis = document.getElementById('permis')?.value;
+    insFormData.groupe_s   = document.getElementById('ins-groupe-sanguin')?.value;
+  }
+  if (currentStep === 3) {
+    insFormData.qst_maladie     = document.querySelector('input[name="q1"]:checked')?.value === 'oui' ? 'oui' : 'non';
+    insFormData.qst_prothese    = document.querySelector('input[name="q2"]:checked')?.value === 'oui' ? 'oui' : 'non';
+    insFormData.code_externe    = document.getElementById('q4-code')?.checked ? 'true' : 'false';
+    insFormData.creneau_externe = document.getElementById('q4-creneau')?.checked ? 'true' : 'false';
+  }
+
+  document.getElementById('ins-step-' + currentStep).style.display = 'none';
+  currentStep = n;
+  document.getElementById('ins-step-' + n).style.display = 'block';
+
+  for (let i = 1; i <= 4; i++) {
+    const bar = document.getElementById('step-bar-' + i);
+    bar.classList.remove('done', 'active');
+    if (i < n)  bar.classList.add('done');
+    if (i === n) bar.classList.add('active');
+  }
+  document.getElementById('step-label').textContent = stepLabels[n - 1];
+}
+
+// Alias pour les boutons "Retour"
+function nextStep(n) { allerEtape(n); }
+
+// Validation étape 2
+function validerEtape2() {
+  const numCarte  = document.getElementById('ins-num-carte').value.trim();
+  const permis    = document.getElementById('permis').value;
+  const groupe    = document.getElementById('ins-groupe-sanguin').value;
+  const errEl     = document.getElementById('ins-step2-error');
+
+  if (!numCarte) {
+    errEl.textContent = 'Le numéro de pièce d\'identité est obligatoire.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^[0-9]{18}$/.test(numCarte)) {
+    errEl.textContent = 'Le numéro de pièce d\'identité doit contenir exactement 18 chiffres.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!permis || permis === 'Sélectionner un permis') {
+    errEl.textContent = 'Veuillez choisir un type de permis.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!groupe) {
+    errEl.textContent = 'Veuillez sélectionner votre groupe sanguin.';
+    errEl.style.display = 'block'; return;
+  }
+
+  errEl.style.display     = 'none';
+  insFormData.num_carte   = numCarte;
+  insFormData.type_permis = permis;
+  insFormData.groupe_s    = groupe;
+  allerEtape(3);
+}
+
+// Validation étape 1 avant de continuer
+function validerEtape1() {
+  const nom = document.getElementById('ins-nom').value.trim();
+  const prenom = document.getElementById('ins-prenom').value.trim();
+  const email  = document.getElementById('ins-email').value.trim();
+  const mdp    = document.getElementById('pw-step1').value;
+  const tel    = document.getElementById('ins-tel').value.trim();
+  const errEl  = document.getElementById('ins-step1-error');
+
+  if (!nom || !prenom || !email || !mdp || !tel) {
+    errEl.textContent = 'Veuillez remplir tous les champs.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^[\w.-]+@[\w.-]+\.\w{2,}$/.test(email)) {
+    errEl.textContent = 'Format email invalide.';
+    errEl.style.display = 'block'; return;
+  }
+  if (mdp.length < 8 || !/[A-Z]/.test(mdp) || !/[0-9]/.test(mdp) || !/[!@#$%^&*()_\-+=]/.test(mdp)) {
+    errEl.textContent = 'Mot de passe : min 8 caractères, une majuscule, un chiffre, un caractère spécial (!@#$%...).';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^(05|06|07)[0-9]{8}$/.test(tel)) {
+    errEl.textContent = 'Téléphone invalide (ex: 0555123456).';
+    errEl.style.display = 'block'; return;
+  }
+
+  errEl.style.display = 'none';
+  insFormData.nom          = nom;
+  insFormData.prenom       = prenom;
+  insFormData.email        = email;
+  insFormData.mot_de_passe = mdp;
+  insFormData.num_tel      = tel;
+  allerEtape(2);
+}
+
+function showInsError(msg) {
+  let el = document.getElementById('ins-error');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'ins-error';
+    el.style.cssText = 'background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#9E2020;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:14px;';
+    document.getElementById('ins-step-4').prepend(el);
+  }
+  el.textContent   = msg;
+  el.style.display = 'block';
+}
+
+// ── Lien direct #inscription ──
+if (window.location.hash === '#inscription') {
+  showPanel('inscription', document.getElementById('tab-inscription'));
+}
+
+// ── Q4 — afficher/masquer la sous-section ──
+function toggleQ4Sub(show) {
+  const sub = document.getElementById('q4-sub-section');
+  if (show) {
+    sub.classList.add('visible');
+  } else {
+    sub.classList.remove('visible');
+    // Réinitialiser les cases et les zones d'upload
+    document.getElementById('q4-code').checked = false;
+    document.getElementById('q4-creneau').checked = false;
+    document.getElementById('recu-code-wrap').style.display = 'none';
+    document.getElementById('recu-creneau-wrap').style.display = 'none';
+  }
+}
+
+// ── Afficher la zone d'upload selon la checkbox cochée ──
+function toggleRecu(type) {
+  const wrap = document.getElementById('recu-' + type + '-wrap');
+  const checked = document.getElementById('q4-' + type).checked;
+  wrap.style.display = checked ? 'block' : 'none';
+}
+
+// ── Feedback visuel après sélection d'un fichier ──
+function fileSelected(zoneId, nameId, input) {
+  const zone   = document.getElementById(zoneId);
+  const nameEl = document.getElementById(nameId);
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    if (!f.name.toLowerCase().endsWith('.pdf')) {
+      nameEl.textContent   = '⚠ PDF uniquement';
+      nameEl.style.display = 'block';
+      nameEl.style.color   = '#c0392b';
+      input.value = '';
+      return;
+    }
+    zone.classList.add('has-file');
+    nameEl.textContent   = '✔ ' + f.name;
+    nameEl.style.display = 'block';
+    nameEl.style.color   = 'var(--hooker-green)';
+  }
+}
+
+// ── Feedback upload étape 4 ──
+function onFileSelected(zoneId, labelId, input) {
+  const zone  = document.getElementById(zoneId);
+  const label = document.getElementById(labelId);
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    // Vérifier format PDF
+    if (!f.name.toLowerCase().endsWith('.pdf') || f.type !== 'application/pdf') {
+      label.textContent = '⚠ Seul le format PDF est accepté';
+      label.style.color = '#c0392b';
+      zone.style.borderColor = '#c0392b';
+      zone.style.background  = 'rgba(192,57,43,0.05)';
+      input.value = '';
+      return;
+    }
+    // Vérifier taille max 5 Mo
+    if (f.size > 5 * 1024 * 1024) {
+      label.textContent = '⚠ Fichier trop lourd (max 5 Mo)';
+      label.style.color = '#c0392b';
+      input.value = '';
+      return;
+    }
+    zone.style.borderColor = 'var(--hooker-green)';
+    zone.style.background  = 'rgba(83,126,114,0.07)';
+    label.innerHTML        = '<i class="fa-regular fa-file-pdf" style="color:#e74c3c;"></i> ✔ ' + f.name;
+    label.style.color      = 'var(--hooker-green)';
+    label.style.fontWeight = '600';
+  }
+}
+
+
+// ── MOT DE PASSE OUBLIÉ ───────────────────────────────────────────────────────
+function ouvrirModalMdpOublie() {
+  document.getElementById('modal-mdp-oublie').style.display = 'flex';
+  document.getElementById('mdp-oublie-identifiant').value = '';
+  document.getElementById('mdp-oublie-email').value       = '';
+  document.getElementById('mdp-oublie-role').value        = 'eleve';
+  document.getElementById('mdp-oublie-error').style.display   = 'none';
+  document.getElementById('mdp-oublie-success').style.display = 'none';
+  document.getElementById('mdp-oublie-result').style.display  = 'none';
+}
+function fermerModalMdpOublie() {
+  document.getElementById('modal-mdp-oublie').style.display = 'none';
+}
+
+async function soumettreMdpOublie() {
+  const identifiant = document.getElementById('mdp-oublie-identifiant').value.trim();
+  const email       = document.getElementById('mdp-oublie-email').value.trim();
+  const role        = document.getElementById('mdp-oublie-role').value;
+  const errEl       = document.getElementById('mdp-oublie-error');
+  const okEl        = document.getElementById('mdp-oublie-success');
+  const resEl       = document.getElementById('mdp-oublie-result');
+  const btn         = document.getElementById('btn-mdp-oublie');
+
+  errEl.style.display = 'none';
+  okEl.style.display  = 'none';
+  resEl.style.display = 'none';
+
+  if (!identifiant || !email) {
+    errEl.textContent   = 'Veuillez remplir tous les champs.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^[\w.-]+@[\w.-]+\.\w{2,}$/.test(email)) {
+    errEl.textContent   = 'Format email invalide.';
+    errEl.style.display = 'block'; return;
+  }
+
+  btn.disabled     = true;
+  btn.textContent  = 'Envoi en cours…';
+
+  try {
+    const resp = await fetch(`${API}/reinitialiser-mdp`, {
+      method  : 'POST',
+      headers : { 'Content-Type': 'application/json' },
+      body    : JSON.stringify({ identifiant, email, role })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      errEl.textContent   = data.message || 'Erreur lors de la réinitialisation.';
+      errEl.style.display = 'block'; return;
+    }
+
+    okEl.textContent   = data.message;
+    okEl.style.display = 'block';
+    // Marquer que l'utilisateur doit changer son mot de passe après connexion
+    localStorage.setItem('vient_reinit', '1');
+
+    // Si email non configuré → afficher le mot de passe directement
+    if (data.mdp_temp) {
+      resEl.innerHTML    = `<strong>Mot de passe temporaire :</strong><br>
+        <span style="font-size:1.2rem;letter-spacing:3px;font-weight:700;color:#3d5a47;">${data.mdp_temp}</span><br>
+        <small style="color:#c0392b;">⚠️ Notez-le et changez-le dès votre connexion.</small>`;
+      resEl.style.display = 'block';
+    }
+  } catch {
+    errEl.textContent   = 'Impossible de joindre le serveur.';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = 'Réinitialiser';
+  }
+}
+</script>
+
+<!-- MODAL MOT DE PASSE OUBLIÉ -->
+<div id="modal-mdp-oublie" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:16px;width:420px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.3);overflow:hidden;">
+
+    <!-- Header -->
+    <div style="background:#3d5a47;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:1rem;font-weight:600;color:#fff;">🔑 Mot de passe oublié</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin-top:3px;">Saisissez votre identifiant et email</div>
+      </div>
+      <button onclick="fermerModalMdpOublie()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:1.3rem;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+
+    <!-- Body -->
+    <div style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+
+      <div id="mdp-oublie-error"   style="display:none;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <div id="mdp-oublie-success" style="display:none;background:rgba(61,153,112,0.1);border:1px solid rgba(61,153,112,0.3);color:#2e7d32;padding:10px 14px;border-radius:8px;font-size:0.85rem;"></div>
+      <div id="mdp-oublie-result"  style="display:none;background:#f0f5f2;border:2px solid #3d5a47;border-radius:8px;padding:14px;text-align:center;font-size:0.88rem;color:#333;line-height:1.7;"></div>
+
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;color:#555;display:block;margin-bottom:6px;">Rôle</label>
+        <select id="mdp-oublie-role" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;background:#fff;color:#333;">
+          <option value="eleve">Élève</option>
+          <option value="moniteur">Moniteur</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;color:#555;display:block;margin-bottom:6px;">Identifiant</label>
+        <input id="mdp-oublie-identifiant" type="text" placeholder="Ex : ELV8D9V" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;color:#555;display:block;margin-bottom:6px;">Adresse email</label>
+        <input id="mdp-oublie-email" type="email" placeholder="votre@email.com" style="width:100%;padding:10px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:0.9rem;outline:none;box-sizing:border-box;" />
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button id="btn-mdp-oublie" onclick="soumettreMdpOublie()"
+          style="flex:1;background:#3d5a47;color:#fff;border:none;padding:12px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;">
+          Réinitialiser
+        </button>
+        <button onclick="fermerModalMdpOublie()"
+          style="padding:12px 20px;background:#f5f5f5;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;">
+          Annuler
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
